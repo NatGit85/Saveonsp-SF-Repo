@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>TPC - I Understand the</label>
+    <protected>false</protected>
+    <values>
+        <field>Button_Field__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Button_Label__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Button_Pressed_Message__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>CSS_Class__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Exempt_Files__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Field_API_Name__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Field_Order__c</field>
+        <value xsi:type="xsd:double">170.0</value>
+    </values>
+    <values>
+        <field>File_Attribute__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Form_Name__c</field>
+        <value xsi:type="xsd:string">Third Party Consent</value>
+    </values>
+    <values>
+        <field>Header__c</field>
+        <value xsi:type="xsd:string">I understand the following:</value>
+    </values>
+    <values>
+        <field>Instructional_Text__c</field>
+        <value xsi:type="xsd:string">&lt;ul class=&quot;slds-list_dotted&quot;&gt;
+&lt;li&gt;I can revoke this Authorization at any time by submitting a written revocation to SaveonSP. I understand that my
+revocation will not apply to information that has already been used or disclosed in reliance on the Authorization.&lt;/li&gt;
+&lt;li&gt;With some exceptions, once the information is disclosed pursuant to this Authorization, it may be redisclosed by the
+recipient because the information will no longer be protected by HIPAA. In some cases, however, it may be protected
+by another federal regulation, state law or a protective order. For example, if I am authorizing the release of records
+related to substance abuse or dependency or mental health treatment, the recipient is prohibited from re-disclosing
+the information without my authorization unless permitted to do so under federal or state law.&lt;/li&gt;
+&lt;li&gt;My employer’s pharmacy benefit plan may not condition treatment, payment, enrollment or eligibility under that
+plan on whether I sign this Authorization.&lt;/li&gt;
+&lt;li&gt;Signing this authorization is voluntary. I may refuse to sign this authorization.&lt;/li&gt;
+&lt;/ul&gt;
+I request and you are hereby authorized to give the same force and effect to a scanned copy, faxed copy or photocopy
+of this request as you would to an original.</value>
+    </values>
+    <values>
+        <field>Language__c</field>
+        <value xsi:type="xsd:string">en_US</value>
+    </values>
+    <values>
+        <field>Non_Field_Type__c</field>
+        <value xsi:type="xsd:string">Instructional Text</value>
+    </values>
+    <values>
+        <field>Object_API_Name__c</field>
+        <value xsi:type="xsd:string">Contact</value>
+    </values>
+    <values>
+        <field>On_Submit_Value__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>PDF_Only__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Required__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>SLDS_Column_Width__c</field>
+        <value xsi:type="xsd:string">12</value>
+    </values>
+</CustomMetadata>

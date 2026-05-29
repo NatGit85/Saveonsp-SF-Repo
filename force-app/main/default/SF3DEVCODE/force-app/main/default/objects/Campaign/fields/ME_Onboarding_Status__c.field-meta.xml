@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ME_Onboarding_Status__c</fullName>
+    <inlineHelpText>Identifies where the Member Event is in the onboarding process.</inlineHelpText>
+    <label>ME Onboarding Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1-Pending Data</fullName>
+                <default>true</default>
+                <label>1-Pending Data</label>
+            </value>
+            <value>
+                <fullName>2-Mailing Files Requested</fullName>
+                <default>false</default>
+                <label>2-Mailing Files Requested</label>
+            </value>
+            <value>
+                <fullName>3-Mailing Files Received</fullName>
+                <default>false</default>
+                <label>3-Mailing Files Received</label>
+            </value>
+            <value>
+                <fullName>4-Mailing List Quantity</fullName>
+                <default>false</default>
+                <label>4-Mailing List Quantity</label>
+            </value>
+            <value>
+                <fullName>5-Pending Mailing</fullName>
+                <default>false</default>
+                <label>5-Pending Mailing</label>
+            </value>
+            <value>
+                <fullName>6-Approved Mailing</fullName>
+                <default>false</default>
+                <label>6-Approved Mailing</label>
+            </value>
+            <value>
+                <fullName>7-Mailed/Completed</fullName>
+                <default>false</default>
+                <label>7-Mailed/Completed</label>
+            </value>
+            <value>
+                <fullName>8-Completed, No Action Required</fullName>
+                <default>false</default>
+                <label>8-Completed, No Action Required</label>
+            </value>
+            <value>
+                <fullName>9-On Hold</fullName>
+                <default>false</default>
+                <label>9-On Hold</label>
+            </value>
+            <value>
+                <fullName>1-Mailing Files Requested</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>1-Mailing Files Requested</label>
+            </value>
+            <value>
+                <fullName>2-Mailing Files Received</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>2-Mailing Files Received</label>
+            </value>
+            <value>
+                <fullName>3-Mailing List Quantity</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>3-Mailing List Quantity</label>
+            </value>
+            <value>
+                <fullName>4-Pending Mailing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>4-Pending Mailing</label>
+            </value>
+            <value>
+                <fullName>5-Approved Mailing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>5-Approved Mailing</label>
+            </value>
+            <value>
+                <fullName>6-Mailed/Completed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>6-Mailed/Completed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,74 @@
+<template>
+    <div if:true={showSpinner}>
+        <div class="backdrop">
+            <div class="spinner">
+                <lightning-spinner alternative-text="Loading..." variant="brand">
+                </lightning-spinner>
+            </div>
+        </div>
+    </div>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-p-around_x-small" style="background: rgb(243,242,242); border-radius: 0.25rem; border: 1px solid rgb(243,242,242)">
+            <h3 class="slds-text-heading_small">
+                <lightning-icon icon-name="custom:custom58" size="small"></lightning-icon>
+                &nbsp;Pharmacy Selector
+            </h3>
+        </div>
+        <div if:true={hasActiveClientMember}>
+            <div class="slds-col slds-size_1-of-1 slds-grid slds-p-around_x-small" if:true={hasPharmacy}>
+                <div class="slds-p-right_x-small">
+                    <lightning-icon icon-name="utility:success" variant="success" size="x-small"></lightning-icon>
+                </div>
+                <div class="slds-text-body_regular" if:true={rx.Selected_Pharmacy__c}>
+                    The selected Pharmacy for this Prescribed Drug is  
+                    <a onclick={openClient}> {rx.Selected_Pharmacy__r.Name}</a>.
+                </div>
+                <div class="slds-text-body_regular" if:false={rx.Selected_Pharmacy__c}>
+                    The selected Outside Pharmacy for this Prescribed Drug is {pharmacyNameDisplay}. Its Outside Pharmacy Phone is {pharmacyPhoneDisplay}.
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-grid slds-p-around_x-small" if:false={hasPharmacy}>
+                <div class="slds-grid slds-wrap">
+                    <!-- <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                        <lightning-input data-id="status" type="toggle" label="" 
+                        checked={isToggleChecked} onchange={handleToggleChange}
+                        message-toggle-active="Network Pharmacy" 
+                        message-toggle-inactive="Outside/Open Pharmacy"></lightning-input>
+                    </div> -->
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_x-small" if:true={isToggleChecked}>
+                        <p class="slds-text-body_regular"><i>No Pharmacy has been selected for this Prescribed Drug.  Use the dropdown below to select an eligible Pharmacy.</i></p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-right_x-small" if:true={isToggleChecked}>
+                        <lightning-combobox autocomplete="none" label="Available Pharmacies" variant="label-inline" placeholder="Select a Pharmacy" 
+                            options={pharmChoices} onchange={handlePharmacySelection}></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-right_x-small" if:true={isToggleChecked}>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-right_x-small" if:true={showPharmacyFields}>
+                        <lightning-input required value={pharmacyName} onchange={handleOutsidePharamacyInputChange} data-which="pharmacyName" type="text" label="Outside Pharmacy Name"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-right_x-small" if:true={showPharmacyFields}>
+                        <lightning-input required value={pharmacyPhone} onchange={handleOutsidePharamacyInputChange} data-which="pharmacyPhone" type="text" label="Outside Pharmacy Phone"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-top_xxx-small" if:true={showButtons}>
+                        <lightning-button variant="brand" class="slds-m-right_x-small slds-m-bottom_x-small" label="Confirm Pharmacy" onclick={selectPharmacy} disabled={saveDisabled}></lightning-button>
+                        <lightning-button variant="neutral" label="Cancel Changes" onclick={handleCancel}></lightning-button>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_x-small" if:true={showErrorMsg}>
+                        <p class="slds-text-body_regular">
+                            <i>
+                                Outside/Open Pharmacy is not allowed for this Prescribed Drug.
+                            </i>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-p-around_x-small" if:true={hasPharmacy}>
+                <lightning-button variant="neutral" label="Change Pharmacy" onclick={changePharmacy}></lightning-button>
+            </div>
+        </div>
+        <div if:false={hasActiveClientMember}>
+            Member is currently inactive, so pharmacy changes are not allowed.
+        </div>
+    </div>
+</template>

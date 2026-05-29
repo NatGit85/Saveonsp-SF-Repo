@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User_Contact_Sync__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This checkbox will be used in recursive handling to sync the Contact and User records</description>
+    <inlineHelpText>Hidden checkbox used for recursive handling</inlineHelpText>
+    <label>User Contact Sync</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

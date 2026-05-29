@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Default</fullName>
+    <fields>Name</fields>
+    <fields>Client__c</fields>
+    <fields>Cardholder_ID__c</fields>
+    <fields>Tertiary_ID__c</fields>
+    <fields>Patient_Status__c</fields>
+    <fields>Call_Campaign__c</fields>
+    <fields>Call_Campaign_Status__c</fields>
+    <label>Default</label>
+</CompactLayout>

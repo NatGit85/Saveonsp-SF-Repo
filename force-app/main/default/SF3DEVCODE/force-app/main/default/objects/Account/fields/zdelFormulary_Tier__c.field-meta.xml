@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelFormulary_Tier__c</fullName>
+    <label>zdel Formulary Tier</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BCBSLA</fullName>
+                <default>false</default>
+                <label>BCBSLA</label>
+            </value>
+            <value>
+                <fullName>Cigna East</fullName>
+                <default>false</default>
+                <label>Cigna East</label>
+            </value>
+            <value>
+                <fullName>Cigna East - HIV</fullName>
+                <default>false</default>
+                <label>Cigna East - HIV</label>
+            </value>
+            <value>
+                <fullName>Cigna West</fullName>
+                <default>false</default>
+                <label>Cigna West</label>
+            </value>
+            <value>
+                <fullName>Cigna West - HIV</fullName>
+                <default>false</default>
+                <label>Cigna West - HIV</label>
+            </value>
+            <value>
+                <fullName>Excellus Closed</fullName>
+                <default>false</default>
+                <label>Excellus Closed</label>
+            </value>
+            <value>
+                <fullName>Excellus Open</fullName>
+                <default>false</default>
+                <label>Excellus Open</label>
+            </value>
+            <value>
+                <fullName>HAP</fullName>
+                <default>false</default>
+                <label>HAP</label>
+            </value>
+            <value>
+                <fullName>Health First Florida</fullName>
+                <default>false</default>
+                <label>Health First Florida</label>
+            </value>
+            <value>
+                <fullName>HealthNow 666</fullName>
+                <default>false</default>
+                <label>HealthNow 666</label>
+            </value>
+            <value>
+                <fullName>Highmark</fullName>
+                <default>false</default>
+                <label>Highmark</label>
+            </value>
+            <value>
+                <fullName>MMO ACA HIX</fullName>
+                <default>false</default>
+                <label>MMO ACA HIX</label>
+            </value>
+            <value>
+                <fullName>MMO Basic/Public</fullName>
+                <default>false</default>
+                <label>MMO Basic/Public</label>
+            </value>
+            <value>
+                <fullName>MMO Basic/Standard</fullName>
+                <default>false</default>
+                <label>MMO Basic/Standard</label>
+            </value>
+            <value>
+                <fullName>MMO Exclusive</fullName>
+                <default>false</default>
+                <label>MMO Exclusive</label>
+            </value>
+            <value>
+                <fullName>MMO NPF/Public</fullName>
+                <default>false</default>
+                <label>MMO NPF/Public</label>
+            </value>
+            <value>
+                <fullName>MMO NPF/Standard</fullName>
+                <default>false</default>
+                <label>MMO NPF/Standard</label>
+            </value>
+            <value>
+                <fullName>NPF Tier A</fullName>
+                <default>false</default>
+                <label>NPF Tier A</label>
+            </value>
+            <value>
+                <fullName>NPF Tier G</fullName>
+                <default>false</default>
+                <label>NPF Tier G</label>
+            </value>
+            <value>
+                <fullName>NPF Tier G - no Enbrel</fullName>
+                <default>false</default>
+                <label>NPF Tier G - no Enbrel</label>
+            </value>
+            <value>
+                <fullName>Premera</fullName>
+                <default>false</default>
+                <label>Premera</label>
+            </value>
+            <value>
+                <fullName>Priority Health</fullName>
+                <default>false</default>
+                <label>Priority Health</label>
+            </value>
+            <value>
+                <fullName>Priority Health Exchange</fullName>
+                <default>false</default>
+                <label>Priority Health Exchange</label>
+            </value>
+            <value>
+                <fullName>Sentara</fullName>
+                <default>false</default>
+                <label>Sentara</label>
+            </value>
+            <value>
+                <fullName>Tier A - HIV</fullName>
+                <default>false</default>
+                <label>Tier A - HIV</label>
+            </value>
+            <value>
+                <fullName>Tier A - HIV Expanded</fullName>
+                <default>false</default>
+                <label>Tier A - HIV Expanded</label>
+            </value>
+            <value>
+                <fullName>Tier G - HIV</fullName>
+                <default>false</default>
+                <label>Tier G - HIV</label>
+            </value>
+            <value>
+                <fullName>Tier G - no MHP</fullName>
+                <default>false</default>
+                <label>Tier G - no MHP</label>
+            </value>
+            <value>
+                <fullName>UPMC Health Plan</fullName>
+                <default>false</default>
+                <label>UPMC Health Plan</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

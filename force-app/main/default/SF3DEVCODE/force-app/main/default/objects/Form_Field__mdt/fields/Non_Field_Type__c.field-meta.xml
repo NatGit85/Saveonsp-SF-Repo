@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Field_Type__c</fullName>
+    <description>Field to specify a special type of form element that is not a field</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Non Field Type</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>File Upload</fullName>
+                <default>false</default>
+                <label>File Upload</label>
+            </value>
+            <value>
+                <fullName>Horizontal Line Top</fullName>
+                <default>false</default>
+                <label>Horizontal Line Top</label>
+            </value>
+            <value>
+                <fullName>Horizontal Line Bottom</fullName>
+                <default>false</default>
+                <label>Horizontal Line Bottom</label>
+            </value>
+            <value>
+                <fullName>Instructional Text</fullName>
+                <default>false</default>
+                <label>Instructional Text</label>
+            </value>
+            <value>
+                <fullName>Merge Field</fullName>
+                <default>false</default>
+                <label>Merge Field</label>
+            </value>
+            <value>
+                <fullName>Spacing</fullName>
+                <default>false</default>
+                <label>Spacing</label>
+            </value>
+            <value>
+                <fullName>Workflow Button</fullName>
+                <default>false</default>
+                <label>Workflow Button</label>
+            </value>
+            <value>
+                <fullName>Table Override</fullName>
+                <default>false</default>
+                <label>Table Override</label>
+            </value>
+            <value>
+                <fullName>Submission Value</fullName>
+                <default>false</default>
+                <label>Submission Value</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

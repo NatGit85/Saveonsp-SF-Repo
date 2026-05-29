@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Members_Denied_PAP</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>CONTACT.PHONE4</columns>
+    <columns>CONTACT.PHONE3</columns>
+    <columns>CONTACT.EMAIL</columns>
+    <columns>PAP_Denial_Date__c</columns>
+    <columns>CONTACT.RECORDTYPE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CONTACT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contact.Member</value>
+    </filters>
+    <filters>
+        <field>PAP_Status__c</field>
+        <operation>equals</operation>
+        <value>Denied</value>
+    </filters>
+    <label>Members Denied PAP</label>
+</ListView>

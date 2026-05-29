@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_and_Benefit_must_match</fullName>
+    <active>true</active>
+    <description>Require the benefit to be associated with the selected client.</description>
+    <errorConditionFormula>Benefit__r.Client_Account__c != Client__c</errorConditionFormula>
+    <errorMessage>Client-Benefit mismatch.  The benefit selected must be a benefit for the selected client.</errorMessage>
+</ValidationRule>

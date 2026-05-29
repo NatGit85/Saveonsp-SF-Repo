@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSRs_Cannot_Edit_ClientAccounts</fullName>
+    <active>false</active>
+    <description>This Validation Rule restricts Member Services Reps and Team Leads from being able to Edit Client Accounts.</description>
+    <errorConditionFormula>/*This Validation Rule restricts Member Services Reps and Team Leads from being able to Edit Client Accounts.*/
+
+AND
+(
+NOT(ISNEW()),
+$RecordType.Name = &quot;Client Account&quot;, 
+($Profile.Name = &quot;SaveonSP MSR Cloudhesive&quot; ||
+$Profile.Name = &quot;SaveonSP MSR Team Leads; Auditors&quot;))</errorConditionFormula>
+    <errorMessage>MSRs and MSR Team Leads are not allowed to edit Client Accounts</errorMessage>
+</ValidationRule>

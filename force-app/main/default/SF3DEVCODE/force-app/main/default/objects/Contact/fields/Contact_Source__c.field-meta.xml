@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Source__c</fullName>
+    <defaultValue>&quot;New&quot;</defaultValue>
+    <description>07/20/20 - MS - I have set this field to required with a default value of New when manually entered by PSRs.</description>
+    <inlineHelpText>Contact Source can be modified by updating or creating Client Member records.</inlineHelpText>
+    <label>Contact Source</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Benefit Replacement</fullName>
+                <default>false</default>
+                <label>Benefit Replacement</label>
+            </value>
+            <value>
+                <fullName>Lookback Lag - New GL</fullName>
+                <default>false</default>
+                <label>Lookback Lag - New GL</label>
+            </value>
+            <value>
+                <fullName>Lookback Legacy</fullName>
+                <default>false</default>
+                <label>Lookback Legacy</label>
+            </value>
+            <value>
+                <fullName>Lookback - New GL</fullName>
+                <default>false</default>
+                <label>Lookback - New GL</label>
+            </value>
+            <value>
+                <fullName>Migrating</fullName>
+                <default>false</default>
+                <label>Migrating</label>
+            </value>
+            <value>
+                <fullName>New</fullName>
+                <default>true</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>New Lives - Post GL</fullName>
+                <default>false</default>
+                <label>New Lives - Post GL</label>
+            </value>
+            <value>
+                <fullName>WIP</fullName>
+                <default>false</default>
+                <label>WIP</label>
+            </value>
+            <value>
+                <fullName>Call Log</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Call Log</label>
+            </value>
+            <value>
+                <fullName>Claim</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Claim</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

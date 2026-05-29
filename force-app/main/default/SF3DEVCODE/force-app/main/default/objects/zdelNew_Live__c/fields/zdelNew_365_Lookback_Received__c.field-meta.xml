@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelNew_365_Lookback_Received__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>1 year of claims history to identify impacted members</inlineHelpText>
+    <label>zdelNew 365 Lookback Received</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subject_Required_to_be_uniform</fullName>
+    <active>true</active>
+    <description>Subject must be one of the following: Call, Task, Other, Pass Through Request or Claim</description>
+    <errorConditionFormula>/*Subject must be one of the following options: Call, Task, Other, Pass Through Request*/
+
+
+AND(
+    Subject &lt;&gt; &quot;Call&quot;,
+    Subject &lt;&gt; &quot;Other&quot;,
+    Subject &lt;&gt; &quot;Pass Through Request&quot;,    
+    Subject &lt;&gt; &quot;Task&quot;,
+    Subject &lt;&gt; &quot;Claim&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Subject</errorDisplayField>
+    <errorMessage>Subject must be one of the following: Call, Task, Other, Pass Through Request or Claim</errorMessage>
+</ValidationRule>

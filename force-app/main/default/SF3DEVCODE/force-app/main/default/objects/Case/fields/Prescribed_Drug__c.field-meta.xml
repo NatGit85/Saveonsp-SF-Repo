@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prescribed_Drug__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Prescribed Drug</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Prescribed drug selected does not match the contact on this case</errorMessage>
+        <filterItems>
+            <field>$Source.ContactId</field>
+            <operation>equals</operation>
+            <valueField>Prescribed_Drug__c.Contact__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Prescribed_Drug__c</referenceTo>
+    <relationshipLabel>Cases</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

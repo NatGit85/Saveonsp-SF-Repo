@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NS_Firstname_Length__c</fullName>
+    <description>Used as a filter on the dynamic page layout to display a message if the field length surpasses NetSuites limit</description>
+    <formula>len(FirstName)&gt;32 &amp;&amp;
+RecordType.Name = &apos;Client Contact&apos;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>NS Firstname Length</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Advantage_Letters</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Go_Live_Date__c</columns>
+    <columns>ZdelAdvantage_Mailing_List_Created__c</columns>
+    <columns>zdelAdvantage_Letter_1_Letters_Approved__c</columns>
+    <columns>zdelAdvantage_Letter_1_Mail_Merge_Comple__c</columns>
+    <columns>zdelAdvantage_Letter_1_Printer_Printed_i__c</columns>
+    <columns>zdelAdvantage_Letter_1_Mailed_Date__c</columns>
+    <columns>zdelAdvantage_Letter_1_Qty_Mailed__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Go_Live_Date__c</field>
+        <operation>equals</operation>
+        <value>1/1/2023</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Client_Account</value>
+    </filters>
+    <label>Advantage Letter 1 Mailing</label>
+</ListView>

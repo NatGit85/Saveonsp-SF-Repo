@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_field_must_be_a_client_record</fullName>
+    <active>true</active>
+    <description>Only accounts with recordtype = Client Account and Account.Top_Level_Account = No can be selected.  This valRule is in place of a filter on Client lookup</description>
+    <errorConditionFormula>Client__r.RecordType.Name != &apos;Client Account&apos; ||
+Text(Client__r.Top_Level_Account__c) = &apos;Yes&apos;</errorConditionFormula>
+    <errorMessage>The client account you selected is invalid.  Client accounts must be of type &quot;Client&quot; and Top Level Account must be No.</errorMessage>
+</ValidationRule>

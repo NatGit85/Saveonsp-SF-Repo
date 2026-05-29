@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAP_Status__c</fullName>
+    <label>PAP Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Contacted</fullName>
+                <default>false</default>
+                <label>Contacted</label>
+            </value>
+            <value>
+                <fullName>Denied</fullName>
+                <default>false</default>
+                <label>Denied</label>
+            </value>
+            <value>
+                <fullName>Excluded</fullName>
+                <default>false</default>
+                <label>Excluded</label>
+            </value>
+            <value>
+                <fullName>Inactive</fullName>
+                <default>false</default>
+                <label>Inactive</label>
+            </value>
+            <value>
+                <fullName>Mbr App Returned</fullName>
+                <default>false</default>
+                <label>Mbr App Returned</label>
+            </value>
+            <value>
+                <fullName>Mbr App Sent</fullName>
+                <default>false</default>
+                <label>Mbr App Sent</label>
+            </value>
+            <value>
+                <fullName>Non-Responsive</fullName>
+                <default>false</default>
+                <label>Non-Responsive</label>
+            </value>
+            <value>
+                <fullName>Pending Contact</fullName>
+                <default>false</default>
+                <label>Pending Contact</label>
+            </value>
+            <value>
+                <fullName>Pending Manufacturer Decision</fullName>
+                <default>false</default>
+                <label>Pending Manufacturer Decision</label>
+            </value>
+            <value>
+                <fullName>Pending Manufacturer Submission</fullName>
+                <default>false</default>
+                <label>Pending Manufacturer Submission</label>
+            </value>
+            <value>
+                <fullName>Physician App Returned</fullName>
+                <default>false</default>
+                <label>Physician App Returned</label>
+            </value>
+            <value>
+                <fullName>Physician App Sent</fullName>
+                <default>false</default>
+                <label>Physician App Sent</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

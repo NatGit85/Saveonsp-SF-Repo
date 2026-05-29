@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Estimated_Coinsurance__c</fullName>
+    <description>claim gross cost * the drug coinsurance percentage &gt; +/- $5 from the patient paid amount then the claim is has a financial copay flag added.</description>
+    <formula>Drug__r.Estimated_Coinsurance__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Estimated CoInsurance is effective as of 1/01/2022.</inlineHelpText>
+    <label>Estimated Coinsurance</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

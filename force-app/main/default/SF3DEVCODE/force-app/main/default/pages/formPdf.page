@@ -1,0 +1,135 @@
+<apex:page controller="FormController" standardStylesheets="false"  lightningStylesheets="false" renderAs="PDF" applyBodyTag="false" applyHtmlTag="false" showHeader="false" sidebar="false">
+    <html>
+        <head>
+            <title>
+                {!formName}
+            </title>
+            <style type="text/css" media="print">
+                @page {
+                    size: Letter; 
+                    margin: 5%;
+                    @top-center {
+                        font-family: Helvetica;
+                        font-size: 100%;
+                        content: element(header);
+                    }
+                }
+                .page-header {
+                    text-align: left;
+                    color: rgb(8,7,7);
+                }
+                .heading-medium {
+                    font-weight: 200;
+                    font-size: 1.25rem;
+                }
+
+                .lwc-form_container {
+                    min-width: 725px;
+                }
+                .slds-grid {
+                    display: flex;
+                }
+                .slds-col {
+                    flex-grow: 1;
+                    flex-shrink: 1;
+                    flex-basis: auto;
+                }
+                .slds-size_1-of-12 {
+                    width: 8.3333333333%;
+                }
+                .slds-size_2-of-12 {
+                    width: 16.666666666%;
+                }
+                .slds-size_3-of-12 {
+                    width: 25%;
+                }
+                .slds-size_4-of-12 {
+                    width: 33.3333333333%;
+                }
+                .slds-size_5-of-12 {
+                    width: 41.666666666%;
+                }
+                .slds-size_6-of-12 {
+                    width: 50%;
+                }
+                .slds-size_7-of-12 {
+                    width: 58.3333333333%;
+                }
+                .slds-size_8-of-12 {
+                    width: 66.6666666666%;
+                }
+                .slds-size_9-of-12 {
+                    width: 75%;
+                }
+                .slds-size_10-of-12 {
+                    width: 83.333333333%;
+                }
+                .slds-size_11-of-12 {
+                    width: 91.666666666%;
+                }
+                .slds-size_12-of-12 {
+                    width: 100%;
+                }
+                .heading {
+                    background-color: #f3f3f3;
+                    font-size: 20px;
+                    font-weight: 800;
+                    padding: 1%;
+                }
+                .detailText {
+                    color: #333;
+                    font-weight: 400;
+                    font-size: 14px;
+                    padding-bottom: 1%;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="page">
+                <div class="">
+                    <!-- Title Bar -->
+                    <div class="page-header">
+                        <h1 class="heading-medium">
+                        {!formName}
+                        </h1>
+                    </div>
+                    <!-- /Title Bar -->
+                
+                    <!-- Form Content -->
+                    <div class="">
+                            <div class="lwc-form_container">
+                                <apex:repeat value="{!settings}" var="wrap">
+                                    <apex:outputPanel rendered="{!if(wrap.settingRecord.Non_Field_Type__c='', true, false)}">
+                                        <div class="{!'slds-size_' + wrap.settingRecord.SLDS_Column_Width__c + 'of_12 detailText'}">
+                                        <apex:outputLabel value="{!$ObjectType[wrap.settingRecord.Object_API_Name__c].Fields[wrap.settingRecord.Field_API_Name__c].Label}"/>:
+                                        &nbsp;<apex:outputText value="{!sObjectRecord[wrap.settingRecord.Field_API_Name__c]}"/>
+                                        </div>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!if(wrap.settingRecord.Non_Field_Type__c='Merge Field', true, false)}">
+                                        <div class="{!'slds-size_' + wrap.settingRecord.SLDS_Column_Width__c + 'of_12 detailText'}">
+                                            <apex:outputText value="{!sObjectRecord[wrap.settingRecord.Field_API_Name__c]}" escape="false" />
+                                        </div>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel rendered="{!if(wrap.settingRecord.Non_Field_Type__c='Instructional Text', true, false)}">
+                                        <apex:outputPanel rendered="{!IF(ISNULL(wrap.settingRecord.Header__c),false,true)}">
+                                            <div class="{!'slds-size_' + wrap.settingRecord.SLDS_Column_Width__c + 'of_12 heading'}">
+                                                <apex:outputText value="{!wrap.settingRecord.Header__c}" 
+                                                    rendered="{!IF(ISNULL(wrap.settingRecord.Header__c),false,true)}" escape="false" />
+                                            </div>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!IF(ISNULL(wrap.settingRecord.Instructional_Text__c),false,true)}">
+                                            <div class="{!'slds-size_' + wrap.settingRecord.SLDS_Column_Width__c + 'of_12 detailText'}">
+                                                <apex:outputText value="{!wrap.settingRecord.Instructional_Text__c}" escape="false"
+                                                    rendered="{!IF(ISNULL(wrap.settingRecord.Instructional_Text__c),false,true)}"/>
+                                            </div>
+                                        </apex:outputPanel>
+                                    </apex:outputPanel>
+                                </apex:repeat>
+                            </div>
+                    </div>
+                    <!-- /Form Content -->
+                </div>
+            </div>
+        </body>
+    </html>
+</apex:page>

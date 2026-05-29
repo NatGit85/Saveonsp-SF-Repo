@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deployment_Instructions__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Describe any manual steps that must be executed to successfully deploy the solution to another org.</inlineHelpText>
+    <label>Deployment Instructions</label>
+    <length>50000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

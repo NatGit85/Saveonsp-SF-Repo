@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Old_Account__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This field is being used to identify Old Accounts that will be merged into a more current account.</description>
+    <inlineHelpText>This field is being used to identify Old Accounts that will be merged into a more current account. This field is maintained by the System Administrator</inlineHelpText>
+    <label>Old Account</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

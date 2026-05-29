@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Type__c</fullName>
+    <inlineHelpText>Sub Type further defines the Member Event type.</inlineHelpText>
+    <label>Sub Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Benefit Addition</fullName>
+                <default>false</default>
+                <label>Benefit Addition</label>
+            </value>
+            <value>
+                <fullName>Benefit Replacement</fullName>
+                <default>false</default>
+                <label>Benefit Replacement</label>
+            </value>
+            <value>
+                <fullName>Client Drug List Change - Add</fullName>
+                <default>false</default>
+                <label>Client Drug List Change - Add</label>
+            </value>
+            <value>
+                <fullName>Client Drug List Change - Removal</fullName>
+                <default>false</default>
+                <label>Client Drug List Change - Removal</label>
+            </value>
+            <value>
+                <fullName>Enrollment Level Change</fullName>
+                <default>false</default>
+                <label>Enrollment Level Change</label>
+            </value>
+            <value>
+                <fullName>Go Live</fullName>
+                <default>false</default>
+                <label>Go Live</label>
+            </value>
+            <value>
+                <fullName>LAG</fullName>
+                <default>false</default>
+                <label>LAG</label>
+            </value>
+            <value>
+                <fullName>Migrating</fullName>
+                <default>false</default>
+                <label>Migrating</label>
+            </value>
+            <value>
+                <fullName>New Population to Plan/New Groups</fullName>
+                <default>false</default>
+                <label>New Population to Plan/New Groups</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Removed Population/Removed Groups</fullName>
+                <default>false</default>
+                <label>Removed Population/Removed Groups</label>
+            </value>
+            <value>
+                <fullName>Termed Benefit</fullName>
+                <default>false</default>
+                <label>Termed Benefit</label>
+            </value>
+            <value>
+                <fullName>Client Drug List Adjustments - Add</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Client Drug List Adjustments - Add</label>
+            </value>
+            <value>
+                <fullName>Client Drug List Adjustments - Removal</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Client Drug List Adjustments - Removal</label>
+            </value>
+            <value>
+                <fullName>Client Drug List Change - HIV - Add</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Client Drug List Change - HIV - Add</label>
+            </value>
+            <value>
+                <fullName>Client Drug List Change - HIV - Removal</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Client Drug List Change - HIV - Removal</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Drug List Change</controllingFieldValue>
+            <valueName>Client Drug List Change - Add</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Drug List Change</controllingFieldValue>
+            <valueName>Client Drug List Change - Removal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Drug List Change</controllingFieldValue>
+            <controllingFieldValue>New Live</controllingFieldValue>
+            <valueName>LAG</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Live</controllingFieldValue>
+            <valueName>Benefit Addition</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Live</controllingFieldValue>
+            <valueName>Benefit Replacement</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Live</controllingFieldValue>
+            <controllingFieldValue>Termed Live</controllingFieldValue>
+            <valueName>Enrollment Level Change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Live</controllingFieldValue>
+            <valueName>Go Live</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Live</controllingFieldValue>
+            <valueName>Migrating</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Live</controllingFieldValue>
+            <valueName>New Population to Plan/New Groups</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Termed Live</controllingFieldValue>
+            <valueName>Removed Population/Removed Groups</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Termed Live</controllingFieldValue>
+            <valueName>Termed Benefit</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

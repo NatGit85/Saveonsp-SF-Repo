@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enforce_Paying_Group_Exp_Date_Format</fullName>
+    <active>true</active>
+    <description>This rule requires he Paying Group Expiration Date to be of the form MM/YYYY</description>
+    <errorConditionFormula>/* If paying group card expiration date is changed and it is not blank and it is not in the format
+   MM/YYYY then throw an error.
+*/
+
+ischanged(Tertiary_Credit_Card_Expiration_Date__c) &amp;&amp;
+!isblank(Tertiary_Credit_Card_Expiration_Date__c) &amp;&amp;
+!Regex(Tertiary_Credit_Card_Expiration_Date__c,&quot;(0[1-9]|1[0-2])/\\d{4}&quot;)</errorConditionFormula>
+    <errorDisplayField>Tertiary_Credit_Card_Expiration_Date__c</errorDisplayField>
+    <errorMessage>Paying Group Card Expiration Date must be in the format MM/YYYY where MM = 01..12 and YYYY is a four digit year.</errorMessage>
+</ValidationRule>

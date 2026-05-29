@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Method__c</fullName>
+    <inlineHelpText>Maps to the case.Payment_Methodfield.  The staging processor copies this field to case.payment_method.</inlineHelpText>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ARX Allocation</fullName>
+                <default>false</default>
+                <label>ARX Allocation</label>
+            </value>
+            <value>
+                <fullName>Credit Card</fullName>
+                <default>false</default>
+                <label>Credit Card</label>
+            </value>
+            <value>
+                <fullName>CSP Override</fullName>
+                <default>false</default>
+                <label>CSP Override</label>
+            </value>
+            <value>
+                <fullName>Accredo Manual Invoicing</fullName>
+                <default>false</default>
+                <label>Accredo Manual Invoicing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

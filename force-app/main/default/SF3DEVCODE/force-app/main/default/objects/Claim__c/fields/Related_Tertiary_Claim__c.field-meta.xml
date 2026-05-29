@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Tertiary_Claim__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Related Tertiary Claim</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Claim__c.RecordType.Name</field>
+            <operation>equals</operation>
+            <value>ConnectiveRx</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Claim__c</referenceTo>
+    <relationshipLabel>CDL Claims</relationshipLabel>
+    <relationshipName>Claims</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

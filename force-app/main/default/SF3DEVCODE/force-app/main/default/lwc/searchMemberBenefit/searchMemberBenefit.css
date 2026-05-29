@@ -1,0 +1,4 @@
+.campaign-item:hover {
+    background-color: #f4f4f4; /* Light gray background on hover */
+    cursor: pointer;
+}

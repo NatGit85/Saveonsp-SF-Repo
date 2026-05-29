@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_Status_Action_Taken_not_blank</fullName>
+    <active>true</active>
+    <description>When pharmacy status is changed to review complete, then a value is required in Pharmacy Status Action Taken field</description>
+    <errorConditionFormula>RecordType.Name &lt;&gt; &apos;SPAR&apos; &amp;&amp;
+ischanged(Pharmacy_Status__c) &amp;&amp;
+ispickval(Pharmacy_Status__c,&apos;Review Completed&apos;)&amp;&amp;
+isblank(Text(Pharmacy_Status_Action_Taken__c))</errorConditionFormula>
+    <errorMessage>You must provide a value in field Pharmacy Status Action Take when Pharmacy Status is changed to Review Complete.</errorMessage>
+</ValidationRule>

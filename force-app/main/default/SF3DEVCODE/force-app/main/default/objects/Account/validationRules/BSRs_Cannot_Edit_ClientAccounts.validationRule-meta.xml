@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BSRs_Cannot_Edit_ClientAccounts</fullName>
+    <active>false</active>
+    <description>This Validation Rule restrict Billing Services, Team Leads, and Supervisors from being able to Edit Client Accounts.</description>
+    <errorConditionFormula>/*This Validation Rule restrict Billing Services, Team Leads, and Supervisors from being able to Edit Client Accounts.*/
+
+
+AND
+(
+NOT(ISNEW()),
+$RecordType.Name = &quot;Client Account&quot;,
+($Profile.Name = &quot;SaveonSP Billing Services&quot; ||
+$Profile.Name = &quot;SaveonSP Billing Services Supervisor&quot; ||
+$Profile.Name = &quot;SaveonSP Billing Services Team Lead&quot;
+
+))</errorConditionFormula>
+    <errorMessage>Billing Service Representatives, Team Leads and Supervisors are not allowed to edit Client Accounts</errorMessage>
+</ValidationRule>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Method__c</fullName>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Payment_Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AboundRX Tertiary</fullName>
+                <default>false</default>
+                <label>AboundRX Tertiary</label>
+            </value>
+            <value>
+                <fullName>Accredo Manual Invoicing</fullName>
+                <default>false</default>
+                <label>Accredo Manual Invoicing</label>
+            </value>
+            <value>
+                <fullName>ACH - Finance</fullName>
+                <default>false</default>
+                <label>ACH - Finance</label>
+            </value>
+            <value>
+                <fullName>ARX Allocation</fullName>
+                <default>false</default>
+                <label>ARX Allocation</label>
+            </value>
+            <value>
+                <fullName>Check</fullName>
+                <default>false</default>
+                <label>Check</label>
+            </value>
+            <value>
+                <fullName>Credit Card</fullName>
+                <default>false</default>
+                <label>Credit Card</label>
+            </value>
+            <value>
+                <fullName>CSP Override</fullName>
+                <default>false</default>
+                <label>CSP Override</label>
+            </value>
+            <value>
+                <fullName>Custom Copay Override</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Custom Copay Override</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Pass Through Tertiary</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pass Through Tertiary</label>
+            </value>
+            <value>
+                <fullName>Regular Tertiary</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Regular Tertiary</label>
+            </value>
+            <value>
+                <fullName>RxSense</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>RxSense</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Approved</controllingFieldValue>
+            <valueName>AboundRX Tertiary</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Approved</controllingFieldValue>
+            <valueName>Accredo Manual Invoicing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Approved</controllingFieldValue>
+            <valueName>ACH - Finance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Approved</controllingFieldValue>
+            <valueName>ARX Allocation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Approved</controllingFieldValue>
+            <valueName>Check</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Approved</controllingFieldValue>
+            <valueName>Credit Card</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Approved</controllingFieldValue>
+            <valueName>CSP Override</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

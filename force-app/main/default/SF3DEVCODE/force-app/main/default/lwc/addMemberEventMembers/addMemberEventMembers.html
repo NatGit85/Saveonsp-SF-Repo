@@ -1,0 +1,101 @@
+<template>
+    <div if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading..." variant="brand">
+        </lightning-spinner>
+    </div>
+    <div class="slds-p-around_medium">
+        <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-end">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12"
+                if:true={sourceOptions.data}>
+                <lightning-combobox onchange={handleChange} data-which="contactSource" value={pageData.contactSource}
+                    label="Contact Source" options={sourceOptions.data.values}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12"
+                if:true={statusOptions.data}>
+                <lightning-combobox onchange={handleChange} data-which="patientStatus" value={pageData.patientStatus}
+                    label="Patient Status" options={statusOptions.data.values}></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_2-of-12">
+                <lightning-input onchange={handleChange} data-which="goLiveDate" value={pageData.goLiveDate} type="date"
+                    label="Go Live Date"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_2-of-12">
+                <lightning-input onchange={handleChange} data-which="drugDate" value={pageData.drugDate} type="date"
+                    label="Drug Add Date"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_2-of-12">
+                <lightning-button onclick={handleSearch} label="Search"></lightning-button>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-p-top_medium" if:true={count}>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                <p>{count} members were found that meet the search criteria above.
+                    Please search for a Call Campaign, set the Call Campaign Status, and click the Add Members button.
+                </p>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-p-top_medium" if:false={count}>
+            <div if:true={isSearchClicked}>
+                0 members were found that meet the search criteria above.
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-gutters slds-p-top_medium" if:true={count}>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12">
+                <lightning-record-edit-form object-api-name="Contact">
+                    <lightning-input-field field-name='Call_Campaign__c' data-id='callCampaignField'
+                        value={callCampaignData.callCampaignId}></lightning-input-field>
+                </lightning-record-edit-form>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_3-of-12"
+                if:true={campaignStatusOptions.data}>
+                <lightning-combobox label="Call Campaign Status" onchange={handleCallCampaignChange}
+                    value={callCampaignData.callCampaignStatus} options={campaignStatusOptions.data.values}>
+
+                </lightning-combobox>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-gutters slds-p-top_medium" if:true={count}>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_6-of-12">
+                <lightning-button class="slds-float_right" label="Add Members" variant="brand"
+                    onclick={handleAddMembers}>
+
+                </lightning-button>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-large-size_6-of-12">
+                <lightning-button class="" label="Cancel" onclick={handleCancel}></lightning-button>
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-gutters slds-p-top_medium" if:true={contactFailedList.length}>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-large-size_12-of-12">
+                Updates Failed for below contacts
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-top_small">
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered"
+                    aria-label="Example default base table of Opportunities">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Contact Name">Contact Name</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Date of Birth">Date of Birth</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={contactFailedList} for:item="con">
+                            <tr class="slds-hint-parent" key={con.Id}>
+                                <td data-label="Contact Name">
+                                    <div class="slds-truncate" title={con.Name}>{con.Name}</div>
+                                </td>
+                                <td data-label="Date of Birth">
+                                    <div class="slds-truncate" title={con.BirthDate}>{con.BirthDate}</div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</template>

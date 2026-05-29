@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Parent_Account__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <inlineHelpText>Identifies the parent account.  If a client or prospect account has this parent account, the associated pharmacy network will be assigned to the client/prospect.</inlineHelpText>
+    <label>Parent Account</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Parent Account must be a client account</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Client Account</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Pharmacy Assignments</relationshipLabel>
+    <relationshipName>Pharmacy_Assignments</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

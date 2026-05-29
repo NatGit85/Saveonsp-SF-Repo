@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Level_Equals_Carrier</fullName>
+    <active>false</active>
+    <description>If carrier value is selected, carrier field cannot be blank</description>
+    <errorConditionFormula>AND( 
+ISBLANK( Carrier__c ), 
+ISPICKVAL( zdelEnrollment_Level__c ,&quot;carrier&quot;))</errorConditionFormula>
+    <errorDisplayField>zdelEnrollment_Level__c</errorDisplayField>
+    <errorMessage>Please enter carrier number</errorMessage>
+</ValidationRule>

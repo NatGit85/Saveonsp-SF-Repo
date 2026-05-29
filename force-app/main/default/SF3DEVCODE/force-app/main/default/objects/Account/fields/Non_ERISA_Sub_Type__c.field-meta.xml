@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_ERISA_Sub_Type__c</fullName>
+    <inlineHelpText>Non-ERISA Sub-Type is required when Non-ERISA is selected in the ERISA Status</inlineHelpText>
+    <label>Non-ERISA Sub-Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>ERISA_Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Church Plan</fullName>
+                <default>false</default>
+                <label>Church Plan</label>
+            </value>
+            <value>
+                <fullName>Governmental Entity</fullName>
+                <default>false</default>
+                <label>Governmental Entity</label>
+            </value>
+            <value>
+                <fullName>School District</fullName>
+                <default>false</default>
+                <label>School District</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Non-ERISA</controllingFieldValue>
+            <valueName>Church Plan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Non-ERISA</controllingFieldValue>
+            <valueName>Governmental Entity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Non-ERISA</controllingFieldValue>
+            <valueName>School District</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Non-ERISA</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

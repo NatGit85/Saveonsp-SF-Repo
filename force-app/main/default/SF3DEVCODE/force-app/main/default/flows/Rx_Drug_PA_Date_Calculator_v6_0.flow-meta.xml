@@ -1,0 +1,3369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Card_Number_Blank</name>
+        <label>Card Number Blank?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>PA_Date_Calculations</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Assign_Max_Start_Date</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>pdId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>PA_Date_Calculations</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>varcardNumberBlank</assignToReference>
+            <name>isBlank</name>
+        </outputParameters>
+    </actionCalls>
+    <actionCalls>
+        <description>Convert a date field to text in MM/DD/YYYY format</description>
+        <name>Format_start_date_to_text</name>
+        <label>Format Start Date to Text</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>DateFormatUtils</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Reenrollment_Rule</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>inputDate</name>
+            <value>
+                <elementReference>varNoREliveStartDate</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>DateFormatUtils</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>zdel_varCSPBlanketPA1StartDate</assignToReference>
+            <name>formattedDate</name>
+        </outputParameters>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Max_Start_Date</name>
+        <label>Assign Max Start Date</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varMaxStartDate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varMaxDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Does_Member_meet_Criteria_for_PA_Date_Calc</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Temp_assignment</name>
+        <label>Temp assignment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varPADClog.OTO_Valid__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varPriorYearRej73</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varPADClog.CSP_Rej73_PA_End__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCSPRej73EndDate</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varPADClog.Reenrollment_Rule__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>&quot;[&quot; &amp; TEXT({!Get_PD.Drug__r.Reenrollment_Rule__c}) &amp; &quot;]&quot;</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>No_Reenrollment_Screen_3_Live</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>Additional_action_required</name>
+        <choiceText>Additional action required</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Additional action required</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Member_client_terming_earlier_than_PA_End</name>
+        <choiceText>Member/client terming earlier than PA End</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Member/client terming earlier than PA End</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>No</name>
+        <choiceText>No</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>No</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Other</name>
+        <choiceText>Other</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Other</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Yes</name>
+        <choiceText>Yes</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Yes</stringValue>
+        </value>
+    </choices>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <decisions>
+        <description>If the user approves the SF RxDrug field changes then update the Rx Drug record.</description>
+        <name>CY_SF_Field_Changes_Approved</name>
+        <label>CY SF Field Changes Approved?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CY_Yes_SF_Field_Changes_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>YE_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Yes</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CY_Update_RxDrug</targetReference>
+            </connector>
+            <label>CY Yes SF Field Changes Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Decision_Outside_pharmacy</name>
+        <label>Outside pharmacy</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_client_live</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_outside_pharmacy</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_PD.Outside_Pharmacy_Name__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Screen0_Outside_Pharmacy</targetReference>
+            </connector>
+            <label>Yes outside pharmacy</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Note: Card_Number__c is encrypted and can&apos;t be used in the varFieldsNotBlank formula.
+Outcome Order
+Default Outcome
+To reorder a row, press Spacebar. To move the selected row, use the arrow keys.
+Outcome Details
+*Label
+Yes - criteria met
+*Outcome API Name
+Yes_criteria_met
+Condition Requirements to Execute Outcome</description>
+        <name>Does_Member_meet_Criteria_for_PA_Date_Calc</name>
+        <label>Does Member meet Criteria for PA Date Calc?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Screen_Calc_cannot_be_run</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_criteria_met</name>
+            <conditionLogic>1 and (2 or 3) and (4 or 5 or 6 or 7 or 9) and 8 and 10</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_PD.Enrollment_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Enrolled</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_PD.Drug__r.Date_Removed_from_SOSP_Drug_List__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_PD.Drug__r.Date_Removed_from_SOSP_Drug_List__c</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDate</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varcardNumberBlank</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_PD.Copay_Bin__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_PD.PCN__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_PD.Group_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varDrugNoLongerAvailable</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_PD.Copay_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varOTOValidTimeOfferDay</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PA_Date_Calc_Screen1</targetReference>
+            </connector>
+            <label>Yes - criteria met</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check to see if a client/member is live.  If they are live then we present the Rej73 screen.</description>
+        <name>Is_client_live</name>
+        <label>Is client live</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Format_start_date_to_text</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Live</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varClientLive</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>NoRe_Screen2_Rej73</targetReference>
+            </connector>
+            <label>Yes Live</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks to see if reenrollment rule is one time offer</description>
+        <name>One_Time_Offer</name>
+        <label>One Time Offer</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Decision_Outside_pharmacy</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_OTO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_PD.Drug__r.Reenrollment_Rule__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>One Time Offer</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Screen_one_time_offer</targetReference>
+            </connector>
+            <label>Yes OTO</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>OTO_SF_Field_Changes_Approved</name>
+        <label>OTO SF Field Changes Approved</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_OTO_SF_Field_Changes_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OTO_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Yes</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CY_Update_RxDrug</targetReference>
+            </connector>
+            <label>Yes OTO SF Field Changes Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Outside_Pharmacy_has_CPA_info</name>
+        <label>Outside Pharmacy has CPA info</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Log_Record_Outside_Pharmacy_not_setup</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_pharmacy_has_info</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>RB_Outside_Pharmacy_Prompt</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Yes</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Is_client_live</targetReference>
+            </connector>
+            <label>Yes pharmacy has info</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Determines which branch to take based on reenrollment rule</description>
+        <name>Reenrollment_Rule</name>
+        <label>Reenrollment Rule</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>No_Matching_Reenrollment_Rule</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>No_Reenrollment</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_PD.Reenrollment_Rule__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>No Reenrollment</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Temp_assignment</targetReference>
+            </connector>
+            <label>No Reenrollment</label>
+        </rules>
+        <rules>
+            <name>Calendar_Year</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_PD.Reenrollment_Rule__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Calendar Year</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Year_End</targetReference>
+            </connector>
+            <label>Calendar Year</label>
+        </rules>
+        <rules>
+            <name>path_One_Time_Offer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_PD.Drug__r.Reenrollment_Rule__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>One Time Offer</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>OTO_Screen_1</targetReference>
+            </connector>
+            <label>One Time Offer</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the user approves the SF RxDrug field changes then update the Rx Drug record.</description>
+        <name>SF_Field_Changes_Approved</name>
+        <label>SF Field Changes Approved?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_SF_Field_Changes_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NORE_Screen3_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Yes</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>NoRE_Update_RxDrug</targetReference>
+            </connector>
+            <label>Yes SF Field Changes Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If year end, prompt the user for CPA Reenrollment</description>
+        <name>Year_End</name>
+        <label>Year End?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>CY_Screen_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Year_End</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varYearEndBoolean</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varClientLiveNextYear</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Screen_CPA_Reenrollment</targetReference>
+            </connector>
+            <label>Yes Year End</label>
+        </rules>
+    </decisions>
+    <description>January 2026 release</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Generates the text and dates for CSP Blanket PA 1</description>
+        <name>varBlock_CSPBlanketPA1</name>
+        <dataType>String</dataType>
+        <expression>  BR() &amp; &quot;&lt;u&gt;CSP Blanket PA:&lt;/u&gt;&quot; &amp; BR() &amp; &quot;Start Date: &quot; &amp; {!varCSPBlanketPA1StartDate} &amp; BR() &amp; &quot;End Date: &quot; &amp; {!varCSPBlanketPA1EndDate} &amp; BR() &amp; &quot; &quot;</expression>
+    </formulas>
+    <formulas>
+        <description>Generates the CSP Blanket PA 2 block of text if year end is true.  If not year end then the block is empty.</description>
+        <name>varBlock_CSPBlanketPA2</name>
+        <dataType>String</dataType>
+        <expression>IF({!varYearEndBoolean} &amp;&amp; {!CYScreen_Reenrollment} != &quot;Yes&quot; || {!varPriorYearRej73},
+  BR() &amp;  &quot;&lt;u&gt;CSP Blanket PA #2:&lt;/u&gt;&quot; &amp; BR() &amp; &quot;Start Date: &quot; &amp; {!varCSPBlanketPA2StartDate} &amp; BR() &amp; &quot;End Date: &quot; &amp; 
+  {!varCSPBlanketPA2endDate} &amp; BR(),
+  &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Holds the text for the CSP Rej73 PA block.</description>
+        <name>varBlock_CSPRej73PA</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  {!rb_is_member_rej73} = &quot;Yes&quot;,
+  &quot;&lt;u&gt;CSP REJ73 PA:&lt;/u&gt;&quot; &amp; BR() &amp; &quot;Start Date: &quot; &amp; {!varCSPRej73StartDate}&amp; BR() &amp; &quot;End Date: &quot; &amp; {!varCSPRej73EndDate} &amp; BR(),
+  &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Prints out the breadcrumb trail ie. &quot;Reenrollment Rule, Live, Year End, Rej 73&quot;</description>
+        <name>varBreadcrumb</name>
+        <dataType>String</dataType>
+        <expression>&quot;&lt;b&gt;&quot;  &amp; &quot;Decision Path: &quot; &amp; {!Get_PD.Reenrollment_Rule__c} &amp; &quot;,&quot; &amp;
+if({!varClientLive},&quot;Post Go Live, &quot;,&quot;Pre Go live, &quot;) &amp;
+if({!varYearEndBoolean},&quot;Year End, &quot;,&quot;Not Year End, &quot;) &amp;
+if({!rb_is_member_rej73} = &quot;Yes&quot;,&quot;Rej 73&quot;,&quot;Not Rej 73&quot;) &amp; &quot;  &lt;/b&gt;&quot; &amp;
+BR()</expression>
+    </formulas>
+    <formulas>
+        <description>A clean string with no HTML markup tags.  This value is stored in the PADC log record.</description>
+        <name>varBreadcrumbNoHTML</name>
+        <dataType>String</dataType>
+        <expression>&quot;Decision Path: &quot; &amp; {!Get_PD.Reenrollment_Rule__c} &amp; &quot;, &quot; &amp;
+if({!varClientLive},&quot;Post Go Live, &quot;,&quot;Pre Go live, &quot;) &amp;
+if({!varYearEndBoolean},&quot;Year End, &quot;,&quot;Not Year End, &quot;) &amp;
+if({!rb_is_member_rej73} = &quot;Yes&quot;,&quot;Rej 73&quot;,&quot;Not Rej 73&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Returns true if varMaxDate &lt;= today</description>
+        <name>varClientLive</name>
+        <dataType>Boolean</dataType>
+        <expression>if({!varMaxDate} &lt;= {!varToday},True,False)</expression>
+    </formulas>
+    <formulas>
+        <description>If varMaxDate is next year, then return true, else return false</description>
+        <name>varClientLiveNextYear</name>
+        <dataType>Boolean</dataType>
+        <expression>{!varMaxDate} &gt; DATE(YEAR({!varToday}), 12, 31)</expression>
+    </formulas>
+    <formulas>
+        <description>End date for PA1 block</description>
+        <name>varCSPBlanketPA1EndDate</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+ TEXT( {!Get_PD.Drug__r.Reenrollment_Rule__c}),
+
+  /* ===== When: One Time Offer ===== */
+  &quot;One Time Offer&quot;,
+    /* Date Member Called + One Time Offer Days (if valid OTO) */
+    IF(
+      {!varValidOTO},
+      /* If OTO is valid, end date = Date Member Called + OTO Days */
+        RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!Date_Member_Called} + {!Get_PD.Drug__r.One_Time_Offer_Days__c})),2) &amp; &quot;/&quot; &amp;
+        RIGHT(&quot;0&quot; &amp; TEXT(DAY({!Date_Member_Called} + {!Get_PD.Drug__r.One_Time_Offer_Days__c})),2) &amp; &quot;/&quot; &amp;
+        TEXT(YEAR({!Date_Member_Called} + {!Get_PD.Drug__r.One_Time_Offer_Days__c})),
+      &quot;&quot; /* OTO not valid */
+      ),
+
+  /* ===== When: Calendar Year ===== */
+  &quot;Calendar Year&quot;,
+    IF({!varPriorYearRej73},  /* if a rej73 date is from last year, then set the blanket 1 end date to varCSPRej73EndDate */
+       &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday}) - 1),
+    IF(
+      {!CYScreen_Reenrollment} = &quot;Yes&quot;,
+      /* Next calendar year (use +1 on YEAR, not on the Date) */
+      &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday}) + 1),
+      /* Otherwise this year if live, else year of varMaxDate */
+      IF(
+        {!varClientLive},
+        &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday})),
+        &quot;12/31/&quot; &amp; TEXT(YEAR({!varMaxDate}))
+      )
+    )),
+
+  /* ===== When: No Reenrollment ===== */
+  &quot;No Reenrollment&quot;,
+   IF({!varPriorYearRej73},  /* if a rej73 date is from last year, then set the blanket 1 end date to varCSPRej73EndDate */
+       &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday}) - 1),
+    IF(
+      {!varClientLive},
+      &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday})),
+      &quot;12/31/&quot; &amp; TEXT(YEAR({!varMaxDate}))
+    )),
+
+  /* ===== Default (any other rule) ===== */
+  &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Input:  varNORELiveStartDate  
+Converts the date variable into a string MM/DD/YYYY for No Reenrollment and Calendar Year rule.  For OTO, returns a date if OTO is valid otherwise returns an empty string.</description>
+        <name>varCSPBlanketPA1StartDate</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  {!Get_PD.Drug__r.Reenrollment_Rule__c},
+
+  /* --- One Time Offer Rule --- */
+  &quot;One Time Offer&quot;,
+    IF(
+      {!varValidOTO},
+      /* if OTO is valid return start date else return empty string */
+      IF(
+        {!varClientLive},
+        /* Client is live */
+        IF(
+          {!rb_is_member_rej73} = &quot;Yes&quot;,    /* member is reject 73 */
+          /* Client is Rej73: start date = Rej73 Date - 1 */
+          RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!What_is_the_oldest_73_Rejection} - 1)),2) &amp; &quot;/&quot; &amp;
+          RIGHT(&quot;0&quot; &amp; TEXT(DAY({!What_is_the_oldest_73_Rejection} - 1)),2) &amp; &quot;/&quot; &amp;
+          TEXT(YEAR({!What_is_the_oldest_73_Rejection} -1 )),
+          /* Else (not Rej73): use Date Member Called */
+          RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!Date_Member_Called})),2) &amp; &quot;/&quot; &amp;
+          RIGHT(&quot;0&quot; &amp; TEXT(DAY({!Date_Member_Called})),2) &amp; &quot;/&quot; &amp;
+          TEXT(YEAR({!Date_Member_Called}))
+        ),
+        /* Client is NOT live: use Max Date */
+        RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!varMaxDate})),2) &amp; &quot;/&quot; &amp;
+        RIGHT(&quot;0&quot; &amp; TEXT(DAY({!varMaxDate})),2) &amp; &quot;/&quot; &amp;
+        TEXT(YEAR({!varMaxDate}))
+      ),
+      &quot;&quot;  /* if OTO not valid */
+    ),
+
+  /* --- Calendar Year Rule --- */
+  &quot;Calendar Year&quot;,
+    IF(
+      {!CYScreen_Reenrollment} = &quot;Yes&quot;,
+      &quot;01/01/&quot; &amp; TEXT(YEAR({!varToday}) + 1),
+      RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!varNoREliveStartDate})),2) &amp; &quot;/&quot; &amp;
+      RIGHT(&quot;0&quot; &amp; TEXT(DAY({!varNoREliveStartDate})),2) &amp; &quot;/&quot; &amp;
+      TEXT(YEAR({!varNoREliveStartDate}))
+    ),
+
+  /* --- Else (No Reenrollment rule) --- */
+  RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!varNoREliveStartDate})),2) &amp; &quot;/&quot; &amp;
+  RIGHT(&quot;0&quot; &amp; TEXT(DAY({!varNoREliveStartDate})),2) &amp; &quot;/&quot; &amp;
+  TEXT(YEAR({!varNoREliveStartDate}))
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Calculates the end date for the CSP Blanket PA 2 block</description>
+        <name>varCSPBlanketPA2endDate</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+   {!Get_PD.Drug__r.Reenrollment_Rule__c},
+
+   &quot;No Reenrollment&quot;,
+      IF(
+         {!varYearEndBoolean} &amp;&amp; NOT({!varClientLiveNextYear}) ||  {!varPriorYearRej73},
+         &quot;12/31/&quot; &amp;
+            IF(
+               {!varPriorYearRej73},
+               TEXT(YEAR({!varToday})),
+               TEXT(YEAR({!varToday}) + 1)
+            ),
+         &quot;&quot;
+      ),
+
+   &quot;Calendar Year&quot;,
+      IF(
+         {!varYearEndBoolean} &amp;&amp;
+         {!CY_Member_Reenrolled} = &quot;Yes&quot; &amp;&amp;
+         {!CYScreen_Reenrollment} != &quot;Yes&quot; ||
+          {!varPriorYearRej73},
+         &quot;12/31/&quot; &amp;
+            IF(
+               {!varPriorYearRej73},
+               TEXT(YEAR({!varToday})),
+               TEXT(YEAR({!varToday}) + 1)
+            ),
+         &quot;&quot;
+      ),
+
+   &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>If the client is live this year, then return 01/01/next_year, else return &quot;&quot;.</description>
+        <name>varCSPBlanketPA2StartDate</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  {!Get_PD.Drug__r.Reenrollment_Rule__c},
+
+  &quot;No Reenrollment&quot;,
+    IF(
+      ( {!varYearEndBoolean} &amp;&amp; NOT({!varClientLiveNextYear}) ) || {!varPriorYearRej73},
+      &quot;01/01/&quot; &amp;
+        IF(
+          {!varPriorYearRej73},
+          TEXT(YEAR({!varToday})),
+          TEXT(YEAR({!varToday}) + 1)
+        ),
+      &quot;&quot;
+    ),
+
+  &quot;Calendar Year&quot;,
+    IF(
+      ( {!varYearEndBoolean} &amp;&amp;
+        {!CY_Member_Reenrolled} = &quot;Yes&quot; &amp;&amp;
+        {!CYScreen_Reenrollment} != &quot;Yes&quot;
+      ) || {!varPriorYearRej73},
+      &quot;01/01/&quot; &amp;
+        IF(
+          {!varPriorYearRej73},
+          TEXT(YEAR({!varToday})),
+          TEXT(YEAR({!varToday}) + 1)
+        ),
+      &quot;&quot;
+    ),
+
+  &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Calculates the Rej73 end date based on the Screen answer &quot;Is this member rej 73?&quot;.  If yes, the formula yields a formatted date MM/DD/YYY, otherwise it returns an empty string.  This variable is mapped to log field CSPRej73End (Text)</description>
+        <name>varCSPRej73EndDate</name>
+        <dataType>String</dataType>
+        <expression>CASE({!Get_PD.Reenrollment_Rule__c},
+&quot;One Time Offer&quot;,
+    IF(  {!rb_is_member_rej73} &lt;&gt; &quot;Yes&quot;, &quot;&quot;, {!varCSPBlanketPA1EndDate}),
+/* Else Reenrollment or CY rule */
+    IF(  {!rb_is_member_rej73} &lt;&gt; &quot;Yes&quot;, &quot;&quot;,&quot;12/31/&quot; &amp; Text(Year({!What_is_the_oldest_73_Rejection})))
+) /* end case */</expression>
+    </formulas>
+    <formulas>
+        <description>Converts the Rej73 date from the screen component and converts it to a text date MM/DD/YYYY.  If not reject 73 then it returns nothing.</description>
+        <name>varCSPRej73StartDate</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    {!rb_is_member_rej73} &lt;&gt; &quot;Yes&quot;,
+    &quot;&quot;,
+    RIGHT(&quot;0&quot; &amp; TEXT(MONTH({!What_is_the_oldest_73_Rejection})), 2) &amp; &quot;/&quot; &amp;
+    RIGHT(&quot;0&quot; &amp; TEXT(DAY({!What_is_the_oldest_73_Rejection})), 2) &amp; &quot;/&quot; &amp;
+    TEXT(YEAR({!What_is_the_oldest_73_Rejection}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>varCYPAEditNumber</name>
+        <dataType>String</dataType>
+        <expression>BLANKVALUE({!CY_PA_Edit_Number},{!Get_PD.PA_Edit_Number__c})</expression>
+    </formulas>
+    <formulas>
+        <description>Converts Date Member Called (Date) to Text MM/DD/YYYY</description>
+        <name>varDateMemberCalled</name>
+        <dataType>String</dataType>
+        <expression>TEXT(MONTH({!Date_Member_Called})) &amp; &quot;/&quot; &amp;TEXT(DAY({!Date_Member_Called})) &amp; &quot;/&quot; &amp; TEXT(YEAR({!Date_Member_Called}))</expression>
+    </formulas>
+    <formulas>
+        <description>If the Rx Drug.Drug = Contact.Drug Add Drug (case insensitive), then this field will contain the Contact.Drug Add Date, otherwise it will be null.</description>
+        <name>varDrugAddDate</name>
+        <dataType>Date</dataType>
+        <expression>if(
+  CONTAINS(UPPER({!Get_PD.Contact__r.Drug_Add_Drug__c}),UPPER({!Get_PD.Drug__r.Name})),
+  {!Get_PD.Contact__r.Drug_Add_Date__c},
+  null
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Examines Drug__c fields Date_removed_from_SOSP_drug_list__c and Program_Expiration__c.  If either field has a date value less than today, return true else return false</description>
+        <name>varDrugNoLongerAvailable</name>
+        <dataType>Boolean</dataType>
+        <expression>{!Get_PD.Drug__r.Date_Removed_from_SOSP_Drug_List__c} &lt;= Today() ||
+ {!Get_PD.Drug__r.Program_Expiration__c} &lt;= Today()</expression>
+    </formulas>
+    <formulas>
+        <description>provides the URL of the drug record on the RX Drug.</description>
+        <name>varDrugURL</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_370}, FIND(&quot;/services&quot;, {!$Api.Partner_Server_URL_370}) - 1)
+&amp; &quot;/lightning/r/Drug__c/&quot; &amp; {!Get_PD.Drug__c} &amp; &quot;/view&quot;</expression>
+    </formulas>
+    <formulas>
+        <description>Used to clear CPA Reenrollment Date and PA Expiration Date fields on PD record.</description>
+        <name>varEmptyDate</name>
+        <dataType>Date</dataType>
+        <expression>null</expression>
+    </formulas>
+    <formulas>
+        <description>Returns the last day of next year</description>
+        <name>varEnd_of_Next_Year</name>
+        <dataType>String</dataType>
+        <expression>IF({!varClientLiveNextYear},&quot;&quot;,&quot;12/31/&quot; &amp; TEXT(YEAR(TODAY())+1))</expression>
+    </formulas>
+    <formulas>
+        <description>Returns 1/1/next year</description>
+        <name>varEndofCurrentYearPlusOne</name>
+        <dataType>String</dataType>
+        <expression>&quot;1/1/&quot; &amp; TEXT(YEAR({!varToday}) + 1)</expression>
+    </formulas>
+    <formulas>
+        <description>Checks fields on PD to determine if PA Date Calculator should be active. If at least one field is not blank then the formula returns TRUE.</description>
+        <name>varFieldsNotBlank</name>
+        <dataType>Boolean</dataType>
+        <expression>/* If any one of the fields below is not blank return TRUE
+*/
+OR(
+!ISBLANK({!Get_PD.Copay_Bin__c}),
+!ISBLANK({!Get_PD.PCN__c}),
+!ISBLANK({!Get_PD.Group_ID__c}),
+!ISBLANK({!Get_PD.Copay_ID__c}),
+!{!varcardNumberBlank}
+)</expression>
+    </formulas>
+    <formulas>
+        <description>If the current URL contains &quot;--&quot; then return true since only sandboxes have &quot;--&quot; in the URL.</description>
+        <name>varIsSandbox</name>
+        <dataType>Boolean</dataType>
+        <expression>CONTAINS(LOWER({!$Api.Partner_Server_URL_610}), &quot;--&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Contains the greater of fields Contact.Drug_Add_Date, Contact.Benefit.Service_Offering_State_Date and Contact.Client_Member.Start_Date</description>
+        <name>varMaxDate</name>
+        <dataType>Date</dataType>
+        <expression>DATE(1970,1,1) + 
+MAX(
+    BLANKVALUE( {!varDrugAddDate}, DATE(1970,1,1) ) - DATE(1970,1,1),
+    BLANKVALUE( {!Get_Current_Client_Member.Start_Date__c}, DATE(1970,1,1) ) - DATE(1970,1,1),
+    BLANKVALUE( {!Get_PD.Contact__r.Benefit__r.Service_Offering_Start_Date__c}, DATE(1970,1,1) ) - DATE(1970,1,1)
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Returns varMaxDate as a formatted text value MM/DD/YYYY</description>
+        <name>varMaxDateFormatted</name>
+        <dataType>String</dataType>
+        <expression>TEXT(MONTH({!varMaxDate})) &amp; &quot;/&quot; &amp;
+TEXT(DAY({!varMaxDate})) &amp; &quot;/&quot; &amp;
+TEXT(YEAR({!varMaxDate}))</expression>
+    </formulas>
+    <formulas>
+        <description>If drug__r.NDC_Specific_Notes__c is blank then return &quot;none&quot; otherwise return drug__r.NDC_Specific_Notes__c.</description>
+        <name>varNDCSpecificNote</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Get_PD.Drug__r.NDC_Specific_Notes__c}),&quot;None&quot;,{!Get_PD.Drug__r.NDC_Specific_Notes__c})</expression>
+    </formulas>
+    <formulas>
+        <description>For No Reenrollment, if the client is live, the user will be prompted for Reject 73.  If Reject 73 is yes, then this variable will return the Reject 73 date.  If the varMaxDate  (Start Date) is in the past, return Today() -1 else return the  {!varMaxDateFormatted} date</description>
+        <name>varNoREliveStartDate</name>
+        <dataType>Date</dataType>
+        <expression>IF({!rb_is_member_rej73} = &apos;Yes&apos;,{!What_is_the_oldest_73_Rejection} -1, 
+IF({!varMaxDate} &lt; {!varToday},  {!varToday} - 1, {!varMaxDate}))</expression>
+    </formulas>
+    <formulas>
+        <description>If the reenrollment rule is OTO and the Drug.one_time_offer_days__c is numeric then return true, else return false</description>
+        <name>varOTOValidTimeOfferDay</name>
+        <dataType>Boolean</dataType>
+        <expression>IF ({!Get_PD.Reenrollment_Rule__c} = &quot;One Time Offer&quot;,
+    IF({!Get_PD.Drug__r.One_Time_Offer_Days__c} &gt; 0,true,false),
+true)</expression>
+    </formulas>
+    <formulas>
+        <description>This formula will return a dynamic text string listing the fields and statuses that must be corrected before the date calculator can be run for a member&apos;s prescribed drug</description>
+        <name>varPA_Calc_Cannot_Run_Message</name>
+        <dataType>String</dataType>
+        <expression>/*
+Dynamic Error Message for PA Date Calc - displayed if data that must be corrected before the calculator can be run.
+*/
+
+IF(
+  TEXT({!Get_PD.Enrollment_Status__c}) &lt;&gt; &quot;Enrolled&quot;,
+  BR() &amp;
+  &quot;❌  &lt;b&gt;Status not valid:&lt;/b&gt; -- Drug Enrollment Status must be Enrolled. &quot;,
+  &quot;&quot;
+)
+&amp;
+IF(
+  NOT({!varFieldsNotBlank}),
+  BR() &amp;
+  &quot;❌  &lt;b&gt;Missing Data:&lt;/b&gt;  -- Copay Assistance information incomplete.&quot;,
+  &quot;&quot;
+)
+&amp;
+IF(
+  {!Get_PD.Drug__r.Date_Removed_from_SOSP_Drug_List__c} &lt; today() ||  
+  {!Get_PD.Drug__r.Program_Expiration__c} &lt; today(),
+  BR() &amp;
+  &quot;❌  &lt;b&gt;Drug removed from SaveonSP Coverage&lt;/b&gt; -- Drug page indicates this drug is no longer eligible.  Contact TLQ with questions.&quot;,
+  &quot;&quot;
+) &amp;
+IF(
+{!RB_Outside_Pharmacy_Prompt}= &quot;No&quot;,
+  BR() &amp;
+  &quot;❌  &lt;b&gt;Alert&lt;/b&gt; -- Outside Pharmacy Requirement Incomplete.  Do not release any PAs until pharmacy has both tertiary and CPA info on file OR required attempts have been made.&quot;,
+  &quot;&quot;
+) &amp;
+IF(
+NOT({!varOTOValidTimeOfferDay}),
+  BR() &amp;
+  &quot;❌  &lt;b&gt;Alert&lt;/b&gt; -- One Time Offer drug is missing One Time Offer Days.  Report this issue to technical support.&quot;,
+  &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>If the user provides an new PA Edit Number then return the new PA Edit Number value, otherwise send the existing PA Edit Number from the PD record.</description>
+        <name>varPAEditNumber</name>
+        <dataType>String</dataType>
+        <expression>CASE({!Get_PD.Reenrollment_Rule__c}, 
+    &quot;No Reenrollment&quot;,
+         BLANKVALUE({!NORE_PA_Edit_Number},{!Get_PD.PA_Edit_Number__c}),
+     &quot;Calendar Year&quot;,
+         BLANKVALUE({!CY_PA_Edit_Number},{!Get_PD.PA_Edit_Number__c}),
+     &quot;One Time Offer&quot;,
+         BLANKVALUE({!OTOPA_Edit_Number},{!Get_PD.PA_Edit_Number__c}),
+       &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Boolean variable used to determine how CSP Blanket PA1 and CSP Blanket PA2 should display.  If Rej73 is in the prior year and YEAR(Rej73Date ) != YEAR(varToday) then true else false.</description>
+        <name>varPriorYearRej73</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!rb_is_member_rej73} = &quot;Yes&quot; &amp;&amp; YEAR({!What_is_the_oldest_73_Rejection}) != YEAR({!varToday}),true,false)</expression>
+    </formulas>
+    <formulas>
+        <name>varSFProposedCPAReenrollment_Date</name>
+        <dataType>Date</dataType>
+        <expression>/* Converts &quot;M/D/YYYY&quot; or &quot;MM/DD/YYYY&quot; text to a Date */
+DATE(
+  VALUE(RIGHT(SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;), 4)),  /* year */
+  VALUE(
+    LEFT(
+      SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;),
+      FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;)) - 1
+    )
+  ),  /* month */
+  VALUE(
+    MID(
+      SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;),
+      FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;)) + 1,
+      FIND(
+        &quot;/&quot;, 
+        SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;), 
+        FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;)) + 1
+      ) 
+      - FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedCPAReenrollmentText}, &quot; &quot;, &quot;&quot;)) - 1
+    )
+  )  /* day */
+)</expression>
+    </formulas>
+    <formulas>
+        <name>varSFProposedCPAReenrollmentText</name>
+        <dataType>String</dataType>
+        <expression>IF(
+  {!Get_PD.Reenrollment_Rule__c} = &quot;Calendar Year&quot;,
+  IF(
+    OR(
+      AND({!varYearEndBoolean}, {!CY_Member_Reenrolled} = &quot;Yes&quot;),
+      {!varClientLiveNextYear}
+    ),
+    LPAD(TEXT(MONTH({!varSFProposedPAExpiration_Date} + 1)), 2, &quot;0&quot;) &amp; &quot;/&quot; &amp;
+    LPAD(TEXT(DAY({!varSFProposedPAExpiration_Date} + 1)), 2, &quot;0&quot;) &amp; &quot;/&quot; &amp;
+    TEXT(YEAR({!varSFProposedPAExpiration_Date} + 1)),
+    {!varEndofCurrentYearPlusOne}
+  ),
+  &quot;N/A&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>varSFProposedPAExpiration_Date</name>
+        <dataType>Date</dataType>
+        <expression>/* Converts &quot;M/D/YYYY&quot; or &quot;MM/DD/YYYY&quot; text to a Date */
+DATE(
+  VALUE(RIGHT(SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;), 4)),  /* year */
+  VALUE(
+    LEFT(
+      SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;),
+      FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;)) - 1
+    )
+  ),  /* month */
+  VALUE(
+    MID(
+      SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;),
+      FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;)) + 1,
+      FIND(
+        &quot;/&quot;, 
+        SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;), 
+        FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;)) + 1
+      ) 
+      - FIND(&quot;/&quot;, SUBSTITUTE({!varSFProposedPAExpirationDate_Text}, &quot; &quot;, &quot;&quot;)) - 1
+    )
+  )  /* day */
+)</expression>
+    </formulas>
+    <formulas>
+        <description>If year end then return end of next year else return end of this year</description>
+        <name>varSFProposedPAExpirationDate_Text</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  TRIM(TEXT({!Get_PD.Drug__r.Reenrollment_Rule__c})),
+  /* Branch: No Reenrollment */
+  &quot;No Reenrollment&quot;,
+    IF(
+         {!varYearEndBoolean} || {!varClientLiveNextYear},
+          &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday}) + 1), &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday} ))
+    ),
+  /* Branch: Calendar Year */
+  &quot;Calendar Year&quot;,
+    IF(  ({!varYearEndBoolean} &amp;&amp; ( {!CY_Member_Reenrolled} = &quot;Yes&quot; ))  || {!varClientLiveNextYear},
+            &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday}) + 1), &quot;12/31/&quot; &amp; TEXT(YEAR({!varToday} ))
+     ),
+    &quot;One Time Offer&quot;,
+        {!varCSPBlanketPA1EndDate},
+  /* Default */
+  &quot;N/A&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Will either be today&apos;s date or the Simulated Date entered on the first screen.  Allows PA Date Calculator year end behavior to be tested.</description>
+        <name>varToday</name>
+        <dataType>Date</dataType>
+        <expression>IF(ISBLANK({!Simulated_Date}),Today(),{!Simulated_Date})</expression>
+    </formulas>
+    <formulas>
+        <description>varToday minus 180 to compute Rej73 max date in the past</description>
+        <name>varTodayLess180</name>
+        <dataType>Date</dataType>
+        <expression>{!varToday} - 180</expression>
+    </formulas>
+    <formulas>
+        <description>If One Time Offer rule and max (start date) &gt; OTO End Date then invalid (false) else valid (true)</description>
+        <name>varValidOTO</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!Get_PD.Reenrollment_Rule__c} = &quot;One Time Offer&quot; &amp;&amp; {!varMaxDate} &gt; {!Date_Member_Called} + {!Get_PD.Drug__r.One_Time_Offer_Days__c},false,true)</expression>
+    </formulas>
+    <formulas>
+        <description>Returns true if the current date is in the year end period for the reenrollment rule.</description>
+        <name>varYearEndBoolean</name>
+        <dataType>Boolean</dataType>
+        <expression>
+  IF(
+  OR(
+     AND( TEXT({!Get_PD.Drug__r.Reenrollment_Rule__c}) = &quot;No Reenrollment&quot;, 
+                {!varToday} &gt;= DATE(YEAR(  {!varToday}), 11, 1),
+                {!varToday} &lt;= DATE(YEAR(  {!varToday}), 12, 31)
+                ),
+      AND( TEXT({!Get_PD.Drug__r.Reenrollment_Rule__c}) = &quot;Calendar Year&quot;,
+                 MONTH(  {!varToday}) = 12
+               )
+       ),
+  TRUE,
+  FALSE
+)</expression>
+    </formulas>
+    <interviewLabel>Rx Drug PA Date Calculator v6.0 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Rx Drug PA Date Calculator v6.0</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <description>Creates the PA Date Calculator Log record</description>
+        <name>Create_log_record</name>
+        <label>Create log record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>One_Time_Offer</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Log_creation_error</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Benefit_Service_Offering_Start_Date__c</field>
+            <value>
+                <elementReference>Get_PD.Contact__r.Benefit_Service_Offering_Start_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Calculated_Go_Live_Date__c</field>
+            <value>
+                <elementReference>varMaxDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Client_Go_LIve_Date__c</field>
+            <value>
+                <elementReference>Get_PD.Contact__r.Client_Go_Live_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Client_Member_Start_Date__c</field>
+            <value>
+                <elementReference>Get_Current_Client_Member.Start_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Drug_Add_Date__c</field>
+            <value>
+                <elementReference>Get_PD.Contact__r.Drug_Add_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Drug_Add_Drug__c</field>
+            <value>
+                <elementReference>Get_PD.Contact__r.Drug_Add_Drug__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Existing_CPA_Reenrollment_Date__c</field>
+            <value>
+                <elementReference>Get_PD.CPA_Reenrollment_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Existing_PA_Expiration_Date__c</field>
+            <value>
+                <elementReference>Get_PD.PA_Expiration_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NDC_Specific_Note_Drug__c</field>
+            <value>
+                <elementReference>Get_PD.Drug__r.NDC_Specific_Notes__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Outside_Pharmacy__c</field>
+            <value>
+                <elementReference>Get_PD.Outside_Pharmacy_Name__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Prescribed_Drug__c</field>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reenrollment_Rule__c</field>
+            <value>
+                <elementReference>Get_PD.Reenrollment_Rule__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Year_End_Determination__c</field>
+            <value>
+                <elementReference>varYearEndBoolean</elementReference>
+            </value>
+        </inputAssignments>
+        <object>PA_Date_Calculator_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>Get the current client member record</description>
+        <name>Get_Current_Client_Member</name>
+        <label>Get Current Client Member</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Card_Number_Blank</targetReference>
+        </connector>
+        <filterLogic>1 AND ((2 AND 3) or 4)</filterLogic>
+        <filters>
+            <field>Member__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_PD.Contact__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Start_Date__c</field>
+            <operator>LessThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>End_Date__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>End_Date__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Client_Member__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_PD</name>
+        <label>Get PD</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Current_Client_Member</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Prescribed_Drug__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>CY_Update_Log_Record</name>
+        <label>CY Update Log Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CY_SF_Field_Changes_Approved</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Create_log_record</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>All_CSP_Changes_Made__c</field>
+            <value>
+                <elementReference>RB_CY_All_CSP_Changes_Made</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Breadcrumb__c</field>
+            <value>
+                <elementReference>varBreadcrumbNoHTML</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_2_End__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA2endDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_2_Start__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA2StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_End__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA1EndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_Start__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA1StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Rej73_PA_End__c</field>
+            <value>
+                <elementReference>varCSPRej73EndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Rej73_PA_Start__c</field>
+            <value>
+                <elementReference>varCSPRej73StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Disapproval_Reason_Other__c</field>
+            <value>
+                <elementReference>YE_Other_disapproval_reason</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Disapproval_Reason__c</field>
+            <value>
+                <elementReference>CY_Reason_for_Disapproval</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Does_outside_pharmacy_have_all_info__c</field>
+            <value>
+                <elementReference>RB_Outside_Pharmacy_Prompt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Is_member_Rej73__c</field>
+            <value>
+                <elementReference>rb_is_member_rej73</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Member_reenrolled_CPA_for_next_year__c</field>
+            <value>
+                <elementReference>CY_Member_Reenrolled</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PA_Edit_Number__c</field>
+            <value>
+                <elementReference>CY_PA_Edit_Number</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposed_CPA_Reenrollment_Date__c</field>
+            <value>
+                <elementReference>varSFProposedCPAReenrollment_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposed_PA_Expiration_Date__c</field>
+            <value>
+                <elementReference>varSFProposedPAExpiration_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rej73_Date_Entered__c</field>
+            <value>
+                <elementReference>What_is_the_oldest_73_Rejection</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SF_Field_Change_Approved__c</field>
+            <value>
+                <elementReference>YE_Do_you_approve_the_Salesforce_field_updates</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Was_this_a_reenrollment__c</field>
+            <value>
+                <elementReference>CYScreen_Reenrollment</elementReference>
+            </value>
+        </inputAssignments>
+        <object>PA_Date_Calculator_Log__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>CY_Update_RxDrug</name>
+        <label>CY Update RxDrug</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CPA_Reenrollment_Date__c</field>
+            <value>
+                <elementReference>varSFProposedCPAReenrollment_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PA_Edit_Number__c</field>
+            <value>
+                <elementReference>varPAEditNumber</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PA_Expiration_Date__c</field>
+            <value>
+                <elementReference>varSFProposedPAExpiration_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Prescribed_Drug__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>nore_Update_Log_Record</name>
+        <label>NORE Update Log Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>SF_Field_Changes_Approved</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Create_log_record</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>All_CSP_Changes_Made__c</field>
+            <value>
+                <elementReference>RB_Yes_CSP_Updated</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Breadcrumb__c</field>
+            <value>
+                <elementReference>varBreadcrumbNoHTML</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_2_End__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA2endDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_2_Start__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA2StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_End__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA1EndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_Start__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA1StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Rej73_PA_End__c</field>
+            <value>
+                <elementReference>varCSPRej73EndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Rej73_PA_Start__c</field>
+            <value>
+                <elementReference>varCSPRej73StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Disapproval_Reason_Other__c</field>
+            <value>
+                <elementReference>Other_disapproval_reason</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Disapproval_Reason__c</field>
+            <value>
+                <elementReference>Select_reason_for_disapproval</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Does_outside_pharmacy_have_all_info__c</field>
+            <value>
+                <elementReference>RB_Outside_Pharmacy_Prompt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Is_member_Rej73__c</field>
+            <value>
+                <elementReference>rb_is_member_rej73</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PA_Edit_Number__c</field>
+            <value>
+                <elementReference>NORE_PA_Edit_Number</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposed_CPA_Reenrollment_Date__c</field>
+            <value>
+                <elementReference>varSFProposedCPAReenrollment_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposed_PA_Expiration_Date__c</field>
+            <value>
+                <elementReference>varSFProposedPAExpiration_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rej73_Date_Entered__c</field>
+            <value>
+                <elementReference>What_is_the_oldest_73_Rejection</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SF_Field_Change_Approved__c</field>
+            <value>
+                <elementReference>NORE_Screen3_Do_you_approve_the_Salesforce_field_updates</elementReference>
+            </value>
+        </inputAssignments>
+        <object>PA_Date_Calculator_Log__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>NoRE_Update_RxDrug</name>
+        <label>NoRE Update RxDrug</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CPA_Reenrollment_Date__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PA_Edit_Number__c</field>
+            <value>
+                <elementReference>varPAEditNumber</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PA_Expiration_Date__c</field>
+            <value>
+                <elementReference>varSFProposedPAExpiration_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Prescribed_Drug__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>OTO_Update_Log_Record</name>
+        <label>OTO Update Log Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>OTO_SF_Field_Changes_Approved</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Create_log_record</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>All_CSP_Changes_Made__c</field>
+            <value>
+                <elementReference>OTO_RB_All_CSP_Changes_Made</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Breadcrumb__c</field>
+            <value>
+                <elementReference>varBreadcrumbNoHTML</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_2_End__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_2_Start__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_End__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA1EndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Blanket_PA_Start__c</field>
+            <value>
+                <elementReference>varCSPBlanketPA1StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Rej73_PA_End__c</field>
+            <value>
+                <elementReference>varCSPRej73EndDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CSP_Rej73_PA_Start__c</field>
+            <value>
+                <elementReference>varCSPRej73StartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Date_Member_Called__c</field>
+            <value>
+                <elementReference>varDateMemberCalled</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Disapproval_Reason_Other__c</field>
+            <value>
+                <elementReference>OTO_Other_disapproval_reason</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Disapproval_Reason__c</field>
+            <value>
+                <elementReference>OTO_Reason_for_Disapproval</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Does_outside_pharmacy_have_all_info__c</field>
+            <value>
+                <elementReference>RB_Outside_Pharmacy_Prompt</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Is_member_Rej73__c</field>
+            <value>
+                <elementReference>rb_is_member_rej73</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Member_reenrolled_CPA_for_next_year__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OTO_Valid__c</field>
+            <value>
+                <elementReference>varValidOTO</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>One_Time_Offer_Days__c</field>
+            <value>
+                <elementReference>Get_PD.Drug__r.One_Time_Offer_Days__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PA_Edit_Number__c</field>
+            <value>
+                <elementReference>OTOPA_Edit_Number</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposed_CPA_Reenrollment_Date__c</field>
+            <value>
+                <elementReference>varEmptyDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Proposed_PA_Expiration_Date__c</field>
+            <value>
+                <elementReference>varSFProposedPAExpiration_Date</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Rej73_Date_Entered__c</field>
+            <value>
+                <elementReference>What_is_the_oldest_73_Rejection</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SF_Field_Change_Approved__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <object>PA_Date_Calculator_Log__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Log_Record_Outside_Pharmacy_not_setup</name>
+        <label>Update Log Record Outside Pharmacy not setup</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Outside_Pharmacy_Needs_Info</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Log_creation_error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Create_log_record</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Does_outside_pharmacy_have_all_info__c</field>
+            <value>
+                <elementReference>No</elementReference>
+            </value>
+        </inputAssignments>
+        <object>PA_Date_Calculator_Log__c</object>
+    </recordUpdates>
+    <screens>
+        <name>CY_Screen_1</name>
+        <label>CY - Screen 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>CY_Update_Log_Record</targetReference>
+        </connector>
+        <fields>
+            <name>DHTML_YE_Breadcrumb</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBreadcrumb</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>DHTML_YE_Rej73</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBlock_CSPRej73PA</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>DHTML_YE_CSPBlanketPA</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBlock_CSPBlanketPA1</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>DHTML_YE_BlanketPA2</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBlock_CSPBlanketPA2</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>varClientLiveNextYear</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>CY_Member_Reenrolled</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <elementReference>No</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DT_YE_SF_Dates</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Proposed Salesforce Field Updates: &lt;/strong&gt;&lt;/p&gt;&lt;p&gt;PA Expiration Date: {!varSFProposedPAExpirationDate_Text} &lt;/p&gt;&lt;p&gt;CPA Reenrollment Date: {!varSFProposedCPAReenrollmentText}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>YE_Do_you_approve_the_Salesforce_field_updates</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Do you approve the Salesforce field updates?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>CY_Reason_for_Disapproval</name>
+            <choiceReferences>Member_client_terming_earlier_than_PA_End</choiceReferences>
+            <choiceReferences>Additional_action_required</choiceReferences>
+            <choiceReferences>Other</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Reason for Disapproval</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>YE_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>No</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>YE_Other_disapproval_reason</name>
+            <dataType>String</dataType>
+            <fieldText>Other disapproval reason</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>CY_Reason_for_Disapproval</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Other</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>YE_Display_Warning</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Note: &lt;/strong&gt;Automatic Salesforce changes have been denied based on your selection.&amp;nbsp;Contact TLQ if you need further assistance.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>YE_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>No</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>CY_Screen_1_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>CY_Screen_1_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>DT_CY_CSP_Reminers</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;CSP Reminders:&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Confirm member is eligibile through PA end date.&lt;/li&gt;&lt;li&gt;Check Drug Page for additional notes&lt;/li&gt;&lt;li&gt;Authorization Description = &quot;SOSP PA&quot;&lt;/li&gt;&lt;li&gt;Drug Identifier = &quot;NDC&quot;&lt;/li&gt;&lt;li&gt;Release Blanket for all NDCs&lt;/li&gt;&lt;li&gt;&lt;strong&gt;NDC Specific Note:&lt;/strong&gt; {!varNDCSpecificNote}&lt;/li&gt;&lt;li&gt;PA override indicator = &quot;SO-SaveOn Drug Override&quot;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>CY_PA_Edit_Number</name>
+                    <dataType>String</dataType>
+                    <fieldText>PA Edit Number</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>CY_Screen_1_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>YE_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>RB_CY_All_CSP_Changes_Made</name>
+            <choiceReferences>Yes</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Please click “Yes” after you’ve completed PAs in CSP and added PA Edit Number.</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>YE_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Save Record</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Log_creation_error</name>
+        <label>Log creation error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>DT_Log_Create_Error_Screen</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(250, 5, 5);&quot;&gt;The system encountered an error creating or updating the log record.  Provide this information to your system administrator: {!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>No_Matching_Reenrollment_Rule</name>
+        <label>No Matching Reenrollment Rule</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>DT_no_rule_found</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(24, 24, 24);&quot;&gt;Well this is awkward.&lt;/strong&gt;.. there is no matching pathway in the calculator for re-enrollment rule {!Get_PD.Reenrollment_Rule__c}.  Please notify your system administrator and send them the PD-nnnnnnnn number for this prescribed drug record.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>No_Reenrollment_Screen_3_Live</name>
+        <label>NoRE Screen 3 - Live</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>nore_Update_Log_Record</targetReference>
+        </connector>
+        <fields>
+            <name>DHTML_Breadcrumb</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBreadcrumb</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>CSPRej73_Block</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBlock_CSPRej73PA</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>CSPBlanketBlock</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBlock_CSPBlanketPA1</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>DHTML_CSPBlanketPA2</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBlock_CSPBlanketPA2</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>varClientLiveNextYear</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DT_NORE_NotLive_NotYE</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Proposed Salesforce Field Updates: &lt;/strong&gt;&lt;/p&gt;&lt;p&gt;PA Expiration Date: &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!varSFProposedPAExpirationDate_Text}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;CPA Reenrollment Date: N/A&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>NORE_Screen3_Do_you_approve_the_Salesforce_field_updates</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Do you approve the Salesforce field updates?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Select_reason_for_disapproval</name>
+            <choiceReferences>Member_client_terming_earlier_than_PA_End</choiceReferences>
+            <choiceReferences>Additional_action_required</choiceReferences>
+            <choiceReferences>Other</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select reason for disapproval</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>NORE_Screen3_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>No</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Other_disapproval_reason</name>
+            <dataType>String</dataType>
+            <fieldText>Other disapproval reason</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Select_reason_for_disapproval</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Other</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Nore_No_Warning</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; Automatic Salesforce changes have been denied based on your selection.  Contact TLQ if you need further assistance.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>YE_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>No</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DT_Nore_CSP_Reminders</name>
+            <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;CSP Reminders:&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Confirm member is eligibile through PA end date.&lt;/li&gt;&lt;li&gt;Check Drug Page for additional notes&lt;/li&gt;&lt;li&gt;Authorization Description = &quot;SOSP PA&quot;&lt;/li&gt;&lt;li&gt;Drug Identifier = &quot;NDC&quot;&lt;/li&gt;&lt;li&gt;Release Blanket for all NDCs&lt;/li&gt;&lt;li&gt;&lt;strong&gt;NDC Specific Note:&lt;/strong&gt; {!varNDCSpecificNote}&lt;/li&gt;&lt;li&gt;PA override indicator = &quot;SO-SaveOn Drug Override&quot;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>NORE_Screen3_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>No_Reenrollment_Screen_3_Live_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>No_Reenrollment_Screen_3_Live_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>NORE_PA_Edit_Number</name>
+                    <dataType>String</dataType>
+                    <fieldText>PA Edit Number</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>NORE_Screen3_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>Yes</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>No_Reenrollment_Screen_3_Live_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>No_Reenrollment_Screen_3_Live_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>RB_Yes_CSP_Updated</name>
+            <choiceReferences>Yes</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Please click “Yes” after you’ve completed PAs in CSP and added PA Edit Number</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>NORE_Screen3_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Save Record</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>NoRe_Screen2_Rej73</name>
+        <label>NoRe_Screen2_Rej73</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Format_start_date_to_text</targetReference>
+        </connector>
+        <fields>
+            <name>rb_is_member_rej73</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Is member Rejecting 73?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>What_is_the_oldest_73_Rejection</name>
+            <dataType>Date</dataType>
+            <fieldText>What is the oldest 73 Rejection?</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>&lt;p&gt;The oldest 73 Rejection date cannot be greater than today or not more than 180 days in the past( {!varTodayLess180} )&lt;/p&gt;</errorMessage>
+                <formulaExpression>AND({!What_is_the_oldest_73_Rejection} &lt;= {!varToday}, {!What_is_the_oldest_73_Rejection} &gt;= {!varToday} - 180
+
+)</formulaExpression>
+            </validationRule>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>rb_is_member_rej73</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DT_Rej73_Tips</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Oldest Reject 73 Date:&amp;nbsp;look back for up to 3 months&lt;/li&gt;&lt;li&gt;Use the 73 Rejection Date since the last paid claim&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>rb_is_member_rej73</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>OTO_Screen_1</name>
+        <label>OTO Screen 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>OTO_Update_Log_Record</targetReference>
+        </connector>
+        <fields>
+            <name>OTO_DHTML_YE_Breadcrumb</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varBreadcrumb</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>OTO_Screen_1_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>OTO_Screen_1_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>OTO_DHTML_YE_Rej73</name>
+                    <extensionName>c:displayTextwithHTML</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>htmlContent</name>
+                        <value>
+                            <elementReference>varBlock_CSPRej73PA</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>OTO_DHTML_YE_CSPBlanketPA</name>
+                    <extensionName>c:displayTextwithHTML</extensionName>
+                    <fieldType>ComponentInstance</fieldType>
+                    <inputParameters>
+                        <name>htmlContent</name>
+                        <value>
+                            <elementReference>varBlock_CSPBlanketPA1</elementReference>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>OTO_DT_YE_SF_Dates</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Proposed Salesforce Field Updates: &lt;/strong&gt;&lt;/p&gt;&lt;p&gt;PA Expiration Date: {!varSFProposedPAExpirationDate_Text}&lt;/p&gt;&lt;p&gt;CPA Reenrollment Date: N/A&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>OTO_Do_you_approve_the_Salesforce_field_updates</name>
+                    <choiceReferences>Yes</choiceReferences>
+                    <choiceReferences>No</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Do you approve the Salesforce field updates?</fieldText>
+                    <fieldType>RadioButtons</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>OTO_Reason_for_Disapproval</name>
+                    <choiceReferences>Member_client_terming_earlier_than_PA_End</choiceReferences>
+                    <choiceReferences>Additional_action_required</choiceReferences>
+                    <choiceReferences>Other</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Reason for Disapproval</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>OTO_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>No</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>OTO_Other_disapproval_reason</name>
+                    <dataType>String</dataType>
+                    <fieldText>Other disapproval reason</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>OTO_Reason_for_Disapproval</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>Other</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>OTO_Display_Warning</name>
+                    <fieldText>&lt;p&gt;&lt;strong&gt;Note: &lt;/strong&gt;Automatic Salesforce changes have been denied based on your selection.&amp;nbsp;Contact TLQ if you need further assistance.&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>OTO_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <elementReference>No</elementReference>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>12</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>varValidOTO</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>OTO_Screen_1_Section2</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>OTO_Screen_1_Section2_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>OTO_DT_CSP_Reminders</name>
+                    <fieldText>&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;CSP Reminders:&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Confirm member is eligibile through PA end date.&lt;/li&gt;&lt;li&gt;Check Drug Page for additional notes&lt;/li&gt;&lt;li&gt;Authorization Description = &quot;SOSP PA&quot;&lt;/li&gt;&lt;li&gt;Drug Identifier = &quot;NDC&quot;&lt;/li&gt;&lt;li&gt;Release Blanket for all NDCs&lt;/li&gt;&lt;li&gt;&lt;strong&gt;NDC Specific Note:&lt;/strong&gt; {!varNDCSpecificNote}&lt;/li&gt;&lt;li&gt;PA override indicator = &quot;SO-SaveOn Drug Override&quot;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>OTOPA_Edit_Number</name>
+                    <dataType>String</dataType>
+                    <fieldText>PA Edit Number</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>OTO_Screen_1_Section2_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>OTO_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>varValidOTO</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>OTO_RB_All_CSP_Changes_Made</name>
+            <choiceReferences>Yes</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Please click “Yes” after you’ve completed PAs in CSP and added PA Edit Number</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>OTO_Do_you_approve_the_Salesforce_field_updates</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>varValidOTO</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>DT_OTO_Invalid_Message</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;No PA&apos;s recommended based on calculated Go Live Date.  Contact TLQ with questions.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>varValidOTO</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Save Record</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Outside_Pharmacy_Needs_Info</name>
+        <label>Outside Pharmacy Needs Info</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Screen_Calc_cannot_be_run</targetReference>
+        </connector>
+        <fields>
+            <name>Screen_outside_pharmacy_info_instructions</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(250, 0, 0);&quot;&gt;Alert: &lt;/strong&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt;Outside Pharmacy Requirements incomplete&lt;/span&gt;&lt;strong style=&quot;color: rgb(250, 0, 0);&quot;&gt;. &lt;/strong&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt;Do not release any PAs until outside pharmacy has both tertiary and CPA info on file OR required attempts have been made.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>PA_Date_Calc_Screen1</name>
+        <label>PA_Date_Calc_Screen1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_log_record</targetReference>
+        </connector>
+        <fields>
+            <name>PDC_Title_Display_Text1</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(24, 24, 24);&quot;&gt;PA Date Calculator&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(24, 24, 24);&quot;&gt;﻿&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>PDC_Title_Display_Text2</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(255, 0, 0);&quot;&gt;Please be sure the Member is fully educated and Consent to Monitor has been obtained before calculating/releasing PAs.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>DT_NORE_PA_Exp_Warning</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(247, 2, 2);&quot;&gt;NOTE:&lt;/strong&gt;&lt;span style=&quot;color: rgb(247, 2, 2);&quot;&gt; The current PA Expiration Date is &lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(247, 2, 2);&quot;&gt;{!Get_PD.PA_Expiration_Date__c}&lt;/span&gt;&lt;span style=&quot;color: rgb(247, 2, 2);&quot;&gt;.  Check for overlapping PAs.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_PD.PA_Expiration_Date__c</leftValueReference>
+                    <operator>GreaterThan</operator>
+                    <rightValue>
+                        <elementReference>$Flow.CurrentDate</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>PA_Date_Calc_Screen1_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>PA_Date_Calc_Screen1_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Simulated_Date</name>
+                    <dataType>Date</dataType>
+                    <fieldText>Simulated Date</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <helpText>&lt;p&gt;Simulated Date is used in testing year end behavior.  The date entered will used in all calculations instead of the current date.&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>false</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>varIsSandbox</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>true</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>PA_Date_Calc_Screen1_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>PA_Date_Calc_Screen1_Section1_Column3</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>4</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Start</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Screen0_Outside_Pharmacy</name>
+        <label>Outside Pharmacy</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Outside_Pharmacy_has_CPA_info</targetReference>
+        </connector>
+        <fields>
+            <name>RB_Outside_Pharmacy_Prompt</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Does Outside Pharmacy have all tertiary and CPA info on file or have you made required call attempts?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>Outside_Rx_Instructions</name>
+            <fieldText>&lt;p&gt;&lt;em&gt;If you will be releasing PAs regardless (if Pharmacy is unknown or call attempts have been made), please select &quot;Yes&quot;.&amp;nbsp;&amp;nbsp;&lt;/em&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_Calc_cannot_be_run</name>
+        <label>Error: Calculator Cannot be run</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Screen4_DisplayText</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(247, 6, 6);&quot;&gt;The PA Date Calculator cannot be run for this member due to the following: &lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>DTHTML_PA_Calc_cannot_be_run</name>
+            <extensionName>c:displayTextwithHTML</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>htmlContent</name>
+                <value>
+                    <elementReference>varPA_Calc_Cannot_Run_Message</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Restart</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_CPA_Reenrollment</name>
+        <label>CPA Reenrollment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>CY_Screen_1</targetReference>
+        </connector>
+        <fields>
+            <name>CY_Member_Reenrolled</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Has the member reenrolled in CPA for next year?</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>CY_Display_Text_Member_Not_Reenrolled</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Remind member they must reenroll by end of calendar year to maintain SaveOn support, ensure follow-up task set.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>CYScreen_Reenrollment</name>
+            <choiceReferences>Yes</choiceReferences>
+            <choiceReferences>No</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Is this a Re-Enrollment?</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>CY_Member_Reenrolled</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>rb_is_member_rej73</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <elementReference>Yes</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Next</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_one_time_offer</name>
+        <label>One time offer</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Decision_Outside_pharmacy</targetReference>
+        </connector>
+        <fields>
+            <name>Screen_one_time_offer_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Screen_one_time_offer_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Date_Member_Called</name>
+                    <dataType>Date</dataType>
+                    <defaultValue>
+                        <elementReference>varToday</elementReference>
+                    </defaultValue>
+                    <fieldText>Date Member Called</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Screen_one_time_offer_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_PD</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Reserved SF variable containing the record ID of the current prescribed drug.</description>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Stores the boolean value from the APEX Class cardUtils.  Returns true if there is no card number value on the Rx Drug record.  This field is encrypted which is why an APEX call is required to check for blank.</description>
+        <name>varcardNumberBlank</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varMaxStartDate</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>PA Date Calculator Log record that will be populated throughout the flow.</description>
+        <name>varPADClog</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>PA_Date_Calculator_Log__c</objectType>
+    </variables>
+    <variables>
+        <name>varTemp</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>temp variable for exposing formula variables in debug runs.  Delete after dev is done.</description>
+        <name>varTest</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Formatted version of PA Blanket 1 start date in mm/dd/yyyy format - var_NORELiveStartDate</description>
+        <name>zdel_varCSPBlanketPA1StartDate</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

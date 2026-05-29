@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Gender_Required</fullName>
+    <active>true</active>
+    <description>In order to process tertiary claims gender will be required as of 01/01/2023</description>
+    <errorConditionFormula>/*If the contact is a member the gender field is required*/
+
+
+$RecordType.Name = &quot;Member&quot; &amp;&amp;
+
+or(  
+    isnew() &amp;&amp; ISPICKVAL(Gender__c, &quot;&quot;),
+    ISCHANGED(Gender__c)&amp;&amp; ISPICKVAL(Gender__c, &quot;&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Gender__c</errorDisplayField>
+    <errorMessage>You must enter the gender in order to save your record</errorMessage>
+</ValidationRule>

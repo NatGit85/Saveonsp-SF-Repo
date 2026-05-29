@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mobile_Phone_must_contain_10_digits</fullName>
+    <active>true</active>
+    <description>Enforces the business rule that mobile phone numbers must be 10 digits without special characters.  This rule supports the data integrity needed for POM.</description>
+    <errorConditionFormula>Not(Regex(MobilePhone,&quot;^[0-9]{10}$&quot;)) &amp;&amp; Not(isblank(MobilePhone))</errorConditionFormula>
+    <errorMessage>Mobile phone number must be 10 digits with no special characters added.</errorMessage>
+</ValidationRule>

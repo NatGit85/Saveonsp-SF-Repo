@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EvalClient</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>EvalClient</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>// Trigger the Apex method using a URL call
+if (confirm(&apos;Are you sure you want to send this Client ID?&apos;)) {
+var recordId = &apos;{!Client_Member__c.Id}&apos;;
+sforce.apex.execute(&quot;ClientMemberIdSender&quot;, &quot;sendClientMemberId&quot;, {recordId: recordId});
+alert(&apos;Client ID sent successfully!&apos;);
+}</url>
+</WebLink>

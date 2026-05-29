@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Latest_Drug_Add_Letter_Mailed_Date__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>This field is updated via a trigger on Member Event (Campaign).  When the Member Event of Type Drug Add where Letter 1 Mailed Date is updated, the letter 1 mailed date is copied to this field on the contact to aid the MSR team in selecting members for calling campaigns.</inlineHelpText>
+    <label>Latest Drug Add Letter Mailed Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Date</type>
+</CustomField>

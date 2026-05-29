@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Partial_Payment_Must_be_greater_than_0</fullName>
+    <active>true</active>
+    <description>If Payment Status = &quot;Partial&quot; then Payment Amount must be &gt; 0 and &lt;= Requested Amount</description>
+    <errorConditionFormula>ISPICKVAL(Payment_Status__c, &quot;Partial&quot;) &amp;&amp;
+(Approved_Amount__c = 0 || isblank(Approved_Amount__c)) &amp;&amp;
+$User.Bypass_Validation_Rules__c= FALSE</errorConditionFormula>
+    <errorDisplayField>Approved_Amount__c</errorDisplayField>
+    <errorMessage>If Payment Status = &quot;Partial&quot; you must enter an Approved Amount &gt; 0 and less than the Requested Amount.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tertiary_ID__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Internally assigned static ID.  Sent to Accredo and used in Case Management and tertiary claims processing.
+Number begins with 3 or 4 to idenitify ESI/Prime
+In the event the member moves from ESI to Prime or vice versa:
+1. The tertiary ID aligned to the  PBM from which the member is moving will be marked    as terminated and included on the termination file to Accredo.
+2. The newly enrollment complete PBM tertiary ID will be assigned and sent to Accredo on the enrollment file.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <label>Tertiary ID</label>
+    <length>30</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

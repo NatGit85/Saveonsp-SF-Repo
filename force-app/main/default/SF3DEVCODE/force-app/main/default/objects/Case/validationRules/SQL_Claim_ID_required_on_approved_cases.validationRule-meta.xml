@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SQL_Claim_ID_required_on_approved_cases</fullName>
+    <active>false</active>
+    <description>As a Biller I need the SQL Claim ID to be required when approving case (changing the Payment Status to Approved) but only when;
+
+Case Type = Dataload
+
+Or, Case Type = Payment Approval AND Pharmacy Selected = Accredo</description>
+    <errorConditionFormula>isblank( zdelSQL_Claim_ID__c ) &amp;&amp;
+ischanged(Payment_Status__c) &amp;&amp;
+ispickval(Payment_Status__c,&apos;Approved&apos;) &amp;&amp;
+(  RecordType.Name = &apos;Dataload&apos; ||
+  (RecordType.Name = &apos;Payment Approval&apos; &amp;&amp;
+   Text(Selected_Pharmacy__c) = &apos;Accredo&apos;)
+ )</errorConditionFormula>
+    <errorMessage>You must enter the SQL Claim ID when approving the payment on this case.</errorMessage>
+</ValidationRule>

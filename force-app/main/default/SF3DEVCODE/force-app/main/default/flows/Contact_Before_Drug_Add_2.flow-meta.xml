@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Drug_Add_Date</name>
+        <label>Set Drug Add Date</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Drug_Add_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varDrugAddDate</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Checks to see if the Drug Add Date is null.  If it is null, the flow will attempt to pull the date out of the description field.</description>
+        <name>Drug_Add_Date_Blank</name>
+        <label>Drug Add Date Blank?</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Blank_Drug_Add_Date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Drug_Add_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Drug_Add_Date</targetReference>
+            </connector>
+            <label>Blank Drug Add Date</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <description>Parses the description and pulls out the drug add date if present</description>
+        <name>varDrugAddDate</name>
+        <dataType>Date</dataType>
+        <expression>IF(
+     CONTAINS($Record.Description, &quot;drug add&quot;) ||
+     CONTAINS($Record.Description, &quot;Drug Add&quot;) &amp;&amp;  
+     isnumber(MID($Record.Description,7,4)),
+        DATE(
+        VALUE(MID($Record.Description,7,4)),   /* Year */
+        VALUE(MID($Record.Description, 1,2)),  /* Month */
+        VALUE(MID($Record.Description, 4,2))  /* Day */
+              ),
+   IF(
+    CONTAINS($Record.Description, &quot;drug add&quot;) ||
+    CONTAINS($Record.Description, &quot;Drug Add&quot;) &amp;&amp;  
+     isnumber(MID($Record.Description,5,4)),
+    DATE(
+        VALUE(MID($Record.Description,5,4)),   /* Year */
+        VALUE(&quot;0&quot; + MID($Record.Description, 1,1)),  /* Month */
+        VALUE(&quot;0&quot; + MID($Record.Description, 3,1))  /* Day */
+            ),
+      NULL)
+)</expression>
+    </formulas>
+    <interviewLabel>Contact Before - Drug Add 2 {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Before - Drug Add</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Drug_Add_Date_Blank</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

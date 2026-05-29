@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SaveonSP_New_Live_2</fullName>
+    <fields>Name</fields>
+    <fields>Type</fields>
+    <fields>Sub_Type__c</fields>
+    <fields>Effective_Date__c</fields>
+    <fields>Client_Lives__c</fields>
+    <fields>zdelEstimated_Member_Count__c</fields>
+    <fields>Savings_Estimate__c</fields>
+    <fields>Savings_Estimate_Patient_Count__c</fields>
+    <label>SaveonSP New Live 2</label>
+</CompactLayout>

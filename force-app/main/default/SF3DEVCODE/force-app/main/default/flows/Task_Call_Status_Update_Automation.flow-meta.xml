@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assign DA Status Next Date</description>
+        <name>Assign_DA_Status_Next_Date_0_0_0_0</name>
+        <label>Assign DA Status Next Date</label>
+        <locationX>3174</locationX>
+        <locationY>947</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelDrug_Add_Status_Next_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Business_Time_for_Contact_DA.v_ReturnedDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Member_Record_0_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Fifth_call_Completed_Status_0</name>
+        <label>Assign Fifth call Completed Status</label>
+        <locationX>1106</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelOnboarding_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>5th Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_first_call_completed_status_0</name>
+        <label>Assign first call completed status</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelOnboarding_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>1st Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Fourth_Call_Completed_Status_0</name>
+        <label>Assign Fourth Call Completed Status</label>
+        <locationX>842</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelOnboarding_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>4th Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Onboarding Status Next Date</description>
+        <name>Assign_Onboarding_Status_Next_Date_0_0</name>
+        <label>Assign Onboarding Status Next Date</label>
+        <locationX>842</locationX>
+        <locationY>947</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelOnboarding_Status_Next_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Business_Time_for_Contact_0_0.v_ReturnedDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Member_Record_0_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_second_call_completed_status_0</name>
+        <label>Assign second call completed status</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelOnboarding_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>2nd Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_third_call_completed_status_0</name>
+        <label>Assign third call completed status</label>
+        <locationX>578</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelOnboarding_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>3rd Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign WIP Status Next Date</description>
+        <name>Assign_WIP_Status_Next_Date_0_0_0</name>
+        <label>Assign WIP Status Next Date</label>
+        <locationX>2206</locationX>
+        <locationY>947</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelWIP_Status_Next_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Business_Time_for_Contact_WIP.v_ReturnedDateTime</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Member_Record_0_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Asssign_Sixth_Call_Completed_0</name>
+        <label>Asssign Sixth Call Completed</label>
+        <locationX>1370</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelOnboarding_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>6th Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_0_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>DA_1st_Call_Completed_0_0</name>
+        <label>DA 1st Call Completed</label>
+        <locationX>2778</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelDrug_Add_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>1st Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_DA</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>DA_2nd_Call_Completed_0_0_0</name>
+        <label>DA 2nd Call Completed</label>
+        <locationX>3042</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelDrug_Add_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>2nd Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_DA</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>DA_3rd_Call_Completed_0_0_0_0</name>
+        <label>DA 3rd Call Completed</label>
+        <locationX>3306</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelDrug_Add_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>1st Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_DA</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>WIP_2nd_Call_Completed_0</name>
+        <label>WIP 2nd Call Completed</label>
+        <locationX>2074</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelWIP_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>2nd Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_WIP</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>WIP_3rd_Call_Completed_0</name>
+        <label>WIP 3rd Call Completed</label>
+        <locationX>2338</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelWIP_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>3rd Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_WIP</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>WIP_First_Call_Completed</name>
+        <label>WIP 1st Call Completed</label>
+        <locationX>1810</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.zdelWIP_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>1st Call Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Business_Time_for_Contact_WIP</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Current_member_onboarding_status_0</name>
+        <label>Current member onboarding status?</label>
+        <locationX>842</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Business_Time_for_Contact_0_0</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>First_Call_Ready_or_NULL_0</name>
+            <conditionLogic>(1 OR 2) or (3 and 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1st Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis Successful</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_first_call_completed_status_0</targetReference>
+            </connector>
+            <label>First Call Ready or NULL</label>
+        </rules>
+        <rules>
+            <name>Second_Call_Ready_or_First_Call_Completed_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1st Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_second_call_completed_status_0</targetReference>
+            </connector>
+            <label>Second Call Ready or First Call Completed</label>
+        </rules>
+        <rules>
+            <name>Third_Call_Ready_or_Second_Call_Completed_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>3rd Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_third_call_completed_status_0</targetReference>
+            </connector>
+            <label>Third Call Ready or Second Call Completed</label>
+        </rules>
+        <rules>
+            <name>Fourth_Call_Ready_or_Third_Call_Completed_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>4th Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>3rd Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Fourth_Call_Completed_Status_0</targetReference>
+            </connector>
+            <label>Fourth Call Ready or Third Call Completed</label>
+        </rules>
+        <rules>
+            <name>Fifth_Call_Ready_or_Fourth_Call_Completed_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>5th Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>4th Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Fifth_call_Completed_Status_0</targetReference>
+            </connector>
+            <label>Fifth Call Ready or Fourth Call Completed</label>
+        </rules>
+        <rules>
+            <name>Sixth_Call_Ready_or_5th_Call_Completed_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>6th Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>5th Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Asssign_Sixth_Call_Completed_0</targetReference>
+            </connector>
+            <label>Sixth Call Ready or 5th Call Completed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>drug_add_status_0</name>
+        <label>Drug Add status?</label>
+        <locationX>3174</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Business_Time_for_Contact_DA</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>DA_First_Call_Ready_0</name>
+            <conditionLogic>(1 OR 2) or (3 and 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelDrug_Add_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1st Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelDrug_Add_Status__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelDrug_Add_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis Successful</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DA_1st_Call_Completed_0_0</targetReference>
+            </connector>
+            <label>DA First Call Ready</label>
+        </rules>
+        <rules>
+            <name>Second_Call_Ready_or_First_Call_Completed_0_0_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelDrug_Add_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1st Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DA_2nd_Call_Completed_0_0_0</targetReference>
+            </connector>
+            <label>Second Call Ready or First Call Completed</label>
+        </rules>
+        <rules>
+            <name>Third_Call_Ready_or_Second_Call_Completed_0_0_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelDrug_Add_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>3rd Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelDrug_Add_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DA_3rd_Call_Completed_0_0_0_0</targetReference>
+            </connector>
+            <label>Third Call Ready or Second Call Completed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Determines if the task applies to onboarding, wip or drug add</description>
+        <name>Which_Call_Status</name>
+        <label>Which Call Status</label>
+        <locationX>2294</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Onboarding</name>
+            <conditionLogic>1 and (2 or 3 or 4 or 5 or 6 or 9) and (7 or 8)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Go Live</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Left Message</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Attempted No Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Call Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Not Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Member Action</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Flow.CurrentDate</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>Get_Member_Record.Client_Go_Live_Date__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Flow.CurrentDate</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>Get_Member_Record.Member_Go_Live_Date__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis Successful</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Current_member_onboarding_status_0</targetReference>
+            </connector>
+            <label>Onboarding</label>
+        </rules>
+        <rules>
+            <name>WIP</name>
+            <conditionLogic>1 and ( 2 OR 3 OR 4 OR 5 OR 6 or 7)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>WIP</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Call Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Not Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Attempted No Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Left Message</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis Successful</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Member Action</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>wip_status</targetReference>
+            </connector>
+            <label>WIP</label>
+        </rules>
+        <rules>
+            <name>Drug_Add</name>
+            <conditionLogic>1 AND (2 or 3 or 4 or 5 or 6 or 7)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Drug Add</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Left Message</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Attempted No Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Not Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Call Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Member Action</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis Successful</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>drug_add_status_0</targetReference>
+            </connector>
+            <label>Drug Add</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>wip_status</name>
+        <label>WIP status?</label>
+        <locationX>2206</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Business_Time_for_Contact_WIP</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>First_Call_Ready_or_NULL_0_0</name>
+            <conditionLogic>(1 OR 2) or (3 and 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelWIP_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1st Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelWIP_Status__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelWIP_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>LexisNexis Successful</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>WIP_First_Call_Completed</targetReference>
+            </connector>
+            <label>First Call Ready, Null or LexusNexus</label>
+        </rules>
+        <rules>
+            <name>Second_Call_Ready_or_First_Call_Completed_0_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelWIP_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1st Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>WIP_2nd_Call_Completed_0</targetReference>
+            </connector>
+            <label>Second Call Ready or First Call Completed</label>
+        </rules>
+        <rules>
+            <name>Third_Call_Ready_or_Second_Call_Completed_0_0</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelWIP_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>3rd Call Ready</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.zdelOnboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>WIP_3rd_Call_Completed_0</targetReference>
+            </connector>
+            <label>Third Call Ready or Second Call Completed</label>
+        </rules>
+    </decisions>
+    <description>When a task is created on a contact (member), this flow will determine if the onboarding, wip or drug add status fields need to be updated</description>
+    <environments>Default</environments>
+    <interviewLabel>Task: Call Status Update Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Task: Call Status Update Automation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Member_Record</name>
+        <label>Get Member Record</label>
+        <locationX>2294</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Which_Call_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Member_Record_0_0_0</name>
+        <label>Update Member Record</label>
+        <locationX>2294</locationX>
+        <locationY>1139</locationY>
+        <inputReference>Get_Member_Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>2168</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Member_Record</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>1 AND (2 or 4) AND 3</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Call_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Outbound Call</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WhoId</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>003</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Call_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Auto Dialer</stringValue>
+            </value>
+        </filters>
+        <object>Task</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Business_Time_for_Contact_0_0</name>
+        <label>Business Time for Contact</label>
+        <locationX>842</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>Assign_Onboarding_Status_Next_Date_0_0</targetReference>
+        </connector>
+        <flowName>Business_Time_for_Contact</flowName>
+        <inputAssignments>
+            <name>v_DueDate</name>
+            <value>
+                <elementReference>$Record.CreatedDate</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <name>Business_Time_for_Contact_DA</name>
+        <label>Business Time for Contact DA</label>
+        <locationX>3174</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>Assign_DA_Status_Next_Date_0_0_0_0</targetReference>
+        </connector>
+        <flowName>Business_Time_for_Contact</flowName>
+        <inputAssignments>
+            <name>v_DueDate</name>
+            <value>
+                <elementReference>$Record.CreatedDate</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <name>Business_Time_for_Contact_WIP</name>
+        <label>Business Time for Contact WIP</label>
+        <locationX>2206</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>Assign_WIP_Status_Next_Date_0_0_0</targetReference>
+        </connector>
+        <flowName>Business_Time_for_Contact</flowName>
+        <inputAssignments>
+            <name>v_DueDate</name>
+            <value>
+                <elementReference>$Record.CreatedDate</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+</Flow>

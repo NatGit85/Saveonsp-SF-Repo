@@ -1,0 +1,107 @@
+<template>
+    <div class="slds-box slds-theme_shade slds-m-around_medium" style="border: 2px solid #0070d2;">
+        <h3 class="slds-text-heading_small slds-p-bottom_x-small">🛠 Component Debugger</h3>
+        <p><strong>Contact ID:</strong> {contId}</p>
+        <p><strong>Button Disabled:</strong> {isAddButtonDisabled}</p>
+        <p><strong>Status Message:</strong> <span class="slds-text-color_error">{activeStatusMessage}</span></p>
+        <p><strong>System recordId:</strong> {recordId}</p>
+    </div>
+
+    <article class="slds-card" style="border:none">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="custom:custom18" alternative-text="My prescriptions" title="My prescriptions"></lightning-icon>
+                </div>
+                <div class="slds-media__body slds-grid slds-wrap">
+                    <h2 class="slds-text-heading_large" if:true={showCommunityHeader}>
+                        <span>My prescriptions</span>
+                    </h2>
+                    <h2 class="slds-text-heading_large" if:true={showInternalHeader}>
+                        <span>Prescribed Drugs</span>
+                    </h2>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-grid slds-wrap slds-border_bottom slds-grid_vertical-align-end" style="padding-bottom: 1%">
+                
+                <template if:false={isPrescriptionRecord}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2" if:true={showCommunityHeader}>
+                        <span class="slds-text-body_regular">
+                            Your existing prescriptions registered with SaveOnSP are listed below.<br/><br/>
+                            <ul class="slds-list_dotted">
+                                <li>Click on an individual prescription to update or renew enrollment information</li>
+                                <li>Select one or more items below and remove them if no longer applicable</li>
+                            </ul>
+                            <br/>
+                            If you don’t see your drug listed or need to add a new prescription, please call us at&nbsp;
+                            <a href="tel:1-800-683-1074">1-800-683-1074</a>
+                        </span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2" if:true={showInternalHeader}>
+                        <span class="slds-text-body_regular">
+                            The prescribed drugs, both active and inactive, are listed below for this member.
+                        </span>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-grid slds-grid_align-end slds-grid_vertical-align-center">
+                        <template if:true={activeStatusMessage}>
+                            <span class="slds-text-color_error slds-m-right_small slds-text-title_bold">
+                                {activeStatusMessage}
+                            </span>
+                        </template>
+
+                        <lightning-button variant="brand"
+                            label="Add New"
+                            onclick={openModalNew}
+                            disabled={isAddButtonDisabled}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+
+                        <lightning-button variant="brand"
+                            label="Remove Prescription(s)"
+                            onclick={openModalRemove}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-grid_align-end" if:true={isPrescriptionRecord}>
+                    <lightning-button variant="brand" label="Update Enrollment" onclick={openModalUpdate} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button variant="brand" label="Remove Prescription" onclick={openModalRemove}></lightning-button>
+                </div>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-1" style="height: 300px" if:false={isPrescriptionRecord}>
+                <lightning-datatable
+                    key-field="id"
+                    data={existingPrescriptions}
+                    columns={prescriptionColumns}
+                    onrowselection={handleSelection}></lightning-datatable>
+            </div>
+        </div>
+    </article>
+
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" style="min-height: 300px">
+                    <template if:true={isModalNew}>
+                        <lightning-combobox
+                            label="Select Drug"
+                            options={drugOptions}
+                            onchange={handleDrugChange} ></lightning-combobox>
+                    </template>
+                    </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={submitDetails} disabled={blockContinue}>Continue</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

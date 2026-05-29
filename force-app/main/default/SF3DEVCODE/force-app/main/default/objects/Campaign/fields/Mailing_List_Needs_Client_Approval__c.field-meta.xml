@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mailing_List_Needs_Client_Approval__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>If the account requires the client to approve the mailing list, check this box.</inlineHelpText>
+    <label>Mailing List Needs Client Approval</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

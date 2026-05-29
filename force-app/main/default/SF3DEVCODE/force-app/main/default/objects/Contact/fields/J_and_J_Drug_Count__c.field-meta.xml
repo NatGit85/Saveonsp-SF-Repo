@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>J_and_J_Drug_Count__c</fullName>
+    <inlineHelpText>Indicates the number of J&amp;J drugs this member is prescribed.  If count &gt; 0, a message will be displayed to the MSR on the member page.</inlineHelpText>
+    <label>J and J Drug Count</label>
+    <summaryFilterItems>
+        <field>Prescribed_Drug__c.J_and_J_Drug__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Prescribed_Drug__c.Contact__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

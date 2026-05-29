@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allow_invoice_no_to_be_updated</fullName>
+    <active>false</active>
+    <description>If a case is not created from the data load process, allow the user to modify the invoice no field.</description>
+    <errorConditionFormula>ispickval(Origin,&quot;Data Load&quot;) &amp;&amp;
+ischanged( Invoice_Number__c )</errorConditionFormula>
+    <errorDisplayField>Invoice_Number__c</errorDisplayField>
+    <errorMessage>You cannot change the invoice number on cases with an origin of Data Load.</errorMessage>
+</ValidationRule>

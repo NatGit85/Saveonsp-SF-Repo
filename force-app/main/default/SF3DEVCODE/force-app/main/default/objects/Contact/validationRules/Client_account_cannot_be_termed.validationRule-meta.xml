@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_account_cannot_be_termed</fullName>
+    <active>false</active>
+    <description>Prevents a user from adding a termed client record</description>
+    <errorConditionFormula>(ischanged(Client__c) || isnew()) &amp;&amp;
+ispickval(Client__r.Client_Status__c,&quot;Termed&quot;)</errorConditionFormula>
+    <errorMessage>Client selected is termed.  Pick an active client.</errorMessage>
+</ValidationRule>

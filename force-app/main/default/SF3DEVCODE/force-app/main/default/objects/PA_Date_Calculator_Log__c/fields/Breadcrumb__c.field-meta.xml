@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Breadcrumb__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Contains the textual description of what path the calculator took</inlineHelpText>
+    <label>Breadcrumb</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

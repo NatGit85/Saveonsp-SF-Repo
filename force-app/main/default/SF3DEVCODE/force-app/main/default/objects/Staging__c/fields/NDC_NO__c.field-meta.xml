@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NDC_NO__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>The NDC number is translated to the corresponding drug record as part ot the dbAmp load process.  This field is copied to the case.drug__c record during case creation.</inlineHelpText>
+    <label>NDC NO</label>
+    <referenceTo>Drug__c</referenceTo>
+    <relationshipLabel>Stagings</relationshipLabel>
+    <relationshipName>Stagings</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ARX_Tertiary__c</fullName>
+    <description>Unique Member Id provided by ARX. Assigned to all members regardless of filling pharmacy.
+No logic used by ARX to identify ESI vs Prime with leading number.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>Exception Pharmacy ID</inlineHelpText>
+    <label>ARX Tertiary</label>
+    <length>30</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

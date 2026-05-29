@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelService_Offering_Effective_Date__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Specifies the date the service offerings are in effect.</inlineHelpText>
+    <label>zdelService Offering Effective Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

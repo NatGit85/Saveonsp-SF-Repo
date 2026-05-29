@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Benefit__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <inlineHelpText>Select the benefit that aligns to this new live event.  Benefit selected must be a valid benefit for the selected client.</inlineHelpText>
+    <label>Benefit</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>You must select a benefit from this client&apos;s list of benefits.</errorMessage>
+        <filterItems>
+            <field>$Source.Client_Account__c</field>
+            <operation>equals</operation>
+            <valueField>Benefit__c.Client_Account__c</valueField>
+        </filterItems>
+        <infoMessage>Select one of this client&apos;s benefits.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Benefit__c</referenceTo>
+    <relationshipLabel>Member Events</relationshipLabel>
+    <relationshipName>Member_Events</relationshipName>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

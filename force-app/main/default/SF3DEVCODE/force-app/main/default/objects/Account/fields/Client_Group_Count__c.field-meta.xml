@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Group_Count__c</fullName>
+    <inlineHelpText>Count of client group records for use in validation rule</inlineHelpText>
+    <label>Client Group Count</label>
+    <summaryForeignKey>Client_Group__c.Client_Account__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

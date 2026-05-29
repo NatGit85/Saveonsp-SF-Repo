@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This custom metadata type will allow individual triggers to be turned of globally and/or for specific users.</description>
+    <label>Trigger Switch</label>
+    <pluralLabel>Trigger Switches</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelDrug_Re_Added_Date__c</fullName>
+    <description>For Capture 2.0 - The date the drug was re-added if it was removed from the formulary (MS)</description>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>The date the drug was re-added if it was removed from the formulary</inlineHelpText>
+    <label>zdelDrug Re-Added Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

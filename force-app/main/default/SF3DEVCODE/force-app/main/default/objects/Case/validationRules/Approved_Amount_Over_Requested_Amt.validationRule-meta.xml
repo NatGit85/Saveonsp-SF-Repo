@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Amount_Over_Requested_Amt</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+   Approved_Amount__c  &gt;  Requested_Amount__c , 
+   
+   OR(
+      ISPICKVAL(Payment_Status__c , &quot;Approved&quot;),
+      ISPICKVAL(Payment_Status__c , &quot;Partial&quot;)
+    ),
+
+
+$User.Bypass_Validation_Rules__c= FALSE
+  )</errorConditionFormula>
+    <errorDisplayField>Approved_Amount__c</errorDisplayField>
+    <errorMessage>The Approved Amount must be less than or equal to the Requested Amount.</errorMessage>
+</ValidationRule>

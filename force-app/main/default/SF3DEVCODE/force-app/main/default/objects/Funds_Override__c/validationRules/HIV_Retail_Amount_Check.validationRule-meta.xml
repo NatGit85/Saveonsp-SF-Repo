@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HIV_Retail_Amount_Check</fullName>
+    <active>true</active>
+    <description>When type = HIV Retail, then amount funds exhausted must be greater than zero.</description>
+    <errorConditionFormula>Text( Type__c ) = &apos;HIV Retail&apos; &amp;&amp;
+( Amount_Funds_Exhausted__c &lt;= 0 ||
+isblank( Amount_Funds_Exhausted__c )
+)</errorConditionFormula>
+    <errorMessage>Amount Funds Exhausted must be greater than zero when Type is set to HIV Retail.</errorMessage>
+</ValidationRule>

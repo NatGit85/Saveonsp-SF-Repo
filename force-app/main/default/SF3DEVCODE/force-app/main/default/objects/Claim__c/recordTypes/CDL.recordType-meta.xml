@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CDL</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>SOSP_Claim_Compact_Layout</compactLayoutAssignment>
+    <label>CDL</label>
+    <picklistValues>
+        <picklist>Approved_to_Pay__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Finance_Review__c</picklist>
+        <values>
+            <fullName>Deleted Claim</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Rebill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reversal for Rebill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reversed Rebill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Verified Approved</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Method__c</picklist>
+        <values>
+            <fullName>FirstView</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TCC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TPT</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Rejection_Reason__c</picklist>
+        <values>
+            <fullName>CPA still available</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Member responsibility</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rejection_Reason__c</picklist>
+        <values>
+            <fullName>Coverage Termed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exhausted Funds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identified Ineligible</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Source__c</picklist>
+        <values>
+            <fullName>Member Phone Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pharmacy Phone Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spreadsheet</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Transaction_Type__c</picklist>
+        <values>
+            <fullName>C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelBenefit__c</picklist>
+        <values>
+            <fullName>Adapt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Advantage %28PAP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Select %282%2E0%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard SaveOnSP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelPatient_Gender__c</picklist>
+        <values>
+            <fullName>Female</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Male</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelTertiary_Source__c</picklist>
+        <values>
+            <fullName>Accredo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AssistRX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eversana</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Key Bank</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

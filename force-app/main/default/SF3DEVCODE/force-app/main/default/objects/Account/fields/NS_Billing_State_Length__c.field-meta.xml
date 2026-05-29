@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NS_Billing_State_Length__c</fullName>
+    <description>This field is used on the Client Account lightning page to post a warning if a Client Shipping State or Billing State exceeds 30 characters</description>
+    <formula>RecordType.Name = &apos;Client Account&apos; &amp;&amp;
+(
+len( BillingState ) &gt; 30 ||
+len( ShippingState ) &gt; 30
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>NS Billing State Length</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

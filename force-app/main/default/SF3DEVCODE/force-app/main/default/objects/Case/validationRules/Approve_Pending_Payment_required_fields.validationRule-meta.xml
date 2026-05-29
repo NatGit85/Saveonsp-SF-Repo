@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approve_Pending_Payment_required_fields</fullName>
+    <active>true</active>
+    <description>When status is changed to Approved Pending Payment, payment status must be Approved or Partial, Approved Amount must be &gt; 0, Payment Method cannot be blank and Prescribed Drug cannot be blank.</description>
+    <errorConditionFormula>/*
+If status or prescribed drug fields are changed and
+   status = &quot;Approved Payment Pending&quot; and
+   selected pharmacy = Accredo and
+   recordtype = dataload or payment approval and
+     ( payment status = denied or
+       payment status = &apos;&apos; or
+       approved amount = 0 or blank or
+       payment method = null or
+       prescribed drug is blank
+     )
+then throw an error
+*/
+
+
+
+OR(ischanged(Status),ischanged(Prescribed_Drug__c)) &amp;&amp;
+ispickval( Status ,&apos;Approved Payment Pending&apos;) &amp;&amp;
+ispickval(  Selected_Pharmacy__c, &apos;Accredo&apos; ) &amp;&amp;
+OR(RecordType.Name = &apos;Dataload&apos;,RecordType.Name = &quot;Payment Approval&quot;) &amp;&amp;
+OR(
+  ispickval(Payment_Status__c,&apos;Denied&apos;),
+  ispickval(Payment_Status__c,&apos;&apos;),
+  isblank(Approved_Amount__c),
+  Approved_Amount__c = 0,
+  ispickval(Payment_Method__c,&apos;&apos;),
+  isblank(Prescribed_Drug__c)
+)</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>When setting case status to Approved Payment Pending, you must provide Payment Status, Payment Method, Approved Amount &gt; 0.  And prescribed drug cannot be blank.</errorMessage>
+</ValidationRule>

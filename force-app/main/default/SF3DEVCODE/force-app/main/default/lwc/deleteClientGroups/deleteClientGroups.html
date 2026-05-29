@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Delete Client Groups">
+        <div if:true={showSpinner}>
+                <lightning-spinner alternative-text="Loading..." variant="brand">
+                </lightning-spinner>
+        </div>
+        <div class="slds-p-around_medium" if:true={clientGroups}>
+            <lightning-datatable
+                key-field="Id"
+                data={clientGroups}
+                columns={columns}
+                selected-rows={selectedRows}
+            ></lightning-datatable>
+        </div>
+        <div class="slds-p-around_medium" if:false={clientGroups}>
+            No client groups are present for this account!
+        </div>
+        <div>
+            <lightning-button class="slds-p-bottom_medium slds-p-right_medium slds-float_right" label="Delete" onclick={handleDelete} variant="destructive"></lightning-button>
+            <lightning-button class="slds-p-bottom_medium slds-p-right_medium slds-float_right" label="Cancel" onclick={handleCancel}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

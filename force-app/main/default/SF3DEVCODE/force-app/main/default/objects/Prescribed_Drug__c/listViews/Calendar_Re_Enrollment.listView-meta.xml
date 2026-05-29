@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calendar_Re_Enrollment</fullName>
+    <columns>Contact_Call_Campaign__c</columns>
+    <columns>Contact_Call_Campaign_Status__c</columns>
+    <columns>Drug__c</columns>
+    <columns>Enrollment_Status__c</columns>
+    <columns>PA_Expiration_Date__c</columns>
+    <columns>Reenrollment_Rule__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Enrollment_Status__c</field>
+        <operation>equals</operation>
+        <value>Enrolled</value>
+    </filters>
+    <filters>
+        <field>Reenrollment_Rule__c</field>
+        <operation>equals</operation>
+        <value>Calendar Year</value>
+    </filters>
+    <label>Calendar Re-Enrollment</label>
+</ListView>

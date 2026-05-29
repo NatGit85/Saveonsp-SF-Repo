@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rejection_Reason__c</fullName>
+    <description>Added as part of Capture 2.0 (MS)</description>
+    <inlineHelpText>User Research Comment field if needed for &quot;other&quot;</inlineHelpText>
+    <label>zdelRejection Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Coverage Termed</fullName>
+                <default>false</default>
+                <label>Coverage Termed</label>
+            </value>
+            <value>
+                <fullName>Exhausted Funds</fullName>
+                <default>false</default>
+                <label>Exhausted Funds</label>
+            </value>
+            <value>
+                <fullName>Identified Ineligible</fullName>
+                <default>false</default>
+                <label>Identified Ineligible</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

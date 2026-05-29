@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status</fullName>
+    <inlineHelpText>New - Case auto-created, not yet assigned, 
+In Review - Case is assigned, SOSP is working on it, 
+Pending-Internal - Additional SOSP action needed, 
+Pending-Pharmacy - Needs action by Pharmacy,  
+Approved Payment Pending - Awaiting payment from Pharmacy, 
+Closed - Case is complete/resolved, 
+Cancelled - Invalid case, 
+ReOpened - Closed case is re-opened</inlineHelpText>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+</CustomField>

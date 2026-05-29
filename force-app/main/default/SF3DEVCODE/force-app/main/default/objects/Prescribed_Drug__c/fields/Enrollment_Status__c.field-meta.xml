@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Status__c</fullName>
+    <label>Enrollment Status</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Enrollment</fullName>
+                <color>#0B6FCE</color>
+                <default>true</default>
+                <label>Pending Enrollment</label>
+            </value>
+            <value>
+                <fullName>Enrolled</fullName>
+                <color>#78C953</color>
+                <default>false</default>
+                <label>Enrolled</label>
+            </value>
+            <value>
+                <fullName>No Longer on Drug</fullName>
+                <color>#E27001</color>
+                <default>false</default>
+                <label>No Longer on Drug</label>
+            </value>
+            <value>
+                <fullName>Not Eligible</fullName>
+                <color>#A845DC</color>
+                <default>false</default>
+                <label>Not Eligible</label>
+            </value>
+            <value>
+                <fullName>Drug List Removed</fullName>
+                <default>false</default>
+                <label>Drug List Removed</label>
+            </value>
+            <value>
+                <fullName>Manufacturer Discontinued CPA</fullName>
+                <default>false</default>
+                <label>Manufacturer Discontinued CPA</label>
+            </value>
+            <value>
+                <fullName>Manufacturer Excluded</fullName>
+                <default>false</default>
+                <label>Manufacturer Excluded</label>
+            </value>
+            <value>
+                <fullName>PAP Approved</fullName>
+                <default>false</default>
+                <label>PAP Approved</label>
+            </value>
+            <value>
+                <fullName>PAP Denied</fullName>
+                <default>false</default>
+                <label>PAP Denied</label>
+            </value>
+            <value>
+                <fullName>PAP Pending Enrollment</fullName>
+                <default>false</default>
+                <label>PAP Pending Enrollment</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

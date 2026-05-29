@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Amt_cannot_exceed_80</fullName>
+    <active>false</active>
+    <description>If payment method is Regular Tertiary then approved amount cannot be greater than $80</description>
+    <errorConditionFormula>ispickval(Payment_Method__c,&apos;Regular Tertiary&apos;) &amp;&amp;
+Approved_Amount__c &gt; 80</errorConditionFormula>
+    <errorMessage>Approved Amount cannot exceed $80 when Payment Method is Regular Tertiary</errorMessage>
+</ValidationRule>

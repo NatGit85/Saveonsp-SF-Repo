@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>J_and_J_Drug__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Indicates the drug is a J&amp;J drug.  If checked, a message will be displayed to the MSR on the member page.</inlineHelpText>
+    <label>J and J Drug</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

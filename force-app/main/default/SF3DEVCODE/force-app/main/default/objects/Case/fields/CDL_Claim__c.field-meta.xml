@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CDL_Claim__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>CDL Claim</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>CDL Claim selected must match the member on this case.</errorMessage>
+        <filterItems>
+            <field>Claim__c.Patient__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.ContactId</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Claim__c.RecordType.Name</field>
+            <operation>equals</operation>
+            <value>CDL</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Claim__c</referenceTo>
+    <relationshipLabel>Cases</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

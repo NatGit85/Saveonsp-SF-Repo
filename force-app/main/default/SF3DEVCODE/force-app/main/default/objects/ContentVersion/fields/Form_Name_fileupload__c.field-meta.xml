@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Form_Name_fileupload__c</fullName>
+    <description>This custom field will hold the specific form that a file was uploaded to, so that it can be retrieved selectively without needing to retrieve all files.</description>
+    <label>Form Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Third Party Consent</fullName>
+                <default>false</default>
+                <label>Third Party Consent</label>
+            </value>
+            <value>
+                <fullName>TEST COVERAGE - DNU</fullName>
+                <default>false</default>
+                <label>TEST COVERAGE - DNU</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

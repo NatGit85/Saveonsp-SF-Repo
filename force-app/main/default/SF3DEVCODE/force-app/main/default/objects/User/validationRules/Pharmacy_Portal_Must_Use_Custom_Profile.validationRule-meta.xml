@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_Portal_Must_Use_Custom_Profile</fullName>
+    <active>true</active>
+    <description>Pharmacy Portal Users must be assigned to the custom &quot;SaveonSP Pharmacy Community Login User&quot; Profile.</description>
+    <errorConditionFormula>UserRole.Name == &quot;Accredo Pharmacy Partner User&quot; 
+&amp;&amp;
+Profile.Name != &quot;SaveonSP Pharmacy Community Login User&quot;
+&amp;&amp;
+$User.Bypass_Validation_Rules__c= FALSE</errorConditionFormula>
+    <errorDisplayField>ProfileId</errorDisplayField>
+    <errorMessage>Pharmacy Portal Users must be assigned to the custom &quot;SaveonSP Pharmacy Community Login User&quot; Profile.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAP_Related_Info_Required</fullName>
+    <active>true</active>
+    <description>When PAP Status = Approved, require ESI Group ID and Contract #</description>
+    <errorConditionFormula>ispickval(PAP_Status__c,&apos;Approved&apos;) &amp;&amp;
+(
+isblank(ESI_Group_ID__c) || isblank(Contract__c)
+)</errorConditionFormula>
+    <errorMessage>You must enter ESI Group ID and Contract # when PAP Status = Approved</errorMessage>
+</ValidationRule>

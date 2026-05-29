@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Offerings__c</fullName>
+    <inlineHelpText>Select the service offerings that this formulary supports.</inlineHelpText>
+    <label>Service Offerings</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Exchange</fullName>
+                <default>false</default>
+                <label>Exchange</label>
+            </value>
+            <value>
+                <fullName>Fully Insured</fullName>
+                <default>false</default>
+                <label>Fully Insured</label>
+            </value>
+            <value>
+                <fullName>SaveOnSP Advantage (PAP)</fullName>
+                <default>false</default>
+                <label>SaveOnSP Advantage (PAP)</label>
+            </value>
+            <value>
+                <fullName>SaveOnSP Exclusive (MMO FI HDHP)</fullName>
+                <default>false</default>
+                <label>SaveOnSP Exclusive (MMO FI HDHP)</label>
+            </value>
+            <value>
+                <fullName>SaveOnSP Select (2.0)</fullName>
+                <default>false</default>
+                <label>SaveOnSP Select (2.0)</label>
+            </value>
+            <value>
+                <fullName>Standard SaveOnSP</fullName>
+                <default>false</default>
+                <label>Standard SaveOnSP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>6</visibleLines>
+</CustomField>

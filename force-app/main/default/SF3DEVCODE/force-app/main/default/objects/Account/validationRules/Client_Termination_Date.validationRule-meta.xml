@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Termination_Date</fullName>
+    <active>true</active>
+    <description>Client Termination Date is required when Client Status is set to Termed.</description>
+    <errorConditionFormula>$User.Bypass_Validation_Rules__c = false &amp;&amp;
+ISPICKVAL(Client_Status__c, &apos;Termed&apos;) &amp;&amp;
+(
+   ISBLANK(Client_Termination_Date__c) ||
+   Client_Termination_Date__c &lt; Go_Live_Date__c 
+)</errorConditionFormula>
+    <errorDisplayField>Client_Termination_Date__c</errorDisplayField>
+    <errorMessage>Client Termination Date is required when Client Status is set to Termed.  Client Termination Date must be greater than or equal to the Go Live Date.</errorMessage>
+</ValidationRule>

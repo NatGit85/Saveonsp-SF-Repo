@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Card_Expiration_Date__c</fullName>
+    <description>10/20 this field is no longer being used as it was replaced by 2 fields the card expiration month and card expiration year
+This field will hold the card expiration date for the client to use in the manufacturer copay program.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>zdel Card Expiration Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

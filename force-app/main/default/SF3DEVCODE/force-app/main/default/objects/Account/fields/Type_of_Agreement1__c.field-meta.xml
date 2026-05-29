@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_of_Agreement1__c</fullName>
+    <description>Included in NetSuite Integration.</description>
+    <label>Type of Agreement</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AultCare Contract</fullName>
+                <default>false</default>
+                <label>AultCare Contract</label>
+            </value>
+            <value>
+                <fullName>BCBSLA Contract</fullName>
+                <default>false</default>
+                <label>BCBSLA Contract</label>
+            </value>
+            <value>
+                <fullName>Cigna HP Agreement</fullName>
+                <default>false</default>
+                <label>Cigna HP Agreement</label>
+            </value>
+            <value>
+                <fullName>Direct Contract</fullName>
+                <default>false</default>
+                <label>Direct Contract</label>
+            </value>
+            <value>
+                <fullName>Emblem Health Contract</fullName>
+                <default>false</default>
+                <label>Emblem Health Contract</label>
+            </value>
+            <value>
+                <fullName>ESI Subcontractor</fullName>
+                <default>false</default>
+                <label>ESI Subcontractor</label>
+            </value>
+            <value>
+                <fullName>Excellus Contract</fullName>
+                <default>false</default>
+                <label>Excellus Contract</label>
+            </value>
+            <value>
+                <fullName>Gravie Agreement</fullName>
+                <default>false</default>
+                <label>Gravie Agreement</label>
+            </value>
+            <value>
+                <fullName>HAP Agreement</fullName>
+                <default>false</default>
+                <label>HAP Agreement</label>
+            </value>
+            <value>
+                <fullName>HealthFirst Contract</fullName>
+                <default>false</default>
+                <label>HealthFirst Contract</label>
+            </value>
+            <value>
+                <fullName>HealthNow Contract</fullName>
+                <default>false</default>
+                <label>HealthNow Contract</label>
+            </value>
+            <value>
+                <fullName>Highmark Contract</fullName>
+                <default>false</default>
+                <label>Highmark Contract</label>
+            </value>
+            <value>
+                <fullName>HNAS Contract</fullName>
+                <default>false</default>
+                <label>HNAS Contract</label>
+            </value>
+            <value>
+                <fullName>HSA Amendment to Joinder</fullName>
+                <default>false</default>
+                <label>HSA Amendment to Joinder</label>
+            </value>
+            <value>
+                <fullName>HSA Joinder to Direct Contract</fullName>
+                <default>false</default>
+                <label>HSA Joinder to Direct Contract</label>
+            </value>
+            <value>
+                <fullName>Implementation Fee Joinder</fullName>
+                <default>false</default>
+                <label>Implementation Fee Joinder</label>
+            </value>
+            <value>
+                <fullName>Joinder PMPM</fullName>
+                <default>false</default>
+                <label>Joinder PMPM</label>
+            </value>
+            <value>
+                <fullName>Joinder to ESI Sub</fullName>
+                <default>false</default>
+                <label>Joinder to ESI Sub</label>
+            </value>
+            <value>
+                <fullName>Joinder to MPA</fullName>
+                <default>false</default>
+                <label>Joinder to MPA</label>
+            </value>
+            <value>
+                <fullName>Keenan Direct Contract</fullName>
+                <default>false</default>
+                <label>Keenan Direct Contract</label>
+            </value>
+            <value>
+                <fullName>Maine Community Contract</fullName>
+                <default>false</default>
+                <label>Maine Community Contract</label>
+            </value>
+            <value>
+                <fullName>MMO Contract</fullName>
+                <default>false</default>
+                <label>MMO Contract</label>
+            </value>
+            <value>
+                <fullName>NHP Agreement</fullName>
+                <default>false</default>
+                <label>NHP Agreement</label>
+            </value>
+            <value>
+                <fullName>Premera Contract</fullName>
+                <default>false</default>
+                <label>Premera Contract</label>
+            </value>
+            <value>
+                <fullName>Priority Health Agreement</fullName>
+                <default>false</default>
+                <label>Priority Health Agreement</label>
+            </value>
+            <value>
+                <fullName>RxBen Joinder</fullName>
+                <default>false</default>
+                <label>RxBen Joinder</label>
+            </value>
+            <value>
+                <fullName>Rx Coalition Joinder</fullName>
+                <default>false</default>
+                <label>Rx Coalition Joinder</label>
+            </value>
+            <value>
+                <fullName>Sentara Agreement</fullName>
+                <default>false</default>
+                <label>Sentara Agreement</label>
+            </value>
+            <value>
+                <fullName>The Health Plan Agreement</fullName>
+                <default>false</default>
+                <label>The Health Plan Agreement</label>
+            </value>
+            <value>
+                <fullName>UPMC</fullName>
+                <default>false</default>
+                <label>UPMC</label>
+            </value>
+            <value>
+                <fullName>VIVA Health Agreement</fullName>
+                <default>false</default>
+                <label>VIVA Health Agreement</label>
+            </value>
+            <value>
+                <fullName>Wellfleet</fullName>
+                <default>false</default>
+                <label>Wellfleet</label>
+            </value>
+            <value>
+                <fullName>WPS Agreement</fullName>
+                <default>false</default>
+                <label>WPS Agreement</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

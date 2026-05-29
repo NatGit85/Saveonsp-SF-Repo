@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_Funds_Exhausted_Required</fullName>
+    <active>true</active>
+    <description>If type is Exhausted funds, then Amount Funds Exhausted is Required</description>
+    <errorConditionFormula>/* if Type is Exhausted Funds, then the Amount Funds Exhausted is required*/
+
+
+ispickval(Type__c,&quot;Exhausted Funds&quot;)&amp;&amp;
+
+(  ISBLANK( Amount_Funds_Exhausted__c ) ||
+   Amount_Funds_Exhausted__c &lt;= 0     
+ )</errorConditionFormula>
+    <errorMessage>You must specify an Amount Funds Exhausted greater than zero when type is Exhausted Funds..</errorMessage>
+</ValidationRule>

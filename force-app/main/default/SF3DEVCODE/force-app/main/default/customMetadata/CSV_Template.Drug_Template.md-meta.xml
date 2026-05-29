@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Drug Template</label>
+    <protected>false</protected>
+    <values>
+        <field>Field_Mappings__c</field>
+        <value xsi:type="xsd:string">{
+  &quot;Additional Notes&quot;: &quot;Additional_Notes__c&quot;,
+  &quot;Additional Notes (Internal)&quot;: &quot;Additional_Notes_Internal__c&quot;,
+  &quot;Additional Notes (Member)&quot;: &quot;Additional_Notes_Member__c&quot;,
+  &quot;Age Restrictions on Drugs&quot;: &quot;Age_Restrictions_on_Drugs__c&quot;,
+  &quot;Alert&quot;: &quot;Alert__c&quot;,
+  &quot;Annual Copay Override Available&quot;: &quot;Annual_Copay_Override_Available__c&quot;,
+  &quot;Back Date Billing&quot;: &quot;Back_Date_Billing__c&quot;,
+  &quot;Benefits Investigation for Annual Max&quot;: &quot;Benefits_Investigation_for_Annual_Max__c&quot;,
+  &quot;Benefits Investigation for Monthly Max&quot;: &quot;Benefits_Investigation_for_Monthly_Max__c&quot;,
+  &quot;BIN&quot;: &quot;BIN__c&quot;,
+  &quot;Brand for Generic&quot;: &quot;Brand_for_Generic__c&quot;,
+  &quot;Copay Bucket Amount&quot;: &quot;Copay_Bucket_Amount__c&quot;,
+  &quot;Copay Card Activation&quot;: &quot;Copay_Card_Activation__c&quot;,
+  &quot;Copay Program Annual Max&quot;: &quot;Copay_Program_Annual_Max__c&quot;,
+  &quot;Copay Program Monthly Max&quot;: &quot;Copay_Program_Monthly_Max__c&quot;,
+  &quot;Copay Vendor&quot;: &quot;Copay_Vendor__c&quot;,
+  &quot;Copay Vendor Phone&quot;: &quot;Copay_Vendor_Phone__c&quot;,
+  &quot;Copay with Program&quot;: &quot;Copay_with_Program__c&quot;,
+  &quot;Current Year Adjusted Annual Max&quot;: &quot;Current_Year_Adjusted_Annual_Max__c&quot;,
+  &quot;Current Year Category&quot;: &quot;Current_Year_Category__c&quot;,
+  &quot;Current Year Comment&quot;: &quot;Current_Year_Comment__c&quot;,
+  &quot;Date Removed from SOSP Drug List&quot;: &quot;Date_Removed_from_SOSP_Drug_List__c&quot;,
+  &quot;Days Supply Restriction&quot;: &quot;Days_Supply_Restriction__c&quot;,
+  &quot;Dose Restriction&quot;: &quot;Dose_Restriction__c&quot;,
+  &quot;Drug Level Outside Pharmacy&quot;: &quot;Drug_Level_Outside_Pharmacy__c&quot;,
+  &quot;Drug Message&quot;: &quot;Drug_Message__c&quot;,
+  &quot;Estimated Coinsurance&quot;: &quot;Estimated_Coinsurance__c&quot;,
+  &quot;Estimated Copay Program Annual Max&quot;: &quot;Estimated_Copay_Program_Annual_Max__c&quot;,
+  &quot;Funds Reset Date&quot;: &quot;Funds_Reset_Date__c&quot;,
+  &quot;GPI&quot;: &quot;GPI__c&quot;,
+  &quot;Group&quot;: &quot;Group__c&quot;,
+  &quot;Record ID&quot;: &quot;Id&quot;,
+  &quot;Deleted&quot;: &quot;IsDeleted&quot;,
+  &quot;Lifetime Maximum&quot;: &quot;Lifetime_Maximum__c&quot;,
+  &quot;Manufacturer&quot;: &quot;Manufacturer__c&quot;,
+  &quot;Medicare Eligibility&quot;: &quot;Medicare_Eligibility__c&quot;,
+  &quot;Monthly Copay Override Available&quot;: &quot;Monthly_Copay_Override_Available__c&quot;,
+  &quot;Drug Name&quot;: &quot;Name&quot;,
+  &quot;NDC&quot;: &quot;NDC__c&quot;,
+  &quot;NDC Specific Notes&quot;: &quot;NDC_Specific_Notes__c&quot;,
+  &quot;Owner ID&quot;: &quot;OwnerId&quot;,
+  &quot;Payment Method&quot;: &quot;Payment_Method__c&quot;,
+  &quot;PCN&quot;: &quot;PCN__c&quot;,
+  &quot;Portal Notes&quot;: &quot;Portal_Notes__c&quot;,
+  &quot;Prior Year Adjusted Annual Max&quot;: &quot;Prior_Year_Adjusted_Annual_Max__c&quot;,
+  &quot;Prior Year Category&quot;: &quot;Prior_Year_Category__c&quot;,
+  &quot;Prior Year Comment&quot;: &quot;Prior_Year_Comment__c&quot;,
+  &quot;Program Addition Date&quot;: &quot;Program_Addition_Date__c&quot;,
+  &quot;Program Discontinue Date&quot;: &quot;Program_Expiration__c&quot;,
+  &quot;Program Verified Date&quot;: &quot;Program_Verified_Date__c&quot;,
+  &quot;Pronunciation&quot;: &quot;Pronunciation__c&quot;,
+  &quot;Recapture Interval&quot;: &quot;Recapture_Interval__c&quot;,
+  &quot;Reenrollment Rule&quot;: &quot;Reenrollment_Rule__c&quot;,
+  &quot;Sign-up Form 1&quot;: &quot;Sign_up_Form_1__c&quot;,
+  &quot;Sign-Up Form 2&quot;: &quot;Sign_Up_Form_2__c&quot;,
+  &quot;Sign-up Method&quot;: &quot;Sign_up_Method__c&quot;,
+  &quot;Sign-up Phone&quot;: &quot;Sign_up_Phone__c&quot;,
+  &quot;Sign-up Website&quot;: &quot;Sign_up_Website__c&quot;,
+  &quot;SOSP Drug Profile Id&quot;: &quot;SOSP_Drug_Profile_Id__c&quot;,
+  &quot;SOSP Therapy&quot;: &quot;SOSP_Therapy__c&quot;,
+  &quot;State Restrictions&quot;: &quot;State_Restrictions__c&quot;,
+  &quot;Therapeutic Category&quot;: &quot;Therapeutic_Category__c&quot;,
+  &quot;Third Party&quot;: &quot;Third_Party_Call__c&quot;,
+  &quot;Vendor&quot;: &quot;Vendor__c&quot;
+}</value>
+    </values>
+    <values>
+        <field>SObject_Name__c</field>
+        <value xsi:type="xsd:string">Drug__c</value>
+    </values>
+    <values>
+        <field>Template_Name__c</field>
+        <value xsi:type="xsd:string">Drug Template</value>
+    </values>
+</CustomMetadata>

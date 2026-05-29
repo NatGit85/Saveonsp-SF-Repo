@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LDD_Pharmacy_Phone_Required</fullName>
+    <active>false</active>
+    <description>Make Outside Pharmacy Phone field required when Enrollment Status is set to &apos;Enrolled&apos;</description>
+    <errorConditionFormula>AND
+(
+ISPICKVAL (Drug__r.Drug_Level_Outside_Pharmacy__c , &quot;Yes&quot; ),
+ISBLANK(Outside_Pharmacy_Phone__c),
+OR
+(
+ISPICKVAL (Enrollment_Status__c, &quot;Enrolled&quot;),
+ISPICKVAL (Enrollment_Status__c, &quot;Not Eligible&quot;)
+)
+)</errorConditionFormula>
+    <errorDisplayField>Outside_Pharmacy_Phone__c</errorDisplayField>
+    <errorMessage>Please enter Outside Pharmacy Phone</errorMessage>
+</ValidationRule>

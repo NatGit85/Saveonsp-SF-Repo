@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Amt_Blank_when_PStatus_AppPar</fullName>
+    <active>true</active>
+    <description>When Payment Status = &quot;Approved,&quot; or &quot;Partial,&quot; the Requested Amount must be populated and greater than $0.</description>
+    <errorConditionFormula>(
+ISBLANK(Requested_Amount__c)
+||
+Requested_Amount__c = 0
+)
+&amp;&amp; 
+(
+ISPICKVAL(Payment_Status__c, &quot;Approved&quot;)
+||
+ISPICKVAL(Payment_Status__c, &quot;Partial&quot;)
+)
+&amp;&amp;
+$User.Bypass_Validation_Rules__c= FALSE</errorConditionFormula>
+    <errorDisplayField>Requested_Amount__c</errorDisplayField>
+    <errorMessage>When Payment Status = &quot;Approved,&quot; or &quot;Partial,&quot; the Requested Amount must be populated and greater than $0.</errorMessage>
+</ValidationRule>

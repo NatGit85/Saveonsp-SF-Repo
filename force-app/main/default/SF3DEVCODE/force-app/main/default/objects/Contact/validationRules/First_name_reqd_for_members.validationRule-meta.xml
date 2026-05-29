@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>First_name_reqd_for_members</fullName>
+    <active>true</active>
+    <description>Member records require a first name.</description>
+    <errorConditionFormula>/*If the contact is a member the first name field is required*/
+
+
+$RecordType.Name = &quot;Member&quot; &amp;&amp;
+isblank(FirstName)</errorConditionFormula>
+    <errorDisplayField>FirstName</errorDisplayField>
+    <errorMessage>You must enter a first name for the member.</errorMessage>
+</ValidationRule>

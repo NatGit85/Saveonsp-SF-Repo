@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Can_process_cc_multiple_times_a_day__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Is the pharmacy able to run the same credit card more than once per day? If Yes, check the box, if No leave the box unchecked.</inlineHelpText>
+    <label>Can process cc multiple times a day?</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cardholder_ID_Format</fullName>
+    <active>true</active>
+    <description>Makes sure the Cardholder ID is formatted properly.</description>
+    <errorConditionFormula>/* If the contact is a member and the user cannot bypass validation rules and the cardholder ID does NOT contain alphanumeric characters, one hyphen and end in three digits, then throw a validation error
+*/
+!isblank(Cardholder_ID__c) &amp;&amp;
+!$User.Bypass_Validation_Rules__c &amp;&amp;
+!REGEX(Cardholder_ID__c,&quot;^\\w*-{1}\\w*\\d{3}$&quot;)</errorConditionFormula>
+    <errorDisplayField>Cardholder_ID__c</errorDisplayField>
+    <errorMessage>You must enter a correctly formatted Cardholder ID.  It must contain letters, digits, one hyphen, end in three digits, and cannot be blank.</errorMessage>
+</ValidationRule>

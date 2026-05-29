@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reporting_Group__c</fullName>
+    <label>Reporting Group</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>COSE MEWA</fullName>
+                <default>false</default>
+                <label>COSE MEWA</label>
+            </value>
+            <value>
+                <fullName>GCADA</fullName>
+                <default>false</default>
+                <label>GCADA</label>
+            </value>
+            <value>
+                <fullName>Great Lakes Regional Council of Governments</fullName>
+                <default>false</default>
+                <label>Great Lakes Regional Council of Governments</label>
+            </value>
+            <value>
+                <fullName>Jim Brown Chevrolet</fullName>
+                <default>false</default>
+                <label>Jim Brown Chevrolet</label>
+            </value>
+            <value>
+                <fullName>OGBC</fullName>
+                <default>false</default>
+                <label>OGBC</label>
+            </value>
+            <value>
+                <fullName>OGBC – FF</fullName>
+                <default>false</default>
+                <label>OGBC – FF</label>
+            </value>
+            <value>
+                <fullName>OGBC – SF</fullName>
+                <default>false</default>
+                <label>OGBC – SF</label>
+            </value>
+            <value>
+                <fullName>OSBC – FF</fullName>
+                <default>false</default>
+                <label>OSBC – FF</label>
+            </value>
+            <value>
+                <fullName>OSBC – SF</fullName>
+                <default>false</default>
+                <label>OSBC – SF</label>
+            </value>
+            <value>
+                <fullName>PRISM</fullName>
+                <default>false</default>
+                <label>PRISM</label>
+            </value>
+            <value>
+                <fullName>TPM</fullName>
+                <default>false</default>
+                <label>TPM</label>
+            </value>
+            <value>
+                <fullName>US Anesthesia</fullName>
+                <default>false</default>
+                <label>US Anesthesia</label>
+            </value>
+            <value>
+                <fullName>Western New York Alliance</fullName>
+                <default>false</default>
+                <label>Western New York Alliance</label>
+            </value>
+            <value>
+                <fullName>OSBC � FF</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OSBC � FF</label>
+            </value>
+            <value>
+                <fullName>OSBC � SF</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OSBC � SF</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

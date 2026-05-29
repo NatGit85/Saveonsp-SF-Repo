@@ -1,0 +1,13 @@
+<apex:page standardController="Case" showHeader="false" sidebar="false">
+    <table>
+        <tr>
+            <td>
+                <p class="MsoNormal" style='text-autospace: none'><span style='font-size: 12.0pt; color: red; font-family: Arial'>SaveOnSP Credit Card</span></p>
+            </td>
+        </tr>
+            <td>
+            <p class="MsoNormal" style='text-autospace: none'><span style='font-size: 12.0pt; font-family: Arial'>5474-1515-5812-8408 | Exp. 2/27 | Security Code: 343</span></p>
+            </td>
+         </table>
+
+</apex:page>

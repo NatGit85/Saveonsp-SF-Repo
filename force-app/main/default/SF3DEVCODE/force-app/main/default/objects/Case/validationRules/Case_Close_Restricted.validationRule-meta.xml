@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Close_Restricted</fullName>
+    <active>true</active>
+    <description>If Case Status = &quot;Approved Payment Pending&quot; only users with Close PR Case permission can close this case.</description>
+    <errorConditionFormula>ISPICKVAL(Status, &quot;Closed&quot;)&amp;&amp;
+ISPICKVAL(PRIORVALUE(Status),&quot;Approved Payment Pending&quot;) &amp;&amp;
+Not( $Permission.Close_PR_Cases ) &amp;&amp;
+$User.Bypass_Validation_Rules__c= FALSE</errorConditionFormula>
+    <errorMessage>When Case Status is &quot;Approved Payment Pending&quot;  the Case may only be closed by a Billing Manager, Supervisor, Team Lead, or System Administrator.</errorMessage>
+</ValidationRule>

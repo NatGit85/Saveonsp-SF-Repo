@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Third_party_Consent_Completed_Date__c</fullName>
+    <description>When the third-party consent form confirmation is checked in the member portal, this enters the date in the HIPAA Authorization section Info in the Third-party Consent Completed Date on the member record</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>Third-party Consent Completed Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

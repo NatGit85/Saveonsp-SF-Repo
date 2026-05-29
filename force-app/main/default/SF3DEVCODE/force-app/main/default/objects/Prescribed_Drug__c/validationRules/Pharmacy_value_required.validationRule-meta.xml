@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_value_required</fullName>
+    <active>true</active>
+    <description>When a prescribed drug has Enrollment Status set to Enrolled, Manufacturer Discontinued CPA, Manufacturer Excluded, PAP Approved or PAP Denied then either the Selected Pharmacy or Outside Pharmacy fields must be populated</description>
+    <errorConditionFormula>ischanged(Enrollment_Status__c) &amp;&amp;
+
+(
+   ispickval( Enrollment_Status__c, &quot;Enrolled&quot;) ||
+   ispickval( Enrollment_Status__c, &quot;Manufacturer Discontinued CPA&quot;) ||
+   ispickval( Enrollment_Status__c, &quot;Manufacturer Excluded&quot;) ||
+   ispickval( Enrollment_Status__c, &quot;PAP Approved&quot;) ||
+   ispickval( Enrollment_Status__c, &quot;PAP Denied&quot;)
+) &amp;&amp;
+( isblank(Selected_Pharmacy__c) &amp;&amp;
+  ( isblank(Outside_Pharmacy_Name__c) ||
+    isblank(Outside_Pharmacy_Phone__c) 
+   )
+ )</errorConditionFormula>
+    <errorMessage>You must supply either a network pharmacy or an open/outside pharmacy.  Use the Pharmacy Selector to select either a network pharmacy or an open/outside pharmacy if allowed for this client and/or drug.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Offering_Check_with_Parent</fullName>
+    <active>false</active>
+    <description>Checks to see if the serivce offering selected is in the Parent Service Offerings MSPL on the parent account.</description>
+    <errorConditionFormula>/* if this is a child account and the Service Offering selected is not in the parent account&apos;s Service Offerings MSPL, then throw an error
+   if there is no parent account, allow any service offering to be selected.
+*/
+
+Text(Top_Level_Account__c) = &quot;No&quot; &amp;&amp;
+!isblank(ParentId) &amp;&amp; 
+
+Not(
+
+if(Text(zdelService_Offering__c) = &quot;&quot;,true,
+
+If(Text(zdelService_Offering__c) = &quot;Adapt&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;Adapt&quot;),
+
+If(Text(zdelService_Offering__c) = &quot;Adapt + OOPP&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;Adapt + OOPP&quot;),
+
+If(Text(zdelService_Offering__c) = &quot;Standard SaveOnSP&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;Standard SaveOnSP&quot;),
+
+If(Text(zdelService_Offering__c) = &quot;Exchange&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;Exchange&quot;),
+
+If(Text(zdelService_Offering__c) = &quot;Fully Insured&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;Fully Insured&quot;),
+
+If(Text(zdelService_Offering__c) = &quot;SaveOnSP Exclusive (MMO FI HDHP)&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;SaveOnSP Exclusive (MMO FI HDHP)&quot;),
+
+If(Text(zdelService_Offering__c) = &quot;SaveOnSP Select (2.0)&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;SaveOnSP Select (2.0)&quot;),
+
+If(Text(zdelService_Offering__c) = &quot;SaveOnSP Advantage (PAP)&quot;, 
+      includes(Parent.Parent_Service_Offerings__c, &quot;SaveOnSP Advantage (PAP)&quot;),
+false
+
+))))))))))</errorConditionFormula>
+    <errorMessage>The service offering you selected is not supported by the parent account.</errorMessage>
+</ValidationRule>

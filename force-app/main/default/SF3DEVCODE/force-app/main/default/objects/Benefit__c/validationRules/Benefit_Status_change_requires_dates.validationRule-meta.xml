@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Benefit_Status_change_requires_dates</fullName>
+    <active>true</active>
+    <description>If benefit status = Active then Service Offering Start Date must be populated.  If benefit status is Termed then Service Offering End Date must be populated.</description>
+    <errorConditionFormula>(
+  ischanged( Benefit_Status__c ) &amp;&amp;
+  ispickval(Benefit_Status__c,&apos;Active&apos;)&amp;&amp;
+  isblank(Service_Offering_Start_Date__c)
+) ||
+(
+  ischanged( Benefit_Status__c ) &amp;&amp;
+  ispickval(Benefit_Status__c,&apos;Termed&apos;) &amp;&amp;
+  isblank(Service_Offering_End_Date__c)
+)</errorConditionFormula>
+    <errorMessage>When changing the Benefit Status to Active, you must enter the Service Offering Start Date.
+
+When changing the Benefit Status to Inactive or Termed, you must enter  the Service Offering End Date.</errorMessage>
+</ValidationRule>

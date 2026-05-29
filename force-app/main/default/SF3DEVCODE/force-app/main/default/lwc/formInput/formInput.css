@@ -1,0 +1,16 @@
+.slds-card__footer{
+    border-top: 1px solid #262426 !important;
+}
+
+.pt15{
+    padding-top:1.5%;
+}
+
+.tableHeader{
+    background-color: rgb(73, 69, 69);
+    color: white;
+}
+
+.sectionHeader {
+    background-color: #f3f3f3 !important;
+}

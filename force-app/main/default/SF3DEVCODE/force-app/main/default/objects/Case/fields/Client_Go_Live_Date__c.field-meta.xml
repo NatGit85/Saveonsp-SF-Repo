@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Go_Live_Date__c</fullName>
+    <formula>Contact.Client_Go_Live_Date__c</formula>
+    <inlineHelpText>Auto-populates from related &quot;Contact Name&quot; record.</inlineHelpText>
+    <label>Client Go Live Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Resolution__c</fullName>
+    <label>Call Resolution</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Attempted No Contact</fullName>
+                <default>false</default>
+                <label>Attempted No Contact</label>
+            </value>
+            <value>
+                <fullName>Call Resolved</fullName>
+                <default>false</default>
+                <label>Call Resolved</label>
+            </value>
+            <value>
+                <fullName>Left Message</fullName>
+                <default>false</default>
+                <label>Left Message</label>
+            </value>
+            <value>
+                <fullName>LexisNexis Successful</fullName>
+                <default>false</default>
+                <label>LexisNexis Successful</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Not Resolved</fullName>
+                <default>false</default>
+                <label>Not Resolved</label>
+            </value>
+            <value>
+                <fullName>Pending Benefit Confirmation</fullName>
+                <default>false</default>
+                <label>Pending Benefit Confirmation</label>
+            </value>
+            <value>
+                <fullName>Pending Member Action</fullName>
+                <default>false</default>
+                <label>Pending Member Action</label>
+            </value>
+            <value>
+                <fullName>Lexis/Nexis Successful</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Lexis/Nexis Successful</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

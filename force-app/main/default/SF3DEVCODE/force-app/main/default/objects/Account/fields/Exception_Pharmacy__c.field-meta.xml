@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exception_Pharmacy__c</fullName>
+    <label>Exception Pharmacy</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Yes-Client Specific</fullName>
+                <default>false</default>
+                <label>Yes-Client Specific</label>
+            </value>
+            <value>
+                <fullName>Yes-Client Specific and Specialty Precision Network</fullName>
+                <default>false</default>
+                <label>Yes-Client Specific and Specialty Precision Network</label>
+            </value>
+            <value>
+                <fullName>Yes-Free Market Health</fullName>
+                <default>false</default>
+                <label>Yes-Free Market Health</label>
+            </value>
+            <value>
+                <fullName>Yes-Open Network Pharmacy</fullName>
+                <default>false</default>
+                <label>Yes-Open Network Pharmacy</label>
+            </value>
+            <value>
+                <fullName>Yes-Specialty Precision Network</fullName>
+                <default>false</default>
+                <label>Yes-Specialty Precision Network</label>
+            </value>
+            <value>
+                <fullName>Yes-Shields Network</fullName>
+                <default>false</default>
+                <label>Yes-Shields Network</label>
+            </value>
+            <value>
+                <fullName>Yes</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Yes</label>
+            </value>
+            <value>
+                <fullName>Yes - Client Specific</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Yes - Client Specific</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

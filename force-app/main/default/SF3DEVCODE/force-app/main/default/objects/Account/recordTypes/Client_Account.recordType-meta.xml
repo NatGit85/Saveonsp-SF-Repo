@@ -1,0 +1,1847 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Account</fullName>
+    <active>true</active>
+    <description>This record type should be used for clients, not members/patients</description>
+    <label>Client Account</label>
+    <picklistValues>
+        <picklist>Ability_to_Process_Tertiary__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ability_to_Process_Virtual_Credit_Card__c</picklist>
+        <values>
+            <fullName>At Register</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electronically</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>AccountSource</picklist>
+        <values>
+            <fullName>Advertisement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Employee Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Google AdWords</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partner</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchased List</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade Show</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webinar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Approved_SIRF__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Billing_Level__c</picklist>
+        <values>
+            <fullName>Individual Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Individual Joinder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parent Account</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Business_Type__c</picklist>
+        <values>
+            <fullName>CD - Middle Market</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CD - National Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CD - Public Sector</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Labor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MCD</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Client_Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Termed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Completed_SIRF__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Consortium__c</picklist>
+        <values>
+            <fullName>ARxC_%28Aon%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Alliant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Alluma</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Berkshire Hathaway</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Church Benefits Association %28CBA%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collective Health</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confidio Optimize Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Conner Strong</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Delaware Valley Health Care Coalition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EIPPC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GPA %28Gallagher%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group Wise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KPPC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KYRX - Know Your Rx Coalition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LaboreRx</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lehigh Valley Business Coalition on Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level Care I</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level Care II</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LevelCare LLC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMA %28Trion%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NDPC - National Drug Purchasing Coalition %28Cambridge%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NFP Rx Solutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NJHA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPDC - National Prescription Drug Coalition %28Aon%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New York Labor Healthcare Alliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PBMC %28Mercer%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RxC Advisory</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RxOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RxOptions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMART Pharmacy Coalition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>STLBHC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TEC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Truveris</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WTWRx %28WTW%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Consultant__c</picklist>
+        <values>
+            <fullName>ARMSRx%2C Inc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Actuarial Consultant Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Alliant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Aon</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Assured Partners</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Boston Benefit Partners</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Conner Strong</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ELMCRx</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EPIC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gallagher</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hayes Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health Strategy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Innovative Strategies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>J%2E W%2E Terrill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Kelly Benefit Strategies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lockton</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mercer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NFP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rose %26 Kiernan%2C Inc%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SBG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scott Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Segal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sequoia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Silberstein Insurance Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Stoudt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strateben%2C Inc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>The Ashley Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>USI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Willis Towers Watson</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ERISA_Status__c</picklist>
+        <values>
+            <fullName>ERISA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-ERISA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Exception_Pharmacy__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes-Client Specific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes-Client Specific and Specialty Precision Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes-Free Market Health</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes-Open Network Pharmacy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes-Shields Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes-Specialty Precision Network</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Headquarters__c</picklist>
+        <values>
+            <fullName>AK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AZ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ID</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NJ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WY</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Include_Accredo__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry</picklist>
+        <values>
+            <fullName>Agriculture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apparel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Banking</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Biotechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chemicals</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Communications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electronics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entertainment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Environmental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Food %26 Beverage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Healthcare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hospitality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machinery</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Media</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not For Profit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recreation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shipping</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telecommunications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Utilities</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Invoice_Hold__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Invoice_Type__c</picklist>
+        <values>
+            <fullName>Carrier A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Carrier B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Carrier C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Cigna-ESI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct EMI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct ESI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct F</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct G</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct H</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct MRHIF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct NYL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct REEP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joinder A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joinder B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joinder C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joinder D</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveonSP Advantage</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Migrating_Client__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>NS_Integration_Status__c</picklist>
+        <values>
+            <fullName>Failure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Success</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Non_ERISA_Sub_Type__c</picklist>
+        <values>
+            <fullName>Church Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Governmental Entity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>School District</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Onboarding_Status__c</picklist>
+        <values>
+            <fullName>1-Account_Setup</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>2-Groups_Loaded</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3-Prospect_to_Client</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Ownership</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subsidiary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Parent_Service_Offerings__c</picklist>
+        <values>
+            <fullName>Adapt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fully Insured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Advantage %28PAP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Exclusive %28MMO FI HDHP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Select %282%2E0%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard SaveOnSP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Process_Tertiary_CC_for_Copays__c</picklist>
+        <values>
+            <fullName>Call for approval %2F email receipts</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Tertiary CC on file at pharmacy%2C email excel spreadsheet with list of payment made</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Process_for_Exhausted_Funds__c</picklist>
+        <values>
+            <fullName>Call for approval %2F email receipts</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Email spreadsheet for approvals</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pharmacy_System__c</picklist>
+        <values>
+            <fullName>CPR%2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Care Ten</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liberty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>McKesson</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PDX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pioneer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QS%2F1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rx30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Scriptmed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Preferred_Billing_Process__c</picklist>
+        <values>
+            <fullName>Custom Override</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tertiary Credit Card</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Probability__c</picklist>
+        <values>
+            <fullName>0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>100</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>70</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>80</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Rating</picklist>
+        <values>
+            <fullName>Cold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warm</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reporting_Group__c</picklist>
+        <values>
+            <fullName>COSE MEWA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GCADA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Great Lakes Regional Council of Governments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jim Brown Chevrolet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OGBC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OGBC %E2%80%93 FF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OGBC %E2%80%93 SF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OSBC %E2%80%93 FF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OSBC %E2%80%93 SF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PRISM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TPM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US Anesthesia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Western New York Alliance</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Setup_Confirmation__c</picklist>
+        <values>
+            <fullName>Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Shared_Savings__c</picklist>
+        <values>
+            <fullName>Alluma</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confido</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gallagher</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Keenan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level Care</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NFP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Remedy One %28Align%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rx Benefits</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Top_Level_Account__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Client</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Agreement1__c</picklist>
+        <values>
+            <fullName>AultCare Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BCBSLA Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cigna HP Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ESI Subcontractor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Emblem Health Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellus Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gravie Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HAP Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HNAS Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HSA Amendment to Joinder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HSA Joinder to Direct Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HealthFirst Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HealthNow Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Highmark Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Implementation Fee Joinder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joinder PMPM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joinder to ESI Sub</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Joinder to MPA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Keenan Direct Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMO Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maine Community Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NHP Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Premera Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Priority Health Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rx Coalition Joinder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RxBen Joinder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sentara Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>The Health Plan Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UPMC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VIVA Health Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WPS Agreement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wellfleet</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Insurance__c</picklist>
+        <values>
+            <fullName>Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fully insured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveonSP Exclusive %28MMO FI HDHP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self-funded</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZdelAdvantage_Mailing_List_Created__c</picklist>
+        <values>
+            <fullName>Late Install - No Letters Mailed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>ZdelLetter_1_Printed_Mailed_by__c</picklist>
+        <values>
+            <fullName>Compu-Mail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Do Not Send</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hold Until Further Notice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In-House</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdPayment_Process_Tertiary_CC_for_Copays__c</picklist>
+        <values>
+            <fullName>Call for approval %2F email receipts</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Tertiary CC on file at pharmacy%2C email excel spreadsheet with list of payment made</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdeService_Offering__c</picklist>
+        <values>
+            <fullName>Adapt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Advantage %28PAP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Select %282%2E0%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard SaveOnSP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelAgreement_Term__c</picklist>
+        <values>
+            <fullName>Evergreen</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelCourtesy_Fills_on_Non_Stats__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelDrug_Specific_Cap_Net_RX__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelEnrollment_Level__c</picklist>
+        <values>
+            <fullName>BPL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BTL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Carrier</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Group</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelExclusive_Accredo_Enrollment__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelFormulary_Tier__c</picklist>
+        <values>
+            <fullName>BCBSLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cigna East</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cigna East - HIV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cigna West</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cigna West - HIV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellus Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Excellus Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health First Florida</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HealthNow 666</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Highmark</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMO ACA HIX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMO Basic%2FPublic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMO Basic%2FStandard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMO Exclusive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMO NPF%2FPublic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MMO NPF%2FStandard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPF Tier A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPF Tier G</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPF Tier G - no Enbrel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Premera</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Priority Health</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Priority Health Exchange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sentara</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tier A - HIV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tier A - HIV Expanded</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tier G - HIV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tier G - no MHP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UPMC Health Plan</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelGrandfather_Status__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelHRA__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelHSA_Enrollment__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelLetter_2_Printed_Mailed_by__c</picklist>
+        <values>
+            <fullName>Compu-Mail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Do Not Send</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hold Until Further Notice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In-House</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelMailing_List_Created__c</picklist>
+        <values>
+            <fullName>Late Install-No Letters Mailed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelPayment_Process_for_Exhausted_Funds__c</picklist>
+        <values>
+            <fullName>Call for approval %2F email receipts</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Email spreadsheet for approvals</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelReminder_Advantage_Mailing_List_Crtd__c</picklist>
+        <values>
+            <fullName>Condensed Time Line-No Letters Mailed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fully Enrolled-No Letters Mailed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelService_Offering__c</picklist>
+        <values>
+            <fullName>Adapt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Advantage %28PAP%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SaveOnSP Select %282%2E0%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Standard SaveOnSP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdelVariable_Copay_Product_Enrollment__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>zdeleminder_Mailing_List_Created__c</picklist>
+        <values>
+            <fullName>Condensed Time Line-No Letters Mailed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fully Enrolled-No Letters Mailed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

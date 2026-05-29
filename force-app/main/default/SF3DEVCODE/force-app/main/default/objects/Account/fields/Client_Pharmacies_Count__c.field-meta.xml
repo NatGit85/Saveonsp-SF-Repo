@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Pharmacies_Count__c</fullName>
+    <description>This field is only visible to SF Admin and not on any page layout.  For internal purposes only</description>
+    <label>Client Pharmacies Count</label>
+    <summaryForeignKey>Client_Pharmacy__c.Client__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CDL_Claim_Required_on_Approved_Accredo_C</fullName>
+    <active>true</active>
+    <description>Required the CDL Claim lookup field to be populated when an Accredo data load case is approved.</description>
+    <errorConditionFormula>/*  If there is no CDL claim and the Payment Status is changed to Approved, throw an error  */
+
+
+((isblank( CDL_Claim__c ) &amp;&amp;
+ischanged(Payment_Status__c) &amp;&amp;
+ispickval(Payment_Status__c,&apos;Approved&apos;))
+
+/* Or if the CDL Claim field is blanked out and the Payment Status is Approved, throw an error */
+||
+(ischanged(CDL_Claim__c)&amp;&amp;
+isblank(CDL_Claim__c) &amp;&amp;
+ispickval(Payment_Status__c,&apos;Approved&apos;)))
+
+&amp;&amp;
+
+/* And the record type is Dataload or Payment Approval and the Pharmacy is Accredo*/
+
+(RecordType.Name = &apos;Dataload&apos; || RecordType.Name = &apos;Payment Approval&apos;) &amp;&amp;
+Text(Selected_Pharmacy__c) = &apos;Accredo&apos;</errorConditionFormula>
+    <errorMessage>You must select a CDL Claim for this case before you set Payment Status to Approved.</errorMessage>
+</ValidationRule>

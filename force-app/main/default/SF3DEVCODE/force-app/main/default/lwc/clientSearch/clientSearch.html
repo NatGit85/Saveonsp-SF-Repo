@@ -1,0 +1,107 @@
+<template>
+    <div class="slds-grid slds-wrap" style="background-color: white; border-radius: 0.25rem; border: 1px solid #dddbda">
+        <div class="slds-col slds-size_1-of-1 slds-border_bottom slds-p-around_x-small" style="background: rgb(243,242,242);">
+            <h3 class="slds-text-heading_medium">
+                <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                &nbsp;Client Search
+            </h3>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-grid slds-p-around_x-small" if:true={isExistingMember}>
+            <template if:false={hasMoreThanOneActiveMember}>
+                <div class="slds-p-right_x-small">
+                    <lightning-icon icon-name="utility:success" variant="success" size="x-small"></lightning-icon>
+                </div>
+                <div class="slds-text-body_regular">
+                    This member is already part of a client network for <a onclick={openClient}>{existingMember.Client__r.Name}</a> with a Go-Live Date of&nbsp;
+                    <lightning-formatted-date-time value={existingMember.Client_Go_Live_Date__c}></lightning-formatted-date-time>.
+                </div>
+            </template>
+            <template if:true={hasMoreThanOneActiveMember}>
+                <div class="slds-p-right_x-small">
+                    <lightning-icon icon-name="utility:warning" variant="warning" size="x-small"></lightning-icon>
+                </div>
+                <div class="slds-text-body_regular">
+                    This member is already part of more than one client network.  Please review their active Client Member records and update accordingly to only 1 active record.
+                </div>
+            </template>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-around_x-small" if:false={isExistingMember}>
+            <p class="slds-text-body_regular"><i>No client has been linked for this patient.  Enter client name, group ID, etc, to search for a client.</i></p>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small" if:false={isExistingMember}>
+            <lightning-input autocomplete="none" type="text" label="Search Criteria" variant="label-hidden" value={searchCriteria} placeholder="Enter search criteria" onchange={handleClientCriteriaChange}></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small slds-section has-header slds-is-open" if:false={isExistingMember}>
+            <h3 class="slds-section__title">
+                <button class="slds-section__title-action slds-button" onclick={toggleClientExpansion}>
+                    <lightning-icon icon-name="utility:chevrondown" size="x-small" if:true={isClientExpanded}></lightning-icon>
+                    <lightning-icon icon-name="utility:chevronright" size="x-small" if:false={isClientExpanded}></lightning-icon>
+                    &nbsp;Client Results
+                </button>
+            </h3>
+            <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small" if:true={tooManyClients}>
+                <p class="slds-text-body_regular"><i>More than 10 clients have been found.  Please add more criteria to refine results.</i></p>
+            </div>
+            <div class="slds-section__content section__content slds-scrollable" if:true={isClientExpanded} style="height: 200px">
+                <lightning-datatable
+                    key-field="Id"
+                    columns={clientColumns}
+                    data={searchResults}
+                    onrowselection={getClientSelectedRow}
+                    max-row-selection="1"
+                    ></lightning-datatable>
+            </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small slds-section has-header slds-is-open" if:false={isExistingMember}>
+            <h3 class="slds-section__title">
+                <button class="slds-section__title-action slds-button" onclick={toggleGroupExpansion}>
+                    <lightning-icon icon-name="utility:chevrondown" size="x-small" if:true={isGroupExpanded}></lightning-icon>
+                    <lightning-icon icon-name="utility:chevronright" size="x-small" if:false={isGroupExpanded}></lightning-icon>
+                    &nbsp;Group IDs
+                </button>
+            </h3>
+            <div class="slds-section__content section__content slds-grid slds-wrap" if:true={isGroupExpanded}>
+                <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small" if:true={tooManyGroups}>
+                    <p class="slds-text-body_regular"><i>More than 10 Group Ids are configured for this client.  Please use the search box to limit results.</i></p>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small" if:true={tooManyGroups}>
+                    <lightning-input autocomplete="none" type="text" label="Group Id" variant="label-hidden" value={groupIdCriteria} placeholder="Enter search criteria" onchange={handleGroupCriteriaChange}></lightning-input>
+                </div>
+                <div class="Slds-col slds-size_1-of-1 slds-scrollable" style="height: 200px">
+                    <lightning-datatable
+                        key-field="Id"
+                        columns={groupColumns}
+                        data={groupResults}
+                        hide-checkbox-column
+                        ></lightning-datatable>
+                </div>
+            </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-around_x-small" if:true={allowCreate}>
+            <lightning-button variant="neutral" label={addMemberLabel} onclick={createNewMember} disabled={createDisabled}></lightning-button>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-border_bottom slds-border_top slds-p-around_x-small" style="background: rgb(243,242,242);" if:true={isClientSelected}>
+            <h3 class="slds-text-heading_medium">
+                <lightning-icon icon-name="custom:custom12" size="small"></lightning-icon>
+                &nbsp;Client Drug List
+            </h3>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-around_x-small" if:true={isClientSelected}>
+            <p class="slds-text-body_regular"><i>Use the text box below to find available drugs in the drug list assigned to {selectedClientName} by drug name.</i></p>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-around_x-small" if:true={isClientSelected}>
+            <lightning-input autocomplete="none" type="text" label="Drug Search Criteria" variant="label-hidden" value={drugSearchCriteria} placeholder="Enter drug name" onchange={handleDrugCriteriaChange}></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-p-around_x-small slds-scrollable" style="height: 300px" if:true={isClientSelected}>
+            <div class="slds-col slds-size_1-of-1 slds-p-left_x-small slds-p-right_x-small" if:true={tooManyDrugs}>
+                <p class="slds-text-body_regular"><i>More than 10 drugs have been found.  Please add more criteria to refine results.</i></p>
+            </div>
+            <lightning-datatable
+                key-field="Id"
+                columns={drugColumns}
+                data={drugResults}
+                hide-checkbox-column
+                ></lightning-datatable>
+        </div>
+    </div>
+</template>

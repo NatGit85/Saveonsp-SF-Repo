@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelIsBrandGeneric__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Drug__r.zdelBrand_for_Generic__c, &quot;Yes&quot;),&quot;Release PA at NDC level only&quot;, 
+Null
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>zdelIsBrandForGeneric?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

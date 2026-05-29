@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Instructional_Text__c</fullName>
+    <description>This custom field will hold instructional text</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Optional instructional text to add for the user (remember to add a corresponding translated setting for other languages)</inlineHelpText>
+    <label>Instructional Text</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

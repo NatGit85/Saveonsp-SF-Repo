@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>High_Dollar_Cases_for_Liz_and_Shelby</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>New_Portal_Comment_Image__c</columns>
+    <columns>NAME</columns>
+    <columns>Date_of_Service__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Case_Age__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Requested_Amount__c</columns>
+    <columns>Drug__c</columns>
+    <columns>CDL_Claim__c</columns>
+    <columns>Addln_msg_info__c</columns>
+    <columns>Resp_Message__c</columns>
+    <columns>Resp_Total__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Data Load</value>
+    </filters>
+    <filters>
+        <field>Member_Benefit__c</field>
+        <operation>notContain</operation>
+        <value>adapt</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>data load cases</value>
+    </filters>
+    <filters>
+        <field>Requested_Amount__c</field>
+        <operation>greaterThan</operation>
+        <value>8000</value>
+    </filters>
+    <filters>
+        <field>Addln_msg_info__c</field>
+        <operation>notContain</operation>
+        <value>MBR-CARD ID NOT FOUND</value>
+    </filters>
+    <filters>
+        <field>Rej_Code_1__c</field>
+        <operation>notEqual</operation>
+        <value>52</value>
+    </filters>
+    <label>High Dollar Cases for Liz and Shelby</label>
+</ListView>

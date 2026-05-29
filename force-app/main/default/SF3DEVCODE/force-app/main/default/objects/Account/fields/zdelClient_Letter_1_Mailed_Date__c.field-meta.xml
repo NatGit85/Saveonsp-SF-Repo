@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelClient_Letter_1_Mailed_Date__c</fullName>
+    <description>This Client Letter 1 Mailed date will be replacing the text Letter 1 Mailed field</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>zdelClient Letter 1 Mailed Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

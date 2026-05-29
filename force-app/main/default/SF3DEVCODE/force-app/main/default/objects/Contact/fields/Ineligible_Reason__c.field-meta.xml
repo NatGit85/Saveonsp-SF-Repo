@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ineligible_Reason__c</fullName>
+    <description>billing updates these reasons</description>
+    <label>Ineligible Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ADAP</fullName>
+                <default>false</default>
+                <label>ADAP</label>
+            </value>
+            <value>
+                <fullName>Age</fullName>
+                <default>false</default>
+                <label>Age</label>
+            </value>
+            <value>
+                <fullName>Foundation</fullName>
+                <default>false</default>
+                <label>Foundation</label>
+            </value>
+            <value>
+                <fullName>Manufacturer Excluded</fullName>
+                <default>false</default>
+                <label>Manufacturer Excluded</label>
+            </value>
+            <value>
+                <fullName>Medicaid</fullName>
+                <default>false</default>
+                <label>Medicaid</label>
+            </value>
+            <value>
+                <fullName>Medicare A</fullName>
+                <default>false</default>
+                <label>Medicare A</label>
+            </value>
+            <value>
+                <fullName>Medicare A &amp; B</fullName>
+                <default>false</default>
+                <label>Medicare A &amp; B</label>
+            </value>
+            <value>
+                <fullName>Medicare B</fullName>
+                <default>false</default>
+                <label>Medicare B</label>
+            </value>
+            <value>
+                <fullName>Medicare C</fullName>
+                <default>false</default>
+                <label>Medicare C</label>
+            </value>
+            <value>
+                <fullName>Medicare D</fullName>
+                <default>false</default>
+                <label>Medicare D</label>
+            </value>
+            <value>
+                <fullName>Off-Label Drug</fullName>
+                <default>false</default>
+                <label>Off-Label Drug</label>
+            </value>
+            <value>
+                <fullName>Other Government Payer</fullName>
+                <default>false</default>
+                <label>Other Government Payer</label>
+            </value>
+            <value>
+                <fullName>Social Security</fullName>
+                <default>false</default>
+                <label>Social Security</label>
+            </value>
+            <value>
+                <fullName>State Limitation</fullName>
+                <default>false</default>
+                <label>State Limitation</label>
+            </value>
+            <value>
+                <fullName>State Mandate</fullName>
+                <default>false</default>
+                <label>State Mandate</label>
+            </value>
+            <value>
+                <fullName>Tricare</fullName>
+                <default>false</default>
+                <label>Tricare</label>
+            </value>
+            <value>
+                <fullName>Medicare</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Medicare</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

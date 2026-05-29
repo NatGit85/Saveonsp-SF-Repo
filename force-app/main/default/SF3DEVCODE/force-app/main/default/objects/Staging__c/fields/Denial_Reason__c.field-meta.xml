@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Denial_Reason__c</fullName>
+    <inlineHelpText>Maps to the case.Denial_Reasonfield.  The staging processor copies this field to case.denial_reason.</inlineHelpText>
+    <label>Denial Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Claim Outside of 270 Days</fullName>
+                <default>false</default>
+                <label>Claim Outside of 270 Days</label>
+            </value>
+            <value>
+                <fullName>Confirm Second Part of CPA Applied</fullName>
+                <default>false</default>
+                <label>Confirm Second Part of CPA Applied</label>
+            </value>
+            <value>
+                <fullName>CPA Paid</fullName>
+                <default>false</default>
+                <label>CPA Paid</label>
+            </value>
+            <value>
+                <fullName>Drug Issue-Inactive</fullName>
+                <default>false</default>
+                <label>Drug Issue-Inactive</label>
+            </value>
+            <value>
+                <fullName>Drug Issue-Not Part of Program</fullName>
+                <default>false</default>
+                <label>Drug Issue-Not Part of Program</label>
+            </value>
+            <value>
+                <fullName>Duplicate-Paid</fullName>
+                <default>false</default>
+                <label>Duplicate-Paid</label>
+            </value>
+            <value>
+                <fullName>Member Did Not Max Funds</fullName>
+                <default>false</default>
+                <label>Member Did Not Max Funds</label>
+            </value>
+            <value>
+                <fullName>Member Issue-Declined Enrollment</fullName>
+                <default>false</default>
+                <label>Member Issue-Declined Enrollment</label>
+            </value>
+            <value>
+                <fullName>Member Issue-Inactive</fullName>
+                <default>false</default>
+                <label>Member Issue-Inactive</label>
+            </value>
+            <value>
+                <fullName>Member Issue-Termed</fullName>
+                <default>false</default>
+                <label>Member Issue-Termed</label>
+            </value>
+            <value>
+                <fullName>Member Not Found</fullName>
+                <default>false</default>
+                <label>Member Not Found</label>
+            </value>
+            <value>
+                <fullName>No Claims Listed for Drug in ESD</fullName>
+                <default>false</default>
+                <label>No Claims Listed for Drug in ESD</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Timely Filing</fullName>
+                <default>false</default>
+                <label>Timely Filing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

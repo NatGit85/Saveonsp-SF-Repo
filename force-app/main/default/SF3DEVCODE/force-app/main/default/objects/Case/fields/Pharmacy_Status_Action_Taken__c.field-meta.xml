@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_Status_Action_Taken__c</fullName>
+    <label>Pharmacy Status Action Taken</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Paper Claim Submitted</fullName>
+                <default>false</default>
+                <label>Paper Claim Submitted</label>
+            </value>
+            <value>
+                <fullName>Waiting for Program Override</fullName>
+                <default>false</default>
+                <label>Waiting for Program Override</label>
+            </value>
+            <value>
+                <fullName>Waiting for Return Call from Patient</fullName>
+                <default>false</default>
+                <label>Waiting for Return Call from Patient</label>
+            </value>
+            <value>
+                <fullName>Escalated to Accredo Supervisor</fullName>
+                <default>false</default>
+                <label>Escalated to Accredo Supervisor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

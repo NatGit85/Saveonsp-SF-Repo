@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>AcreedoName</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AcreedoName</shortDescription>
+        <value>Accredo Health Group</value>
+    </labels>
+    <labels>
+        <fullName>Admin_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Admin Email</shortDescription>
+        <value>kcork@saveonsp.com</value>
+    </labels>
+    <labels>
+        <fullName>Claim_Adjudicated_Amount_Range_in_Dollars</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Claim Adjudicated Amount Range in Dollars</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>Claim_Date_Range_in_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Claim Date Range in Days</shortDescription>
+        <value>7</value>
+    </labels>
+    <labels>
+        <fullName>ClientMember_LookbackDays</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ClientMember LookbackDays</shortDescription>
+        <value>3</value>
+    </labels>
+    <labels>
+        <fullName>Days_Since_Contact_Last_Modified</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Days Since Contact Last Modified</shortDescription>
+        <value>3</value>
+    </labels>
+    <labels>
+        <fullName>Days_in_the_Past</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Days in the Past</shortDescription>
+        <value>90</value>
+    </labels>
+    <labels>
+        <fullName>Days_to_Add_to_Member_Event_Effective_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Days to Add to Member Event Effective Date</shortDescription>
+        <value>30</value>
+    </labels>
+    <labels>
+        <fullName>Deactivate_Members_Batch_Size</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Deactivate Members Batch Size</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>Default_Client_Member_End_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Default Client Member End Date</shortDescription>
+        <value>2039-12-31</value>
+    </labels>
+    <labels>
+        <fullName>FileProcessor_Notification_Emails</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>FileProcessor_Notification_Emails</shortDescription>
+        <value>kcork@saveonsp.com</value>
+    </labels>
+    <labels>
+        <fullName>Last_Case_Comment_Internal_User_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Last Case Comment Internal User Type</shortDescription>
+        <value>Internal</value>
+    </labels>
+    <labels>
+        <fullName>Last_Case_Comment_Portal_Update_Received_Value</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Last Case Comment Portal Update Received Value</shortDescription>
+        <value>New Case Comment</value>
+    </labels>
+    <labels>
+        <fullName>Last_Case_Comment_Portal_User_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Last Case Comment Portal User Type</shortDescription>
+        <value>Portal</value>
+    </labels>
+    <labels>
+        <fullName>Member_Event_Batch_Size</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Member Event Batch Size</shortDescription>
+        <value>2</value>
+    </labels>
+    <labels>
+        <fullName>MoveClientMember_BatchSize</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Move Client Member Batch Size</shortDescription>
+        <value>1000</value>
+    </labels>
+    <labels>
+        <fullName>Organization_Wide_Email_Address</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Organization-Wide Email Address</shortDescription>
+        <value>donotreply@saveonsp.com</value>
+    </labels>
+    <labels>
+        <fullName>SPAR_Escalation_Case_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SPAR Escalation Case Type</shortDescription>
+        <value>SPAR Escalation</value>
+    </labels>
+    <labels>
+        <fullName>communityBasePath</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>communityBasePath</shortDescription>
+        <value>/clientportal/s</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_System__c</fullName>
+    <label>Pharmacy System</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>McKesson</fullName>
+                <default>false</default>
+                <label>McKesson</label>
+            </value>
+            <value>
+                <fullName>Pioneer</fullName>
+                <default>false</default>
+                <label>Pioneer</label>
+            </value>
+            <value>
+                <fullName>Scriptmed</fullName>
+                <default>false</default>
+                <label>Scriptmed</label>
+            </value>
+            <value>
+                <fullName>QS/1</fullName>
+                <default>false</default>
+                <label>QS/1</label>
+            </value>
+            <value>
+                <fullName>CPR+</fullName>
+                <default>false</default>
+                <label>CPR+</label>
+            </value>
+            <value>
+                <fullName>Rx30</fullName>
+                <default>false</default>
+                <label>Rx30</label>
+            </value>
+            <value>
+                <fullName>PDX</fullName>
+                <default>false</default>
+                <label>PDX</label>
+            </value>
+            <value>
+                <fullName>Liberty</fullName>
+                <default>false</default>
+                <label>Liberty</label>
+            </value>
+            <value>
+                <fullName>Care Ten</fullName>
+                <default>false</default>
+                <label>Care Ten</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

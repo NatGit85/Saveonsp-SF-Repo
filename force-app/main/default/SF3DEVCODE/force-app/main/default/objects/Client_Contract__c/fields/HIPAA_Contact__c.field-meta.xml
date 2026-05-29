@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HIPAA_Contact__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Select an existing contact as the HIPAA contact for this contract or create a new one</inlineHelpText>
+    <label>HIPAA Contact</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Client Contracts (HIPAA Contact)</relationshipLabel>
+    <relationshipName>Client_Contracts_HIPAA</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

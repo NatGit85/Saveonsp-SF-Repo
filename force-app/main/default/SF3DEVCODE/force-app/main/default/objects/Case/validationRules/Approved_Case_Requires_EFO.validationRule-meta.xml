@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Case_Requires_EFO</fullName>
+    <active>true</active>
+    <description>A dataload or payment approval case requires a Funds Override value of YES or NO when the payment status = Approved.</description>
+    <errorConditionFormula>(
+  RecordType.Name = &apos;Dataload&apos; ||
+  RecordType.Name = &apos;Payment Approval&apos;
+) &amp;&amp;
+ISCHANGED(Payment_Status__c) &amp;&amp;
+text(Payment_Status__c) = &quot;Approved&quot; &amp;&amp;
+ISBLANK(TEXT(Funds_Override__c))</errorConditionFormula>
+    <errorDisplayField>Funds_Override__c</errorDisplayField>
+    <errorMessage>You must answer &quot;Yes&quot; if you&apos;ve set up the Funds Override record or &quot;No&quot; if you have not.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Changed_to_Enrollment_Complete__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Captures the date when a patient&apos;s status was changed to Enrollment Complete.</inlineHelpText>
+    <label>Status Changed to Enrollment Complete</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Date</type>
+</CustomField>

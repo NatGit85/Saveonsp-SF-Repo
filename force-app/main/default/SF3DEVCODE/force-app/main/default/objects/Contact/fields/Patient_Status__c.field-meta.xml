@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Patient_Status__c</fullName>
+    <inlineHelpText>Patient status for SaveonSP program.</inlineHelpText>
+    <label>Patient Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Eligible</fullName>
+                <color>#0B6FCE</color>
+                <default>true</default>
+                <label>Eligible</label>
+            </value>
+            <value>
+                <fullName>Enrollment Complete</fullName>
+                <color>#78C953</color>
+                <default>false</default>
+                <label>Enrollment Complete</label>
+            </value>
+            <value>
+                <fullName>Identified Ineligible</fullName>
+                <color>#E27001</color>
+                <default>false</default>
+                <label>Identified Ineligible</label>
+            </value>
+            <value>
+                <fullName>Non-Responsive Member</fullName>
+                <color>#A845DC</color>
+                <default>false</default>
+                <label>Non-Responsive Member</label>
+            </value>
+            <value>
+                <fullName>Declined Enrollment</fullName>
+                <color>#F3D904</color>
+                <default>false</default>
+                <label>Declined Enrollment</label>
+            </value>
+            <value>
+                <fullName>Declined Enrollment - Govt Payer</fullName>
+                <default>false</default>
+                <label>Declined Enrollment - Govt Payer</label>
+            </value>
+            <value>
+                <fullName>Declined Enrollment - Pending Override</fullName>
+                <default>false</default>
+                <label>Declined Enrollment - Pending Override</label>
+            </value>
+            <value>
+                <fullName>Excluded</fullName>
+                <color>#A53711</color>
+                <default>false</default>
+                <label>Excluded</label>
+            </value>
+            <value>
+                <fullName>Inactive</fullName>
+                <color>#66E9BD</color>
+                <default>false</default>
+                <label>Inactive</label>
+            </value>
+            <value>
+                <fullName>Pending CPA Mbr</fullName>
+                <default>false</default>
+                <label>Pending CPA Mbr</label>
+            </value>
+            <value>
+                <fullName>Pending CPA Pharm</fullName>
+                <default>false</default>
+                <label>Pending CPA Pharm</label>
+            </value>
+            <value>
+                <fullName>Mbr Requests No Calls</fullName>
+                <default>false</default>
+                <label>Mbr Requests No Calls</label>
+            </value>
+            <value>
+                <fullName>Do Not Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Do Not Call</label>
+            </value>
+            <value>
+                <fullName>Manufacturer Discontinued CPA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Manufacturer Discontinued CPA</label>
+            </value>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>Pending CPA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pending CPA</label>
+            </value>
+            <value>
+                <fullName>Pending Enrollment</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pending Enrollment</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ECDR_Received_and_Requested_Dates</fullName>
+    <active>true</active>
+    <description>The ECDR Requested Date must be a date less than or equal to the ECDR Received Date or the ECDR Received Date must be a date greater than or equal to the ECDR Requested Date</description>
+    <errorConditionFormula>/*The ECDR Requested Date must be a date less than or equal to the ECDR Received Date or the ECDR Received Date must be a date greater than or equal to the ECDR Requested Date*/
+
+(ECDR_File_Requested__c&gt; ECDR_File_Received__c) ||
+(ECDR_File_Received__c &lt; ECDR_File_Requested__c)</errorConditionFormula>
+    <errorMessage>The ECDR Requested Date must be a date less than or equal to the ECDR Received Date or the ECDR Received Date must be a date greater than or equal to the ECDR Requested Date.</errorMessage>
+</ValidationRule>

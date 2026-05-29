@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Recapture_Patient__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>04/18/23 Per Florencio Keep Field, do not delete.  Field used between 2019-2021.  We reviewed ESD to see if patients last claim was greater than 6 months, then reach out to member and see if they stopped using the drug to due financial reasons, or what was the reason.  Project goal was to identify members who went off therapy due to financial reasons.  We would educated them on SOSP and copay assistance in an attempt to enroll and assist them.</description>
+    <label>Project Recapture Patient</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

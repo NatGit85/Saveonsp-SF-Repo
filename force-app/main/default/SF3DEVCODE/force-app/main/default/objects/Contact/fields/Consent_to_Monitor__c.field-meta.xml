@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consent_to_Monitor__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Please check box at time of consent confirmation.</inlineHelpText>
+    <label>Consent to Monitor</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

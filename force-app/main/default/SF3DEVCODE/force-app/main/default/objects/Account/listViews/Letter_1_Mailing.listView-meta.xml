@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Letter_1_Mailing</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Go_Live_Date__c</columns>
+    <columns>zdelMailing_List_Created__c</columns>
+    <columns>zdelLetter_1_Letters_Approved__c</columns>
+    <columns>ZdelLetter_1_Mail_Merge_Complete__c</columns>
+    <columns>zdelClient_Letter_1_Mailed_Date__c</columns>
+    <columns>zdelLetter_1_Printer_Printed_In_House__c</columns>
+    <columns>ZdelLetter_1_Qty_Mailed__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Go_Live_Date__c</field>
+        <operation>equals</operation>
+        <value>2/1/2023</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Client_Account</value>
+    </filters>
+    <label>Letter 1 Mailing</label>
+</ListView>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <inlineHelpText>Specify the type of override for this record.</inlineHelpText>
+    <label>Type</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Client or ESI</fullName>
+                <default>false</default>
+                <label>Client or ESI</label>
+            </value>
+            <value>
+                <fullName>Exhausted Funds</fullName>
+                <default>true</default>
+                <label>Exhausted Funds</label>
+            </value>
+            <value>
+                <fullName>Government</fullName>
+                <default>false</default>
+                <label>Government</label>
+            </value>
+            <value>
+                <fullName>HIV Retail</fullName>
+                <default>false</default>
+                <label>HIV Retail</label>
+            </value>
+            <value>
+                <fullName>Manufacturer Excluded</fullName>
+                <default>false</default>
+                <label>Manufacturer Excluded</label>
+            </value>
+            <value>
+                <fullName>Pass Thru</fullName>
+                <default>false</default>
+                <label>Pass Thru</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

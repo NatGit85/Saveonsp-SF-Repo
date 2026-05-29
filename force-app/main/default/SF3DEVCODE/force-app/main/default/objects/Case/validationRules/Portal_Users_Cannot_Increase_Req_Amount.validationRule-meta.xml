@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Portal_Users_Cannot_Increase_Req_Amount</fullName>
+    <active>true</active>
+    <description>Portal users can change requested amount but cannot increase it.</description>
+    <errorConditionFormula>!ISPICKVAL( $User.UserType , &quot;Standard&quot;) &amp;&amp;
+PRIORVALUE( Requested_Amount__c ) &lt; Requested_Amount__c</errorConditionFormula>
+    <errorDisplayField>Requested_Amount__c</errorDisplayField>
+    <errorMessage>Portal users are not permitted to increase the requested amount.  Contact SaveonSP if you need assistance with this case.</errorMessage>
+</ValidationRule>

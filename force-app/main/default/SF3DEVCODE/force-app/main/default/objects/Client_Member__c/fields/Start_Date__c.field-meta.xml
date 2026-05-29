@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Date__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>The date when the member&apos;s association with the client is active.  The Tertiary ID and Cardholder ID will be active on this date.  If you leave the start date blank, it will be populated with the Member Go-Live date or Client Go-Live Date or Today&apos;s date in that order.</inlineHelpText>
+    <label>Start Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

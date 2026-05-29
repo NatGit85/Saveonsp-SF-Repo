@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NS_Street_Length__c</fullName>
+    <description>Used as a filter on the dynamic page layout to display a message if the field length surpasses NetSuites limit</description>
+    <formula>len(MailingStreet) &gt; 150 &amp;&amp;
+RecordType.Name = &apos;Client Contact&apos;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>NS Street Length</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

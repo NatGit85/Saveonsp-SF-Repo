@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Contact Update Template</label>
+    <protected>false</protected>
+    <values>
+        <field>Field_Mappings__c</field>
+        <value xsi:type="xsd:string">{ 
+&quot;Id&quot;: &quot;id&quot;,
+&quot;InternalPersonID&quot;: &quot;IPID__c&quot;,
+&quot;MultipleInsurance&quot;: &quot;Multiple_Insurance__c&quot;,
+&quot;CallCampiaign&quot;: &quot;Call_Campaign__c&quot;,
+&quot;CallCampaignStatus&quot;: &quot;Call_Campaign_Status__c&quot;,
+&quot;Benefit&quot;: &quot;Benefit__c&quot;
+}</value>
+    </values>
+    <values>
+        <field>SObject_Name__c</field>
+        <value xsi:type="xsd:string">Contact</value>
+    </values>
+    <values>
+        <field>Template_Name__c</field>
+        <value xsi:type="xsd:string">Contact Update Template</value>
+    </values>
+</CustomMetadata>

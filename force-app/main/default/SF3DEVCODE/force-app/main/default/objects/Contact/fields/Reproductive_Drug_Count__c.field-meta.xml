@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reproductive_Drug_Count__c</fullName>
+    <inlineHelpText>Displays the number of prescribed drug records where the reproductive attribute is true.</inlineHelpText>
+    <label>Reproductive Drug Count</label>
+    <summaryFilterItems>
+        <field>Prescribed_Drug__c.Reproductive_Drug__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Prescribed_Drug__c.Contact__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

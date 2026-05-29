@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Therapeutic_Category__c</fullName>
+    <description>Included in NetSuite Integration</description>
+    <label>Therapeutic Category</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Alzheimer&apos;s Disease</fullName>
+                <default>false</default>
+                <label>Alzheimer&apos;s Disease</label>
+            </value>
+            <value>
+                <fullName>Amyloidosis</fullName>
+                <default>false</default>
+                <label>Amyloidosis</label>
+            </value>
+            <value>
+                <fullName>Asthma</fullName>
+                <default>false</default>
+                <label>Asthma</label>
+            </value>
+            <value>
+                <fullName>Blood Cell Deficiency</fullName>
+                <default>false</default>
+                <label>Blood Cell Deficiency</label>
+            </value>
+            <value>
+                <fullName>Blood Modifying</fullName>
+                <default>false</default>
+                <label>Blood Modifying</label>
+            </value>
+            <value>
+                <fullName>Cancer</fullName>
+                <default>false</default>
+                <label>Cancer</label>
+            </value>
+            <value>
+                <fullName>Chemical Dependence</fullName>
+                <default>false</default>
+                <label>Chemical Dependence</label>
+            </value>
+            <value>
+                <fullName>Cystic Fibrosis</fullName>
+                <default>false</default>
+                <label>Cystic Fibrosis</label>
+            </value>
+            <value>
+                <fullName>Endocrine Disorders</fullName>
+                <default>false</default>
+                <label>Endocrine Disorders</label>
+            </value>
+            <value>
+                <fullName>Enzyme Deficiencies</fullName>
+                <default>false</default>
+                <label>Enzyme Deficiencies</label>
+            </value>
+            <value>
+                <fullName>Female Sexual Disorder</fullName>
+                <default>false</default>
+                <label>Female Sexual Disorder</label>
+            </value>
+            <value>
+                <fullName>GI Disorders</fullName>
+                <default>false</default>
+                <label>GI Disorders</label>
+            </value>
+            <value>
+                <fullName>Gout</fullName>
+                <default>false</default>
+                <label>Gout</label>
+            </value>
+            <value>
+                <fullName>Growth Deficiency</fullName>
+                <default>false</default>
+                <label>Growth Deficiency</label>
+            </value>
+            <value>
+                <fullName>Hemophilia</fullName>
+                <default>false</default>
+                <label>Hemophilia</label>
+            </value>
+            <value>
+                <fullName>Hepatitis C</fullName>
+                <default>false</default>
+                <label>Hepatitis C</label>
+            </value>
+            <value>
+                <fullName>Hereditary Angioedema</fullName>
+                <default>false</default>
+                <label>Hereditary Angioedema</label>
+            </value>
+            <value>
+                <fullName>High Blood Cholesterol</fullName>
+                <default>false</default>
+                <label>High Blood Cholesterol</label>
+            </value>
+            <value>
+                <fullName>HIV</fullName>
+                <default>false</default>
+                <label>HIV</label>
+            </value>
+            <value>
+                <fullName>Hormonal Supplementation</fullName>
+                <default>false</default>
+                <label>Hormonal Supplementation</label>
+            </value>
+            <value>
+                <fullName>Idiopathic Pulmonary Fibrosis</fullName>
+                <default>false</default>
+                <label>Idiopathic Pulmonary Fibrosis</label>
+            </value>
+            <value>
+                <fullName>Immune Deficiency</fullName>
+                <default>false</default>
+                <label>Immune Deficiency</label>
+            </value>
+            <value>
+                <fullName>Inflammatory Conditions</fullName>
+                <default>false</default>
+                <label>Inflammatory Conditions</label>
+            </value>
+            <value>
+                <fullName>Iron Toxicity</fullName>
+                <default>false</default>
+                <label>Iron Toxicity</label>
+            </value>
+            <value>
+                <fullName>Low Blood Pressure</fullName>
+                <default>false</default>
+                <label>Low Blood Pressure</label>
+            </value>
+            <value>
+                <fullName>Mental/Neuro Disorders</fullName>
+                <default>false</default>
+                <label>Mental/Neuro Disorders</label>
+            </value>
+            <value>
+                <fullName>Migraine Headaches</fullName>
+                <default>false</default>
+                <label>Migraine Headaches</label>
+            </value>
+            <value>
+                <fullName>Misc Chemicals</fullName>
+                <default>false</default>
+                <label>Misc Chemicals</label>
+            </value>
+            <value>
+                <fullName>Misc Conditions</fullName>
+                <default>false</default>
+                <label>Misc Conditions</label>
+            </value>
+            <value>
+                <fullName>Multiple Sclerosis</fullName>
+                <default>false</default>
+                <label>Multiple Sclerosis</label>
+            </value>
+            <value>
+                <fullName>Muscular Dystrophies</fullName>
+                <default>false</default>
+                <label>Muscular Dystrophies</label>
+            </value>
+            <value>
+                <fullName>Narcolepsy</fullName>
+                <default>false</default>
+                <label>Narcolepsy</label>
+            </value>
+            <value>
+                <fullName>Neuromyelitis Optica Spectrum Disorder</fullName>
+                <default>false</default>
+                <label>Neuromyelitis Optica Spectrum Disorder</label>
+            </value>
+            <value>
+                <fullName>Ophthalmic Conditions</fullName>
+                <default>false</default>
+                <label>Ophthalmic Conditions</label>
+            </value>
+            <value>
+                <fullName>Osteoarthritis</fullName>
+                <default>false</default>
+                <label>Osteoarthritis</label>
+            </value>
+            <value>
+                <fullName>Osteoporosis</fullName>
+                <default>false</default>
+                <label>Osteoporosis</label>
+            </value>
+            <value>
+                <fullName>Other Hepatitis</fullName>
+                <default>false</default>
+                <label>Other Hepatitis</label>
+            </value>
+            <value>
+                <fullName>Parkinsons Disease</fullName>
+                <default>false</default>
+                <label>Parkinsons Disease</label>
+            </value>
+            <value>
+                <fullName>Porphyria</fullName>
+                <default>false</default>
+                <label>Porphyria</label>
+            </value>
+            <value>
+                <fullName>Pulmonary Hypertension</fullName>
+                <default>false</default>
+                <label>Pulmonary Hypertension</label>
+            </value>
+            <value>
+                <fullName>Seizures</fullName>
+                <default>false</default>
+                <label>Seizures</label>
+            </value>
+            <value>
+                <fullName>Sickle Cell Disease</fullName>
+                <default>false</default>
+                <label>Sickle Cell Disease</label>
+            </value>
+            <value>
+                <fullName>Skin Conditions</fullName>
+                <default>false</default>
+                <label>Skin Conditions</label>
+            </value>
+            <value>
+                <fullName>Sleep Disorders</fullName>
+                <default>false</default>
+                <label>Sleep Disorders</label>
+            </value>
+            <value>
+                <fullName>Tardive Dyskinesia</fullName>
+                <default>false</default>
+                <label>Tardive Dyskinesia</label>
+            </value>
+            <value>
+                <fullName>Transplant</fullName>
+                <default>false</default>
+                <label>Transplant</label>
+            </value>
+            <value>
+                <fullName>Urinary Disorders</fullName>
+                <default>false</default>
+                <label>Urinary Disorders</label>
+            </value>
+            <value>
+                <fullName>Weight Loss</fullName>
+                <default>false</default>
+                <label>Weight Loss</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

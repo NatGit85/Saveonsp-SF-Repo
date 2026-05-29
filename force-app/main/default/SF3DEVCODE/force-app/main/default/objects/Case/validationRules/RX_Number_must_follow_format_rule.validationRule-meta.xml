@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RX_Number_must_follow_format_rule</fullName>
+    <active>false</active>
+    <description>If the RX Number is not blank, RX Number must follow the pattern aaa-bbb-ccc where aaa = 1 to 3 digits bbb = 1 to 10 digits and ccc = 1 to 3 digits separated by hyphens.</description>
+    <errorConditionFormula>!isblank(Rx_Number__c) &amp;&amp;
+!REGEX(Rx_Number__c, &quot;^\\d{1,3}-\\d{1,10}-\\d{1,3}$&quot;)</errorConditionFormula>
+    <errorDisplayField>Rx_Number__c</errorDisplayField>
+    <errorMessage>Invalid RX Number.  RX Number must follow the pattern aaa-bbb-ccc where aaa = 1 to 3 digits bbb = 1 to 10 digits and ccc = 1 to 3 digits separated by hyphens.</errorMessage>
+</ValidationRule>

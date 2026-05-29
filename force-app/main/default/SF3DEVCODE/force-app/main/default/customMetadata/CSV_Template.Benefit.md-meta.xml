@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Benefit Template</label>
+    <protected>false</protected>
+    <values>
+        <field>Field_Mappings__c</field>
+        <value xsi:type="xsd:string">{
+&quot;AverageCopay&quot;: &quot;Average_Copay__c&quot;,
+&quot;BenefitStatus&quot;: &quot;Benefit_Status__c&quot;,
+&quot;BenefitStatusDate&quot;: &quot;Benefit_Status_Date__c&quot;,
+&quot;ClientAccount&quot;: &quot;Client_Account__c&quot;,
+&quot;ClientLives&quot;: &quot;Client_Lives__c&quot;,
+&quot;Contract#&quot;: &quot;Contract__c&quot;,
+&quot;ContractedCopayCredit&quot;: &quot;Contracted_Copay_Credit__c&quot;,
+&quot;ECDRFileReceivedDate&quot;: &quot;ECDR_File_Received_Date__c&quot;,
+&quot;ECDRFileRequestedDate&quot;: &quot;ECDR_File_Requested_Date__c&quot;,
+&quot;EnrollmentLevel&quot;: &quot;Enrollment_Level__c&quot;,
+&quot;GoLiveDate&quot;: &quot;Go_Live_Date__c&quot;,
+&quot;HRA&quot;: &quot;HRA__c&quot;,
+&quot;HRAGo-liveDate&quot;: &quot;HRA_Go_live_Date__c&quot;,
+&quot;HSA Enrollment&quot;: &quot;HSA_Enrollment__c&quot;,
+&quot;HSAGo-liveDate&quot;: &quot;HSA_Go_live_Date__c&quot;,
+&quot;RecordID&quot;: &quot;Id&quot;,
+&quot;Deleted&quot;: &quot;IsDeleted&quot;,
+&quot;BenefitName&quot;: &quot;Name&quot;,
+&quot;SavingsEstimate&quot;: &quot;Savings_Estimate__c&quot;,
+&quot;SavingsEstimatePatientCount&quot;: &quot;Savings_Estimate_Patient_Count__c&quot;,
+&quot;ServiceOffering&quot;: &quot;Service_Offering__c&quot;,
+&quot;ServiceOfferingEndDate&quot;: &quot;Service_Offering_End_Date__c&quot;,
+&quot;ServiceOfferingStartDate&quot;: &quot;Service_Offering_Start_Date__c&quot;
+}</value>
+    </values>
+    <values>
+        <field>SObject_Name__c</field>
+        <value xsi:type="xsd:string">Benefit__c</value>
+    </values>
+    <values>
+        <field>Template_Name__c</field>
+        <value xsi:type="xsd:string">Benefit Template</value>
+    </values>
+</CustomMetadata>

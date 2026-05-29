@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Drug_List_Header_Text__c</fullName>
+    <description>This field is being added to support changes to the drug list generation/export tool being created for the Sales Ops Team.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>Drug List Header Text</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

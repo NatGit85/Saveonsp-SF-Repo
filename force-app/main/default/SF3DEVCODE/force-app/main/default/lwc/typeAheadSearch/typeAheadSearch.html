@@ -1,0 +1,32 @@
+<template>
+    <div class="slds-col slds-size_1-of-1" style="" if:false={resultSelected}>
+        <div class="" aria-expanded="false" aria-haspopup="listbox" role="combobox" data-id="searchResults">
+            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none" onkeyup={searchObject}>
+                <lightning-input name="search" label="Search Input" variant="label-hidden" type="search" placeholder={placeholderText}
+                onchange={searchObject} autocomplete="none"></lightning-input>
+            </div>
+            <div id="listbox-id-1" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox" if:true={hasResults} >
+                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                    <template for:each={resultList} for:item="result">
+                        <li key={result.resultId} role="presentation" class="slds-listbox__item" style="padding-bottom: 0.5rem">
+                            <c-type-ahead-result key={result.resultId} record-name={result.resultName} record-sub-text={result.resultSubText} record-id={result.resultId}
+                                icon-name={iconName} onresultselected={selectResult}></c-type-ahead-result>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="slds-col slds-size_1-of-1 slds-grid slds-wrap" role="none" if:true={resultSelected}>
+        <div class="slds-size_1-of-6">
+            <lightning-icon icon-name={iconName} size="x-small"></lightning-icon>
+        </div>
+        <div class="slds-col slds-size_4-of-6">
+            <lightning-formatted-text class="slds-combobox__input slds-combobox__input-value" value={selectedResult.recordName}></lightning-formatted-text>
+        </div>
+        <div class="slds-size_1-of-6">
+        <lightning-button-icon icon-name="utility:close" alternative-text="Remove selected option" title="Remove selected option"
+            variant="bare" onclick={clearSearch}></lightning-button-icon>
+        </div>
+    </div>
+</template>

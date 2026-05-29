@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mobile_Phone_Alt__c</fullName>
+    <description>Included in NetSuite Integration</description>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Alternative phone number field for POM matching.  Appends a &quot;1&quot; in front of the mobile phone number so that POM will match it on inbound call and pop the screen.</inlineHelpText>
+    <label>Mobile Phone Alt.</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Phone</type>
+</CustomField>

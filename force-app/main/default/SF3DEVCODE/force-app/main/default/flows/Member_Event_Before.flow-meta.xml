@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assignment_3</name>
+        <label>Set Member Event Fields</label>
+        <locationX>380</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varMemberEventName</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Benefit_added_or_updated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Client_Lives</name>
+        <label>Set Client Lives</label>
+        <locationX>50</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Client_Lives__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Benefit__r.Client_Lives__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Savings_Estimate_not_set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_On_Hold_Date</name>
+        <label>Set On Hold Date</label>
+        <locationX>248</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.On_Hold_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Savings_Estimate</name>
+        <label>Set Savings Estimate</label>
+        <locationX>50</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Savings_Estimate__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Benefit__r.Savings_Estimate__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Status_changed_to_On_Hold</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Benefit_added_or_updated</name>
+        <label>Benefit added or updated?</label>
+        <locationX>380</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Status_changed_to_On_Hold</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Benefit_record_found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Benefit__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Go Live</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Client_Lives_not_set</targetReference>
+            </connector>
+            <label>Benefit record found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Client_Lives_not_set</name>
+        <label>Client Lives not set</label>
+        <locationX>182</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Savings_Estimate_not_set</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Client_Lives_not_set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Client_Lives__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Client_Lives__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Client_Lives</targetReference>
+            </connector>
+            <label>Yes Client Lives not set</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Savings_Estimate_not_set</name>
+        <label>Savings Estimate not set</label>
+        <locationX>182</locationX>
+        <locationY>803</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Savings_Estimate_not_set</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Savings_Estimate__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Savings_Estimate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Savings_Estimate</targetReference>
+            </connector>
+            <label>Yes Savings Estimate not set</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the ME Onboarding Status is changed to 9-On Hold, then set the On Hold Date to today&apos;s date.</description>
+        <name>Status_changed_to_On_Hold</name>
+        <label>Status changed to On Hold</label>
+        <locationX>380</locationX>
+        <locationY>1187</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_on_hold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ME_Onboarding_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ME_Onboarding_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>9-On Hold</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_On_Hold_Date</targetReference>
+            </connector>
+            <label>Yes on hold</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <description>Sets the Member Event name to Client Account Name - Type</description>
+        <name>varMemberEventName</name>
+        <dataType>String</dataType>
+        <expression>Left({!$Record.Client_Account__r.Name},60) &amp; &quot;-&quot; &amp;Text( {!$Record.Type})</expression>
+    </formulas>
+    <interviewLabel>Member Event Before {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Member Event Before</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assignment_3</targetReference>
+        </connector>
+        <object>Campaign</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

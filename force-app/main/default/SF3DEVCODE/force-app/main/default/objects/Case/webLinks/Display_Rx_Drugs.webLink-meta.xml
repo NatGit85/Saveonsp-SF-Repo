@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Display_Rx_Drugs</fullName>
+    <availability>online</availability>
+    <description>Runs a dynamic report to show all Rx drugs and the CC number for a member</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>Display Rx Drugs</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <url>/lightning/r/Report/00O6C000000TaudUAC/view?fv0={!Contact.Id}</url>
+</WebLink>

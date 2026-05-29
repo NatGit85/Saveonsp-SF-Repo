@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_Status__c</fullName>
+    <inlineHelpText>In Process = Accredo review in process. 
+Review Completed = Accredo review complete. 
+Payment Processed Full Amount = No further action. 
+Payment Processed Other Amount = Further review required by SOSP.
+Payment Processed Rejected =Further review required. 
+Denial Accepted = Accredo agrees with Denied status.</inlineHelpText>
+    <label>Pharmacy Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>In Process</fullName>
+                <default>false</default>
+                <label>In Process</label>
+            </value>
+            <value>
+                <fullName>Review Completed</fullName>
+                <default>false</default>
+                <label>Review Completed</label>
+            </value>
+            <value>
+                <fullName>Denial Accepted</fullName>
+                <default>false</default>
+                <label>Denial Accepted</label>
+            </value>
+            <value>
+                <fullName>Payment Processed Full Amount</fullName>
+                <default>false</default>
+                <label>Payment Processed Full Amount</label>
+            </value>
+            <value>
+                <fullName>Payment Processed Other Amount</fullName>
+                <default>false</default>
+                <label>Payment Processed Other Amount</label>
+            </value>
+            <value>
+                <fullName>Payment Processed Rejected</fullName>
+                <default>false</default>
+                <label>Payment Processed Rejected</label>
+            </value>
+            <value>
+                <fullName>Payment Processed</fullName>
+                <default>false</default>
+                <label>Payment Processed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

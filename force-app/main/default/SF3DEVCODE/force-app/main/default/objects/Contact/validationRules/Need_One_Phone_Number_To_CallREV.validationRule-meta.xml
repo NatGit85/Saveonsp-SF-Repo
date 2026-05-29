@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Need_One_Phone_Number_To_CallREV</fullName>
+    <active>false</active>
+    <description>You must have at least a home phone or mobile phone in order to be placed in 1st call ready status.  Error to throw when you are moving off the not ready status and no other status.</description>
+    <errorConditionFormula>/*If the new Onboarding Status is NOT &quot;Non-Responsive&quot; or &quot;Not Ready&quot; or &quot;&quot; (none) or &quot;LexisNexis&quot; and if both home phone and mobile phone are blank, then throw an error.
+*/
+NOT(ISPICKVAL(zdelOnboarding_Status__c,&quot;Non-Responsive&quot;))&amp;&amp;
+NOT(ISPICKVAL(zdelOnboarding_Status__c,&quot;Not Ready&quot;))&amp;&amp;
+NOT(ISPICKVAL(zdelOnboarding_Status__c,&quot;&quot;))&amp;&amp;
+NOT(ISPICKVAL(zdelOnboarding_Status__c,&quot;LexisNexis&quot;))&amp;&amp;
+NOT(ISPICKVAL(zdelWIP_Status__c,&quot;LexisNexis&quot;))&amp;&amp;
+AND(ISBLANK(HomePhone),ISBLANK(MobilePhone))</errorConditionFormula>
+    <errorMessage>You cannot move forward to a Call Ready Status, 1 phone number is required</errorMessage>
+</ValidationRule>

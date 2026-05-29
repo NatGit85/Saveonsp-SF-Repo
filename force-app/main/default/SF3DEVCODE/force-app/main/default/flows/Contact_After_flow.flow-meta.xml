@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_client_member_fields</name>
+        <label>Set client member fields</label>
+        <locationX>138</locationX>
+        <locationY>1092</locationY>
+        <assignmentItems>
+            <assignToReference>Update_client_member_records.Active__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_client_member_records.Start_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varStart_Date</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_client_member_records.End_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varEnd_Date</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_collection_variable</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_collection_variable</name>
+        <label>Set collection variable</label>
+        <locationX>138</locationX>
+        <locationY>1200</locationY>
+        <assignmentItems>
+            <assignToReference>CMCollector</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Update_client_member_records</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_client_member_records</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Rx_Drug_Collection</name>
+        <label>Set Rx Drug Collection</label>
+        <locationX>138</locationX>
+        <locationY>1824</locationY>
+        <assignmentItems>
+            <assignToReference>varRxDrug_Collection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Update_prescribed_drug_records</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_prescribed_drug_records</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Rx_Drug_Enrollment_Status</name>
+        <label>Update Rx Drug Enrollment Status</label>
+        <locationX>138</locationX>
+        <locationY>1716</locationY>
+        <assignmentItems>
+            <assignToReference>Update_prescribed_drug_records.Enrollment_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Not Eligible</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Rx_Drug_Collection</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Evaluates if any call campaign fields have been changed and if so, writes the current and previous values to the Member Campaign History object.</description>
+        <name>Call_Campaign_Fields_Changed</name>
+        <label>Call Campaign Fields Changed?</label>
+        <locationX>182</locationX>
+        <locationY>468</locationY>
+        <defaultConnector>
+            <targetReference>Patient_Status_Excluded</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Call_Campaigned_Fields_Changed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Call_Campaign__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Campaign_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WIP_Drug__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Member_Campaign_History_record</targetReference>
+            </connector>
+            <label>Yes Call Campaign Fields Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Patient_Status_Excluded</name>
+        <label>Patient Status Excluded</label>
+        <locationX>182</locationX>
+        <locationY>768</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Excluded</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Patient_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Excluded</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Patient_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_client_member_records</targetReference>
+            </connector>
+            <label>Excluded</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Postal_Code_Changed</name>
+        <label>Postal Code Changed</label>
+        <locationX>182</locationX>
+        <locationY>276</locationY>
+        <defaultConnector>
+            <targetReference>Call_Campaign_Fields_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_postal_code_changed</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.MailingPostalCode</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Call_Campaign_Fields_Changed</targetReference>
+            </connector>
+            <label>Yes postal code changed</label>
+        </rules>
+    </decisions>
+    <description>Runs automations after a contact record is created or updated</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>If the client does not have a term date and the patient status excluded date &lt;= today or
+   Client does have a term date and patient status excluded date &lt;= term date then 
+   return patient status excluded date
+else
+   if client term date is blank then return today() 
+   else 
+      return client term date.</description>
+        <name>varEnd_Date</name>
+        <dataType>Date</dataType>
+        <expression>if( isblank({!Update_client_member_records.Client__r.Client_Termination_Date__c} ) &amp;&amp; 
+    {!$Record.Patient_Status_Excluded_Date__c} &lt;= today() ||
+    (!isblank({!Update_client_member_records.Client__r.Client_Termination_Date__c}) &amp;&amp; 
+    {!$Record.Patient_Status_Excluded_Date__c} &lt;= {!Update_client_member_records.Client__r.Client_Termination_Date__c}),
+    {!$Record.Patient_Status_Excluded_Date__c},
+    if(isblank({!Update_client_member_records.Client__r.Client_Termination_Date__c}),today(),
+    {!Update_client_member_records.Client__r.Client_Termination_Date__c} )
+  )</expression>
+    </formulas>
+    <formulas>
+        <description>Sets the start_date for a client member record to the end date if the start date is after the end date</description>
+        <name>varStart_Date</name>
+        <dataType>Date</dataType>
+        <expression>
+if({!Update_client_member_records.Start_Date__c} &gt; {!varEnd_Date},
+    {!varEnd_Date},
+    {!Update_client_member_records.Start_Date__c} 
+)</expression>
+    </formulas>
+    <interviewLabel>Contact After flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact After flow</label>
+    <loops>
+        <name>Update_client_member_records</name>
+        <label>Update client member records</label>
+        <locationX>50</locationX>
+        <locationY>984</locationY>
+        <collectionReference>Get_client_member_records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Set_client_member_fields</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Store_client_member_changes</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Update_prescribed_drug_records</name>
+        <label>Update prescribed drug records</label>
+        <locationX>50</locationX>
+        <locationY>1608</locationY>
+        <collectionReference>Get_prescribed_drug_records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Update_Rx_Drug_Enrollment_Status</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Rx_Drug_Records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Member_Campaign_History_record</name>
+        <label>Create Member Campaign History record</label>
+        <locationX>50</locationX>
+        <locationY>576</locationY>
+        <connector>
+            <targetReference>Patient_Status_Excluded</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Call_Campaign_Old__c</field>
+            <value>
+                <elementReference>$Record__Prior.Call_Campaign__r.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Call_Campaign_Status_Old__c</field>
+            <value>
+                <elementReference>$Record__Prior.Call_Campaign_Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Call_Campaign_Status__c</field>
+            <value>
+                <elementReference>$Record.Call_Campaign_Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Call_Campaign__c</field>
+            <value>
+                <elementReference>$Record.Call_Campaign__r.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Member__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status_Last_Change_Date_Old__c</field>
+            <value>
+                <elementReference>$Record__Prior.Status_Last_Change_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status_Last_Change_Date__c</field>
+            <value>
+                <elementReference>$Record.Status_Last_Change_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WIP_Drug_Old__c</field>
+            <value>
+                <elementReference>$Record__Prior.WIP_Drug__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WIP_Drug__c</field>
+            <value>
+                <elementReference>$Record.WIP_Drug__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Member_Campaign_History__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_client_member_records</name>
+        <label>Get client member records</label>
+        <locationX>50</locationX>
+        <locationY>876</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_client_member_records</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Member__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>End_Date__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Client_Member__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves all prescribed drug records</description>
+        <name>Get_prescribed_drug_records</name>
+        <label>Get prescribed drug records</label>
+        <locationX>50</locationX>
+        <locationY>1500</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_prescribed_drug_records</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Contact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Enrollment_Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Not Eligible</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Prescribed_Drug__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Set_Member_Status_Value</name>
+        <label>Set Member Status Value</label>
+        <locationX>578</locationX>
+        <locationY>276</locationY>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Patient_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Enrollment Complete</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Patient_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Identified Ineligible</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Member_Status_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Member_Status__c</field>
+            <value>
+                <stringValue>Active</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Store_client_member_changes</name>
+        <label>Store client member changes</label>
+        <locationX>50</locationX>
+        <locationY>1392</locationY>
+        <connector>
+            <targetReference>Get_prescribed_drug_records</targetReference>
+        </connector>
+        <inputReference>CMCollector</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Rx_Drug_Records</name>
+        <label>Update Rx Drug Records</label>
+        <locationX>50</locationX>
+        <locationY>2016</locationY>
+        <inputReference>varRxDrug_Collection</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Postal_Code_Changed</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>Member_Status_Change</name>
+            <connector>
+                <targetReference>Set_Member_Status_Value</targetReference>
+            </connector>
+            <label>Member Status Change</label>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <recordField>Client_Go_Live_Date__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>CMCollector</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Client_Member__c</objectType>
+    </variables>
+    <variables>
+        <description>A collection of Rx Drugs to be updated</description>
+        <name>varRxDrug_Collection</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Prescribed_Drug__c</objectType>
+    </variables>
+</Flow>

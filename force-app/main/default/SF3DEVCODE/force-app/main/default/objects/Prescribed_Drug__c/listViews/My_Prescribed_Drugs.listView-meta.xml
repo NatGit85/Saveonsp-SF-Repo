@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Prescribed_Drugs</fullName>
+    <columns>NAME</columns>
+    <columns>Copay_Enrollment_Date__c</columns>
+    <columns>Copay_Bin__c</columns>
+    <columns>Copay_ID__c</columns>
+    <columns>Group_ID__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>My_Prescribed_Drug__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>My Prescribed Drugs</label>
+</ListView>

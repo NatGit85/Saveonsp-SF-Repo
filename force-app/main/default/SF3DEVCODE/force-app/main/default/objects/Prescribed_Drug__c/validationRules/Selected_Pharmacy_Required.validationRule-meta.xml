@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Selected_Pharmacy_Required</fullName>
+    <active>false</active>
+    <description>Make Selected Pharmacy field required when Enrollment Status is set to &apos;Enrolled or &apos;Not Eligible&quot;</description>
+    <errorConditionFormula>/*Make Selected Pharmacy field required when Enrollment Status is set to &apos;Enrolled&apos;*/
+
+AND
+(
+ISPICKVAL (Drug__r.Drug_Level_Outside_Pharmacy__c , &quot;No&quot; ),
+ISBLANK(Selected_Pharmacy__c),
+OR
+(
+ISPICKVAL (Enrollment_Status__c, &quot;Enrolled&quot;),
+ISPICKVAL (Enrollment_Status__c, &quot;Not Eligible&quot;)
+)
+)</errorConditionFormula>
+    <errorDisplayField>Selected_Pharmacy__c</errorDisplayField>
+    <errorMessage>Please select a Pharmacy</errorMessage>
+</ValidationRule>

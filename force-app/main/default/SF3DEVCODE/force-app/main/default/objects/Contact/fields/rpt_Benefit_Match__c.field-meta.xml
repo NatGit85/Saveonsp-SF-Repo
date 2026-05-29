@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>rpt_Benefit_Match__c</fullName>
+    <description>Displays true if client ID matches benefit.client ID.  Used in operations reporting</description>
+    <formula>Client__r.Id =  Benefit__r.Client_Account__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>rpt Benefit Match</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

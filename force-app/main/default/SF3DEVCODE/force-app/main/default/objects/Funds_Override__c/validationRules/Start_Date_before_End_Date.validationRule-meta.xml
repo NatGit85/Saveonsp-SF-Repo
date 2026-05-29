@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Date_before_End_Date</fullName>
+    <active>true</active>
+    <description>The start date must be less than end date.</description>
+    <errorConditionFormula>Override_Effective_Start__c &gt; Override_Effective_End__c</errorConditionFormula>
+    <errorMessage>The Effective Start Date must be less than or equal to the Effective End date.</errorMessage>
+</ValidationRule>

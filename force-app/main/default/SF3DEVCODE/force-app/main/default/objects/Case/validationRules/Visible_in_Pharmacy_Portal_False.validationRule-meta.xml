@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visible_in_Pharmacy_Portal_False</fullName>
+    <active>true</active>
+    <description>If Case  recordtype = Education Inquiry and Case Origin = &quot;Phone-Exception Pharmacy&quot; then &quot;Visible in Pharmacy Portal&quot; field CANNOT be true.</description>
+    <errorConditionFormula>$User.Bypass_Validation_Rules__c= FALSE &amp;&amp;
+RecordType.Name = &apos;Education Inquiry&apos; &amp;&amp;
+ISPICKVAL(Origin, &quot;Phone-Exception Pharmacy&quot;) &amp;&amp;
+Visible_in_Pharmacy_Portal__c = True</errorConditionFormula>
+    <errorDisplayField>Visible_in_Pharmacy_Portal__c</errorDisplayField>
+    <errorMessage>For education inquiry cases, if case origin is &quot;Phone-Exception Pharmacy&quot; , then &quot;Visible in Pharmacy Portal&quot; checkbox field CANNOT be checked.</errorMessage>
+</ValidationRule>

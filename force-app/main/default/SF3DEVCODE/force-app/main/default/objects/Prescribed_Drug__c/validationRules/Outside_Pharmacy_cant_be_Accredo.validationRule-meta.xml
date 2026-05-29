@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outside_Pharmacy_cant_be_Accredo</fullName>
+    <active>true</active>
+    <description>Accredo is in the selected pharmacy list via the selector therefore Accredo should not allowed as an outside pharmacy.</description>
+    <errorConditionFormula>ischanged( Outside_Pharmacy_Name__c) &amp;&amp;
+(
+CONTAINS(Outside_Pharmacy_Name__c, &quot;Accredo&quot;) || 
+CONTAINS(Outside_Pharmacy_Name__c, &quot;accredo&quot;)
+)</errorConditionFormula>
+    <errorMessage>Accredo cannot be specified as an outside pharmacy.  Use the pharmacy selector and select Accredo.</errorMessage>
+</ValidationRule>

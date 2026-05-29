@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Plan_Sponsor_Name__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+  NOT(ISBLANK(Client__r.Plan_Sponsor_Name__c)),
+  IMAGE(&apos;/img/samples/flag_red.gif&apos;, &apos;Red Flag&apos;, 16, 16) &amp; &quot; &quot; &amp;
+  Client__r.Plan_Sponsor_Name__c &amp; &quot; &quot; &amp;
+  IMAGE(&apos;/img/samples/flag_red.gif&apos;, &apos;Red Flag&apos;, 16, 16),
+  &quot;&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Plan Sponsor Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

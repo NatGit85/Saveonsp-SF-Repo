@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reversal__c</fullName>
+    <formula>OR(
+ AND(
+  Adjudicated_Amount__c &lt; 0,
+  Original_Transaction_ID__c &lt;&gt; &quot;0&quot;,
+  Original_Transaction_ID__c &lt;&gt; null),
+ Claim_Authorization_Number__c &lt;&gt; Original_Claim_Authorization_Number__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Reversal?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X2025_dates_of_service</fullName>
+    <columns>NAME</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Date_of_Service__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Case_Age__c</columns>
+    <columns>Drug__c</columns>
+    <columns>Requested_Amount__c</columns>
+    <columns>Resp_Message__c</columns>
+    <columns>Addln_msg_info__c</columns>
+    <columns>Resp_Total__c</columns>
+    <columns>Rej_Code_1_Desc__c</columns>
+    <columns>CoPay_Program_Credit_Card_Number__c</columns>
+    <columns>Card_Charge_Amount__c</columns>
+    <columns>CoPay_Program_Bin__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Dataload</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>data load cases</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New</value>
+    </filters>
+    <filters>
+        <field>Requested_Amount__c</field>
+        <operation>lessThan</operation>
+        <value>8000.01</value>
+    </filters>
+    <filters>
+        <field>Resp_Total__c</field>
+        <operation>notEqual</operation>
+        <value>1001.25,4001.25,901.25,15000.10,5000.00,7000.10,1150.00,2000.00,25.25,1500.00,2000.01,25.00,9450.00,99.97,3500.38,601.25,800.00,502.00,260.00,2500.10,25.10,450.00,50.00,100.00,200.00,1000.00,125.00,26.00,6000.00,3500.10,301.25,3000.00</value>
+    </filters>
+    <filters>
+        <field>Member_Benefit__c</field>
+        <operation>notContain</operation>
+        <value>adapt</value>
+    </filters>
+    <label>2025 dates of service</label>
+</ListView>

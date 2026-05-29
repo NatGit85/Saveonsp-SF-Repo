@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Do_Not_Update_Data_Load_Cases</fullName>
+    <active>true</active>
+    <description>Cases that were loaded because of a Data Load cannot be modified.</description>
+    <errorConditionFormula>ISPICKVAL(Origin, &quot;Data Load&quot;) &amp;&amp;
+ISCHANGED(Rx_Number__c)</errorConditionFormula>
+    <errorDisplayField>Rx_Number__c</errorDisplayField>
+    <errorMessage>You cannot change the RX Number on Cases with an Origin of Data Load.</errorMessage>
+</ValidationRule>

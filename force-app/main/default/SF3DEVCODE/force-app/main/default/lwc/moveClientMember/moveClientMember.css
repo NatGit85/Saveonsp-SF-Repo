@@ -1,0 +1,44 @@
+/* Makes the modal wider to accommodate the member table columns */
+.slds-modal__container {
+    width: 80% !important;
+    max-width: 80% !important;
+    min-width: 640px !important;
+}
+
+/* Forces the datatable container to scroll so the footer stays visible */
+/* Scrollable datatable container so footer stays visible.
+   Scoped to this component via class .table-container.
+   Uses overflow:auto and a set max-height so the datatable scrolls internally. */
+.table-container {
+    max-height: 250px;
+    height: 250px;
+    overflow: auto;
+    margin-top: -10px;
+}
+.slds-modal__content
+{   
+ overflow-y:none;
+}    
+/* Ensures the header text is centered and clean */
+.slds-modal__header h2 {
+    font-weight: 700;
+    color: #0176d3;
+}
+
+/* Styling for the info note to make it stand out */
+.info-note {
+    background-color: #f3f3f3;
+    padding: 10px;
+    border-left: 4px solid #0176d3;
+    margin-bottom: 15px;
+}
+/* Fixed footer inside the quick action panel.
+   Uses position: sticky so it remains visible at the bottom of the modal content area.
+   The footer background and z-index keep it above the scrolling table. */
+/*.slds-modal__footer {
+    position: sticky;
+    bottom: 0;
+    background: #ffffff;
+    z-index: 5;
+    box-shadow: 0 -1px 0 rgba(0,0,0,0.05);
+}*/

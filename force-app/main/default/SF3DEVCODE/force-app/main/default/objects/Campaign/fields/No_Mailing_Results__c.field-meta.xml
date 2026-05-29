@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Mailing_Results__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Check this box if a No Mailing Results condition applies to this Member Event.</inlineHelpText>
+    <label>No Mailing Results</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

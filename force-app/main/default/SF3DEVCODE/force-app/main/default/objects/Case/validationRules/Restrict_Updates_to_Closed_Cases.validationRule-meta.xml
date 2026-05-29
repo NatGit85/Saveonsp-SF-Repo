@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Updates_to_Closed_Cases</fullName>
+    <active>true</active>
+    <description>Only BSR managers and supervisors should be allowed to change a closed case</description>
+    <errorConditionFormula>not($Permission.SaveonSP_Edit_Closed_Cases) &amp;&amp;
+priorvalue(Last_Case_Comment__c) = Last_Case_Comment__c &amp;&amp;
+ispickval(priorvalue(Status),&apos;Closed&apos;) &amp;&amp;
+not(isnew()) &amp;&amp;
+(
+  RecordType.Name = &apos;Dataload&apos; ||
+  RecordType.Name = &apos;Payment Approval&apos;
+)</errorConditionFormula>
+    <errorMessage>This case is closed.  You are not authorized to update a closed case.  See your admin for permission to reopen closed cases if you believe should have this permission set.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copay_Bucket_Amount__c</fullName>
+    <description>Expected copay amount for a claim, based on a 30 day fill. This field was changed from Copay Amount to Copay Bucket Amount as part of Capture 2.0 (MS)</description>
+    <inlineHelpText>Expected copay amount for a claim after primary payer, based on a 30 day fill. Effective until 12/31/2021.</inlineHelpText>
+    <label>Copay Bucket Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

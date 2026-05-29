@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_or_Pharmacy_Network_is_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>Pharmacy__c == null &amp;&amp;  Pharmacy_Network__c == null</errorConditionFormula>
+    <errorMessage>One of Pharmacy or Pharmacy Network is required.</errorMessage>
+</ValidationRule>

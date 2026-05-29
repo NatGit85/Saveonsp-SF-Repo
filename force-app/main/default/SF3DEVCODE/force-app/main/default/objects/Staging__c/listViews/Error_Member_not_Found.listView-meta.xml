@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Error_Member_not_Found</fullName>
+    <columns>NAME</columns>
+    <columns>Status__c</columns>
+    <columns>Staging_Error_Type__c</columns>
+    <columns>First_Name__c</columns>
+    <columns>Last_Name__c</columns>
+    <columns>SOSP_Policy_NO__c</columns>
+    <columns>Invoice__c</columns>
+    <columns>NDC_Name__c</columns>
+    <columns>NDC_NO__c</columns>
+    <columns>Ship_Date__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Error</value>
+    </filters>
+    <filters>
+        <field>Staging_Error_Type__c</field>
+        <operation>equals</operation>
+        <value>Member Not Found</value>
+    </filters>
+    <label>Error - Member not Found</label>
+</ListView>

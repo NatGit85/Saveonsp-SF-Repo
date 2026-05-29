@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Type__c</fullName>
+    <label>Request Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Annual Max</fullName>
+                <default>false</default>
+                <label>Annual Max</label>
+            </value>
+            <value>
+                <fullName>Coverage Termed</fullName>
+                <default>false</default>
+                <label>Coverage Termed</label>
+            </value>
+            <value>
+                <fullName>Exhausted Funds</fullName>
+                <default>false</default>
+                <label>Exhausted Funds</label>
+            </value>
+            <value>
+                <fullName>Program Violation Rules</fullName>
+                <default>false</default>
+                <label>Program Violation Rules</label>
+            </value>
+            <value>
+                <fullName>CPA Paid Trans RCVD</fullName>
+                <default>false</default>
+                <label>CPA Paid Trans RCVD</label>
+            </value>
+            <value>
+                <fullName>95524339</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>95524339</label>
+            </value>
+            <value>
+                <fullName>95869623</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>95869623</label>
+            </value>
+            <value>
+                <fullName>95870796</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>95870796</label>
+            </value>
+            <value>
+                <fullName>95912945</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>95912945</label>
+            </value>
+            <value>
+                <fullName>96186974</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>96186974</label>
+            </value>
+            <value>
+                <fullName>96308343</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>96308343</label>
+            </value>
+            <value>
+                <fullName>96364199</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>96364199</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

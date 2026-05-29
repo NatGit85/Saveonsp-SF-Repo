@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelLetter_Comments__c</fullName>
+    <description>Allows the Client Management team to enter any comments about mailing</description>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>To be used to enter Letter 1 and Letter 2 comments. Denoted by which letter these comments belong to with a preceding Letter 1 or Letter 2</inlineHelpText>
+    <label>zdelLetter Comments</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>TextArea</type>
+</CustomField>

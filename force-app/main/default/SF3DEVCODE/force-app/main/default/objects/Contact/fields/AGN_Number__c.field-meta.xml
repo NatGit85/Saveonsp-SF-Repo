@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AGN_Number__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Unique identifier passed by ESI.  As of 09/01/2022 9 characters in length, all numeric</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>Unique member identifier provided by ESI.</inlineHelpText>
+    <label>AGN Number</label>
+    <length>10</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

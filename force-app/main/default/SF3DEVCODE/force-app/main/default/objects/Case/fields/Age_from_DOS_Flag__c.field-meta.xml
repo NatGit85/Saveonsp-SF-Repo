@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Age_from_DOS_Flag__c</fullName>
+    <description>Displays a green flag if Age from DOS &lt;= 60 otherwise a red flag is shown</description>
+    <externalId>false</externalId>
+    <formula>IF(Age_from_DOS__c &lt;= 60, IMAGE(&quot;/img/samples/flag_green.gif&quot;, &quot;Green Flag&quot;), IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;Red Flag&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Displays a green flag if Age from DOS &lt;= 60 otherwise a red flag is shown</inlineHelpText>
+    <label>Age from DOS Flag</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

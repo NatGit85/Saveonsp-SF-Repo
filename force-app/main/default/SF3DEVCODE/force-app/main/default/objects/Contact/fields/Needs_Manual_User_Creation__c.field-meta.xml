@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Needs_Manual_User_Creation__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>When checked this Contact needs to be manually created as a Community User.</inlineHelpText>
+    <label>Needs Manual User Creation</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Set_Status_to_Closed_when_Payment_Denied</fullName>
+    <active>false</active>
+    <description>If a user sets Payment Status = Denied, then they should set case status to Pending Pharmacy</description>
+    <errorConditionFormula>ischanged( Payment_Status__c) &amp;&amp;
+ispickval( Payment_Status__c, &apos;Denied&apos;) &amp;&amp;
+Not(ispickval(Status,&apos;Pending-Pharmacy&apos;))</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>You must set case status to Pending Pharmacy when Payment Status = Denied.</errorMessage>
+</ValidationRule>

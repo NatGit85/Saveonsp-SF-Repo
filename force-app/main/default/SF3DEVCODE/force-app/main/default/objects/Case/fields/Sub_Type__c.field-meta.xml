@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sub_Type__c</fullName>
+    <label>Sub-Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Balance at Scheduling</fullName>
+                <default>false</default>
+                <label>Balance at Scheduling</label>
+            </value>
+            <value>
+                <fullName>Balance-Not Preventing Shipment</fullName>
+                <default>false</default>
+                <label>Balance-Not Preventing Shipment</label>
+            </value>
+            <value>
+                <fullName>Balance-Preventing Shipment</fullName>
+                <default>false</default>
+                <label>Balance-Preventing Shipment</label>
+            </value>
+            <value>
+                <fullName>Copay Assistance Update</fullName>
+                <default>false</default>
+                <label>Copay Assistance Update</label>
+            </value>
+            <value>
+                <fullName>Credit Card Charged</fullName>
+                <default>false</default>
+                <label>Credit Card Charged</label>
+            </value>
+            <value>
+                <fullName>Eligibility</fullName>
+                <default>false</default>
+                <label>Eligibility</label>
+            </value>
+            <value>
+                <fullName>Finance Inquiry</fullName>
+                <default>false</default>
+                <label>Finance Inquiry</label>
+            </value>
+            <value>
+                <fullName>Information Requested</fullName>
+                <default>false</default>
+                <label>Information Requested</label>
+            </value>
+            <value>
+                <fullName>Invoice Inquiry</fullName>
+                <default>false</default>
+                <label>Invoice Inquiry</label>
+            </value>
+            <value>
+                <fullName>Member Enrollment Inquiry</fullName>
+                <default>false</default>
+                <label>Member Enrollment Inquiry</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Packing Slip</fullName>
+                <default>false</default>
+                <label>Packing Slip</label>
+            </value>
+            <value>
+                <fullName>Payment Inquiry-Client Request</fullName>
+                <default>false</default>
+                <label>Payment Inquiry-Client Request</label>
+            </value>
+            <value>
+                <fullName>Payment Inquiry-Member Request</fullName>
+                <default>false</default>
+                <label>Payment Inquiry-Member Request</label>
+            </value>
+            <value>
+                <fullName>Payment Inquiry-other</fullName>
+                <default>false</default>
+                <label>Payment Inquiry-other</label>
+            </value>
+            <value>
+                <fullName>Payment Inquiry-Pharmacy Request</fullName>
+                <default>false</default>
+                <label>Payment Inquiry-Pharmacy Request</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Annual Max</controllingFieldValue>
+            <controllingFieldValue>Coverage Termed</controllingFieldValue>
+            <controllingFieldValue>Email/Phone</controllingFieldValue>
+            <controllingFieldValue>Payment Approval</controllingFieldValue>
+            <valueName>Payment Inquiry-Pharmacy Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SPAR Escalation</controllingFieldValue>
+            <valueName>Balance-Not Preventing Shipment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SPAR Escalation</controllingFieldValue>
+            <valueName>Balance-Preventing Shipment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SPAR Escalation</controllingFieldValue>
+            <valueName>Credit Card Charged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SPAR Escalation</controllingFieldValue>
+            <valueName>Information Requested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email/Phone</controllingFieldValue>
+            <valueName>Finance Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email/Phone</controllingFieldValue>
+            <valueName>Invoice Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email/Phone</controllingFieldValue>
+            <valueName>Member Enrollment Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email/Phone</controllingFieldValue>
+            <controllingFieldValue>Education Inquiry</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email/Phone</controllingFieldValue>
+            <controllingFieldValue>Payment Approval</controllingFieldValue>
+            <valueName>Payment Inquiry-Client Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Email/Phone</controllingFieldValue>
+            <controllingFieldValue>Payment Approval</controllingFieldValue>
+            <valueName>Payment Inquiry-Member Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Education Inquiry</controllingFieldValue>
+            <valueName>Balance at Scheduling</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Education Inquiry</controllingFieldValue>
+            <valueName>Copay Assistance Update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Education Inquiry</controllingFieldValue>
+            <valueName>Eligibility</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Education Inquiry</controllingFieldValue>
+            <valueName>Packing Slip</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Payment Approval</controllingFieldValue>
+            <valueName>Payment Inquiry-other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

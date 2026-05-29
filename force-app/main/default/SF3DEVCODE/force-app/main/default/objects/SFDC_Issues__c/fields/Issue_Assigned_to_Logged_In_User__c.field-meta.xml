@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue_Assigned_to_Logged_In_User__c</fullName>
+    <formula>$User.Id =  Assigned_To__r.Id</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Will be true if the logged in user is the same as the issue assigned to user. Used in list views.</inlineHelpText>
+    <label>Issue Assigned to Logged In User</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

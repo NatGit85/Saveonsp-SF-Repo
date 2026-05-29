@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Remove_Member_from_Member_Event__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Check this box if you would like to mark this Member as removed from this Member Event.</description>
+    <inlineHelpText>Check this box if you would like to mark this Member as removed from this Member Event.</inlineHelpText>
+    <label>Remove Member from Member Event</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Amount_Over_Limit</fullName>
+    <active>true</active>
+    <description>For approved or partial payment, Requested Amount cannot be greater than approval limit of the current User who&apos;s approving payment.</description>
+    <errorConditionFormula>(ischanged(Payment_Status__c) ||
+ ischanged(Approved_Amount__c) ) &amp;&amp;
+(
+  ISPICKVAL(Payment_Status__c , &quot;Approved&quot;)
+  ||
+  ISPICKVAL(Payment_Status__c , &quot;Partial&quot;)
+)
+&amp;&amp;
+Approved_Amount__c &gt; $User.BSR_Payment_Approval_Limit__c
+&amp;&amp;  
+$User.Bypass_Validation_Rules__c= FALSE</errorConditionFormula>
+    <errorDisplayField>Approved_Amount__c</errorDisplayField>
+    <errorMessage>For approved or partial payment, Approved Amount cannot be greater than approval limit of the User who&apos;s approving payment. Add a note to the &quot;BSR Internal Summary&quot; field, then transfer this Case to the BSR Coaches Queue for approval.</errorMessage>
+</ValidationRule>

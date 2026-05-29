@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Carrier_Number_Cannot_Contain_Comma</fullName>
+    <active>true</active>
+    <description>Carrier Number Cannot Contact a Comma or Semi-Colon</description>
+    <errorConditionFormula>/* Carrier Number cannot contain a comma or semi-colon, a hypen must be used */
+
+CONTAINS( Carrier__c ,&quot;,&quot;)  || 
+CONTAINS( Carrier__c ,&quot;;&quot;)</errorConditionFormula>
+    <errorDisplayField>Carrier__c</errorDisplayField>
+    <errorMessage>Carrier Numbers should be separated by a hyphen, not a comma or semi-colon</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelLetter_1_Mailed__c</fullName>
+    <description>03/04/22 This field label was changed to Client Letter 1 mailed in order to pull in the date from the Client Letter 1 Mailed Date from Account, instead of making a new field on the Contact Object MS</description>
+    <formula>Client__r.zdelClient_Letter_1_Mailed_Date__c</formula>
+    <label>zdelClient Letter 1 Mailed Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

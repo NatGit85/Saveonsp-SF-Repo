@@ -1,0 +1,119 @@
+<template>
+    <div class="portal-wrapper slds-p-around_large">
+        <lightning-card icon-name="utility:upload" class="portal-card">
+            <div class="slds-p-around_medium slds-text-align_center large-font">
+
+                <!-- Big Heading -->
+                <h1 class="slds-text-heading_large slds-m-bottom_large">Data Load Portal</h1>
+
+                <!-- Select Object -->
+                <div class="slds-m-bottom_medium">
+                    <lightning-combobox
+                        label="Select Object"
+                        placeholder="Select an Object"
+                        options={objectOptions}
+                        value={selectedObject}
+                        onchange={handleObjectChange}
+                        class="large-font">
+                    </lightning-combobox>
+                </div>
+
+                <!-- Choose Mapping -->
+                <div class="slds-m-bottom_medium">
+                    <lightning-combobox
+                        label="Choose Mapping"
+                        placeholder="Select Mapping"
+                        options={mappingOptions}
+                        value={selectedMapping}
+                        onchange={handleMappingChange}
+                        disabled={isMappingDisabled}
+                        class="large-font">
+                    </lightning-combobox>
+                </div>
+
+                <!-- Download Template Button -->
+                <template if:true={isDownloadTemplateEnabled}>
+                    <div class="slds-m-bottom_medium">
+                        <lightning-button 
+                            label="Download Template CSV" 
+                            onclick={handleDownloadTemplate} 
+                            variant="neutral"
+                            class="large-font">
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <!-- File Upload Input -->
+                <div class="slds-m-bottom_medium">
+                    <lightning-input 
+                        type="file" 
+                        label="Select a CSV File" 
+                        onchange={handleFileChange} 
+                        accept=".csv"
+                        class="large-font">
+                    </lightning-input>
+                </div>
+
+                <!-- Display Uploaded File Name -->
+                <template if:true={uploadedFileName}>
+                    <p class="slds-m-top_small large-font">
+                        <strong>Uploaded File:</strong> {uploadedFileName}
+                    </p>
+                </template>
+
+                <!-- CSV Column Mapping Summary -->
+                <template if:true={showMappingSummary}>
+                    <div class="slds-m-top_medium large-font">
+                        <strong>CSV Column Mapping Summary:</strong>
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer large-font">
+                            <thead>
+                                <tr>
+                                    <th scope="col">CSV Column</th>
+                                    <th scope="col">Mapped Field</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={columnMappings} for:item="mapping">
+                                    <tr key={mapping.csvColumn}>
+                                        <td>{mapping.csvColumn}</td>
+                                        <td>{mapping.mappedField}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <!-- Upload Button -->
+                <div class="slds-m-top_large">
+                    <lightning-button 
+                        label="Upload" 
+                        onclick={handleUpload} 
+                        variant="brand" 
+                        disabled={isUploadDisabled}
+                        class="large-font">
+                    </lightning-button>
+                </div>
+
+                <!-- Error Message Display -->
+                <template if:true={errorMessage}>
+                    <div class="slds-text-color_error slds-m-top_medium large-font">
+                        <p>{errorMessage}</p>
+                    </div>
+                </template>
+
+                <!-- Error File Download -->
+                <template if:true={errorFileContent}>
+                    <div class="slds-m-top_medium">
+                        <lightning-button 
+                            label="Download Error File" 
+                            onclick={handleDownloadErrorFile} 
+                            variant="destructive-text"
+                            class="large-font">
+                        </lightning-button>
+                    </div>
+                </template>
+            </div>
+        </lightning-card>
+    </div>
+</template>

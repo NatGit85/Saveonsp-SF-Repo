@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Pending_Enrollment_Date__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Shows the date when Enrollment Status was changed to Pending Enrollment.</inlineHelpText>
+    <label>Status Pending Enrollment Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

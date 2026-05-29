@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SOSP_Therapy__c</fullName>
+    <label>SOSP Therapy</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Antipsychotics</fullName>
+                <default>false</default>
+                <label>Antipsychotics</label>
+            </value>
+            <value>
+                <fullName>Cancer</fullName>
+                <default>false</default>
+                <label>Cancer</label>
+            </value>
+            <value>
+                <fullName>Cardiovascular</fullName>
+                <default>false</default>
+                <label>Cardiovascular</label>
+            </value>
+            <value>
+                <fullName>CF</fullName>
+                <default>false</default>
+                <label>CF</label>
+            </value>
+            <value>
+                <fullName>Chronic Iron Overload TNTD</fullName>
+                <default>false</default>
+                <label>Chronic Iron Overload TNTD</label>
+            </value>
+            <value>
+                <fullName>CNS</fullName>
+                <default>false</default>
+                <label>CNS</label>
+            </value>
+            <value>
+                <fullName>Gastrointestinal</fullName>
+                <default>false</default>
+                <label>Gastrointestinal</label>
+            </value>
+            <value>
+                <fullName>Heavy Metal Antagonist</fullName>
+                <default>false</default>
+                <label>Heavy Metal Antagonist</label>
+            </value>
+            <value>
+                <fullName>Hemophilia</fullName>
+                <default>false</default>
+                <label>Hemophilia</label>
+            </value>
+            <value>
+                <fullName>Hepatitis C</fullName>
+                <default>false</default>
+                <label>Hepatitis C</label>
+            </value>
+            <value>
+                <fullName>Hereditary Angioedema</fullName>
+                <default>false</default>
+                <label>Hereditary Angioedema</label>
+            </value>
+            <value>
+                <fullName>HIV/HCV</fullName>
+                <default>false</default>
+                <label>HIV/HCV</label>
+            </value>
+            <value>
+                <fullName>Hormonal Agent</fullName>
+                <default>false</default>
+                <label>Hormonal Agent</label>
+            </value>
+            <value>
+                <fullName>Inflammatory Conditions</fullName>
+                <default>false</default>
+                <label>Inflammatory Conditions</label>
+            </value>
+            <value>
+                <fullName>IPF</fullName>
+                <default>false</default>
+                <label>IPF</label>
+            </value>
+            <value>
+                <fullName>Iron Overload</fullName>
+                <default>false</default>
+                <label>Iron Overload</label>
+            </value>
+            <value>
+                <fullName>ITP</fullName>
+                <default>false</default>
+                <label>ITP</label>
+            </value>
+            <value>
+                <fullName>Kidney/Liver Transplant</fullName>
+                <default>false</default>
+                <label>Kidney/Liver Transplant</label>
+            </value>
+            <value>
+                <fullName>MS</fullName>
+                <default>false</default>
+                <label>MS</label>
+            </value>
+            <value>
+                <fullName>Oncology</fullName>
+                <default>false</default>
+                <label>Oncology</label>
+            </value>
+            <value>
+                <fullName>Ophthalmic</fullName>
+                <default>false</default>
+                <label>Ophthalmic</label>
+            </value>
+            <value>
+                <fullName>Osteoporosis</fullName>
+                <default>false</default>
+                <label>Osteoporosis</label>
+            </value>
+            <value>
+                <fullName>PAH</fullName>
+                <default>false</default>
+                <label>PAH</label>
+            </value>
+            <value>
+                <fullName>SMA</fullName>
+                <default>false</default>
+                <label>SMA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

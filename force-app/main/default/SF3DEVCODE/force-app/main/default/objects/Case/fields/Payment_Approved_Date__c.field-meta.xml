@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Approved_Date__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Auto-updates with date that Payment Status field is changed to Approved.</inlineHelpText>
+    <label>Payment Approved Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

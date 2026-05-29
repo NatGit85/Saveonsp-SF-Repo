@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Age_Restrictions_on_Drugs__c</fullName>
+    <description>DMS integration feeds this field.  Convert from picklist to text(255) in the Sept 2025 release.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>DMS integration feeds this field.  Convert from picklist to text(255) in the Sept 2025 release.</inlineHelpText>
+    <label>Age Restrictions on Drugs</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

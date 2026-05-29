@@ -1,0 +1,96 @@
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" size="large" variant="brand" class="spinner_container">
+        </lightning-spinner>
+        <template if:true={isProcessingBatches}>
+            <div class="slds-text-align_center slds-p-top_medium">
+                <p class="slds-text-heading_small slds-text-color_inverse">{batchProgressText}</p>
+            </div>
+        </template>
+    </template>
+    <lightning-quick-action-panel header={headerText}>
+        <lightning-record-edit-form object-api-name="Client_Member__c" onsuccess={handleSuccess}
+        onsubmit={handleSubmit}>
+        <div class="body">
+            <div if:true={isFirstScreen} >
+                <lightning-layout multiple-rows class="slds-p-around_medium">
+                    <lightning-layout-item size="12">
+                        <label for="clientId" class="slds-form-element__label">
+                            <abbr title="required" class="slds-required">*</abbr>
+                            New Client
+                        </label>
+                        <lightning-input-field id="clientId" onchange={handleChange}  variant="label-hidden" field-name="Client__c"  required >
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12">
+                        <lightning-combobox name="benefit" label="Benefit" required disabled={disableBenefit} onchange={handleBenefit}
+                        options={benefitOptions}></lightning-combobox>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12">
+                        <lightning-combobox name="leaveContactSource" label="Leave Contact Source as is?" required onchange={handleLeaveContactSource}
+                        options={leaveContactSourceOptions}></lightning-combobox>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" if:true={showContactSource}>
+                        <lightning-input-field field-name="Contact_Source__c" variant="label-stacked" required >
+                        </lightning-input-field>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12">
+                        <lightning-input-field field-name="Start_Date__c" variant="label-stacked" required >
+                        </lightning-input-field>
+                    </lightning-layout-item>
+
+                </lightning-layout>
+            </div>
+           <div if:false={isFirstScreen}>
+                <div class="slds-p-bottom_x-small slds-text-body_small slds-text-color_weak">
+                    {selectedCountText}
+                </div>
+                <template if:true={totalMemberCount}>
+                    <lightning-card>
+                        <div class="slds-p-around_small">
+                            <p class="slds-text-body_small slds-m-bottom_x-small">
+                                <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                <strong>Note:</strong> You can move up to {batchSize} members at a time.
+                            </p>
+                        </div>
+                    </lightning-card>
+                </template>
+                <!-- Scrollable table container so footer stays visible -->
+                <div class="table-container">
+                <lightning-datatable
+                        key-field="Id"
+                        data={allMemberList}
+                        columns={columns}
+                        onrowselection={handleRowSelection} style="hei">
+                </lightning-datatable>
+            </div>
+        </div>
+    </div> <!--body end here-->
+     </lightning-record-edit-form>
+        <div slot="footer">
+           <div class="slds-grid slds-grid_align-end slds-p-around_small">
+                <div class="slds-col">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeQuickAction}></lightning-button>
+                </div>
+                <div class="slds-col">
+                    <div if:true={isFirstScreen}>
+                        <lightning-button variant="brand" type="submit" label="Next" class="slds-m-left_x-small" onclick={onNextandSubmit}>
+                        </lightning-button>
+                    </div>
+                    <div if:false={isFirstScreen}>
+                        <template if:true={showNextBatchButton}>
+                            <lightning-button variant="brand" onclick={loadNextBatch} label={nextBatchButtonLabel} class="slds-m-left_x-small">
+                            </lightning-button>
+                        </template>
+                        <template if:false={showNextBatchButton}>
+                            <lightning-button variant="brand" onclick={onSubmitMember} label="Submit" disabled={isDisabledSubmitButton} class="slds-m-left_x-small">
+                            </lightning-button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+     
+   
+    </lightning-quick-action-panel>
+</template>

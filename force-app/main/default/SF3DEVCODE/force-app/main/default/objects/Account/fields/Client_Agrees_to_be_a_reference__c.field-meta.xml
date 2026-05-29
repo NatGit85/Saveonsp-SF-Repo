@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Agrees_to_be_a_reference__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Included in NetSuite Integration</description>
+    <label>Client Agrees to be a Reference?</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

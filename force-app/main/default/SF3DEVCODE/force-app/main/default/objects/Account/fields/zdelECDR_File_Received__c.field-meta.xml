@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelECDR_File_Received__c</fullName>
+    <description>This field is replacing the 150 Day Lookback and the Member Extract Received Fields. 1/1/2000 date is used to identify different scenarios in which ECDR File is not received. 
+1.	Client is New to ESI 
+2.	ESI advises there is no data available</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>zdelECDR File Received</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rx_Number_required_on_Phone_Accredo_case</fullName>
+    <active>true</active>
+    <description>When a BSR manually creates a case based on a phone call with Accredo, require the RX Number</description>
+    <errorConditionFormula>isnew() &amp;&amp;
+ispickval(Origin,&quot;Phone-Accredo&quot;) &amp;&amp;
+isblank( Rx_Number__c ) &amp;&amp;
+RecordType.Name &lt;&gt; &apos;SPAR&apos; &amp;&amp;
+RecordType.Name &lt;&gt; &apos;Education Inquiry&apos;</errorConditionFormula>
+    <errorMessage>You must enter the Rx Number when case origin is Phone-Accredo</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Denial_Reason_Required</fullName>
+    <active>true</active>
+    <description>When Payment Status is set to &quot;Denied&quot; a user must populate the Denial Reason field.</description>
+    <errorConditionFormula>AND( 
+   ISPICKVAL(Payment_Status__c , &quot;Denied&quot;),
+   ISPICKVAL(Denial_Reason__c, &quot;&quot;),
+   $User.Bypass_Validation_Rules__c= FALSE
+)</errorConditionFormula>
+    <errorDisplayField>Denial_Reason__c</errorDisplayField>
+    <errorMessage>Please fill out the Denial Reason when Payment Status is &quot;Denied.&quot;</errorMessage>
+</ValidationRule>

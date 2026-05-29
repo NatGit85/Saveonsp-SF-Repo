@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_Internal_Reason__c</fullName>
+    <description>This field is required when the Status is &quot;Pending-Internal&quot;</description>
+    <inlineHelpText>This field is required when the Status is &quot;Pending-Internal&quot;</inlineHelpText>
+    <label>Pending-Internal Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Awaiting CDL for SQL ID</fullName>
+                <default>false</default>
+                <label>Awaiting CDL for SQL ID</label>
+            </value>
+            <value>
+                <fullName>Awaiting Management Decision</fullName>
+                <default>false</default>
+                <label>Awaiting Management Decision</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Outside Approval Limits</fullName>
+                <default>false</default>
+                <label>Outside Approval Limits</label>
+            </value>
+            <value>
+                <fullName>PA Stopped</fullName>
+                <default>false</default>
+                <label>PA Stopped</label>
+            </value>
+            <value>
+                <fullName>Pending Member Outreach</fullName>
+                <default>false</default>
+                <label>Pending Member Outreach</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Pending-Internal</controllingFieldValue>
+            <valueName>Awaiting CDL for SQL ID</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pending-Internal</controllingFieldValue>
+            <valueName>Awaiting Management Decision</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pending-Internal</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pending-Internal</controllingFieldValue>
+            <valueName>Outside Approval Limits</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pending-Internal</controllingFieldValue>
+            <valueName>PA Stopped</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pending-Internal</controllingFieldValue>
+            <valueName>Pending Member Outreach</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

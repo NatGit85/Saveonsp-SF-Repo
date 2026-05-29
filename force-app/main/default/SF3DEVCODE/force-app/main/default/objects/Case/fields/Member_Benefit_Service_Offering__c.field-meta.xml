@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Member_Benefit_Service_Offering__c</fullName>
+    <externalId>false</externalId>
+    <formula>Text(Benefit__r.Service_Offering__c)</formula>
+    <inlineHelpText>The service offering of the Benefit attached to this case</inlineHelpText>
+    <label>Member Benefit Service Offering</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ability_to_Process_Virtual_Credit_Card__c</fullName>
+    <inlineHelpText>If at Register or No, pharmacy will need tertiary cc for payment of copays when the copay assistance program has a dual payment method or debit card for copay assistance</inlineHelpText>
+    <label>Ability to Process Virtual Credit Card</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>At Register</fullName>
+                <default>false</default>
+                <label>At Register</label>
+            </value>
+            <value>
+                <fullName>Electronically</fullName>
+                <default>false</default>
+                <label>Electronically</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

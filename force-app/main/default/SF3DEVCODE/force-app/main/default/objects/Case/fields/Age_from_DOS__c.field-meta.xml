@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Age_from_DOS__c</fullName>
+    <description>Calculates the aging based on DOS,.  Aging stops when the case is closed.</description>
+    <externalId>false</externalId>
+    <formula>if( IsClosed,
+     DateValue(ClosedDate) - Date_of_Service__c, 
+     today() - Date_of_Service__c
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Calculates the aging based on Date of Service (DOS),.  Aging stops when the case is closed.</inlineHelpText>
+    <label>Age from DOS</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

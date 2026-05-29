@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tertiary_ID_Format</fullName>
+    <active>true</active>
+    <description>ARX Tertiary ID&apos;s must be numeric and 10 digits long</description>
+    <errorConditionFormula>(ischanged( ARX_Tertiary__c) || isnew()) &amp;&amp;
+!isblank( ARX_Tertiary__c) &amp;&amp;
+!regex( ARX_Tertiary__c,&apos;[0-9]{10}&apos;)</errorConditionFormula>
+    <errorDisplayField>ARX_Tertiary__c</errorDisplayField>
+    <errorMessage>ARX Tertiary ID&apos;s must be 10 numeric digits.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,214 @@
+<template>
+    <template if:true={startLoading}>
+        <lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+    </template>
+
+    <lightning-card class="noBorder">
+        <h3 slot="title" class="slds-text-heading_large">
+            {formTitle}
+        </h3>
+        <div slot="footer" class="slds-grid slds-wrap slds-card__footer">
+            <div class="slds-col slds-size_1-of-6">
+                <lightning-button if:true={previousTaskUrl} variant="brand" label={previousTaskLabel} icon-name="utility:chevronleft" icon-position="right"
+                    class="slds-m-left_x-small" disabled={startLoading} onclick={goToPrevious}></lightning-button>
+            </div>
+            <div class="slds-col slds-size_4-of-6 slds-align_absolute-center" if:false={formSubmitted}>
+                    <lightning-button variant="brand" label={submitLabel} class="slds-m-left_x-small" onclick={submitForm}  disabled={startLoading}></lightning-button>
+            </div>
+            <div class="slds-col slds-size_4-of-6 slds-align_absolute-center" if:true={formSubmitted}>
+                <lightning-button variant="brand" label={restartLabel} class="slds-m-left_x-small" onclick={restartForm}  disabled={startLoading}></lightning-button>
+            </div>
+            <div class="slds-col slds-size_1-of-6">
+                <lightning-button if:true={nextTaskUrl} variant="brand" label={nextTaskLabel} icon-name="utility:chevronright" icon-position="right"
+                    class="slds-m-left_x-small" disabled={startLoading} onclick={goToNext}></lightning-button>
+            </div>
+            <div class="slds-col slds-size_1-of-6">
+
+            </div>
+            <div class="slds-col slds-size_1-of-6 slds-align_absolute-center">
+
+            </div>
+            <div class="slds-col slds-size_4-of-6 slds-align_absolute-center">
+                <span class="slds-text-body_small slds-text-align_center" if:true={formSubmitted}>
+                    <i>A {formName} has already been submitted.  To resubmit, please...</i>
+                </span>
+            </div>
+            <div class="slds-col slds-size_1-of-6">
+                
+            </div>
+        </div>
+        <div class="slds-p-around_small">
+            <template if:true={hasInitialized}>
+                <lightning-record-edit-form record-id={recordId} object-api-name={objectApiName} onsuccess={handleSuccess} onerror={handleError} if:false={formSubmitted}>
+                    <lightning-layout multiple-rows="true">
+                        <template for:each={fieldSettings} for:item="fieldSetting">
+                            <template if:true={fieldSetting.isField}>
+                                <lightning-layout-item size={fieldSetting.settingRecord.SLDS_Column_Width__c}
+                                key={fieldSetting.settingRecord.DeveloperName}>
+                                    <p if:true={fieldSetting.settingRecord.Instructional_Text__c}>
+                                        <lightning-formatted-rich-text
+                                            value={fieldSetting.settingRecord.Instructional_Text__c}
+                                        ></lightning-formatted-rich-text>
+                                    </p>
+                                    <lightning-input-field if:true={fieldSetting.settingRecord.Required__c}
+                                        field-name={fieldSetting.settingRecord.Field_API_Name__c}
+                                        required>
+                                    </lightning-input-field>
+                                    <lightning-input-field if:false={fieldSetting.settingRecord.Required__c}
+                                        field-name={fieldSetting.settingRecord.Field_API_Name__c}>
+                                    </lightning-input-field>
+                                </lightning-layout-item>
+                            </template>
+                            <template if:true={fieldSetting.isInstructionalText}>
+                                <lightning-layout-item if:true={fieldSetting.settingRecord.Header__c} size={fieldSetting.settingRecord.SLDS_Column_Width__c} class={fieldSetting.settingRecord.CSS_Class__c}
+                                    key={fieldSetting.settingRecord.DeveloperName}>
+                                        <div class="slds-section slds-is-open">
+                                            <h3 if:true={fieldSetting.settingRecord.Header__c} class="slds-section__title slds-theme_shade sectionHeader">
+                                                <span class="slds-truncate slds-p-horizontal_small" title={fieldSetting.settingRecord.Header__c}>{fieldSetting.settingRecord.Header__c}</span>
+                                            </h3>
+                                            <div aria-hidden="false" class="slds-section__content">
+                                                <p if:true={fieldSetting.settingRecord.Instructional_Text__c}>
+                                                    <lightning-formatted-rich-text
+                                                        value={fieldSetting.settingRecord.Instructional_Text__c}
+                                                    ></lightning-formatted-rich-text>
+                                                </p>
+                                            </div>
+                                        </div>
+                                </lightning-layout-item>
+                                <lightning-layout-item if:false={fieldSetting.settingRecord.Header__c} size={fieldSetting.settingRecord.SLDS_Column_Width__c} class={fieldSetting.settingRecord.CSS_Class__c}
+                                    key={fieldSetting.settingRecord.DeveloperName}>
+                                        <p if:true={fieldSetting.settingRecord.Instructional_Text__c} style="padding-top: 1%; padding-bottom: 1%">
+                                            <lightning-formatted-rich-text
+                                                value={fieldSetting.settingRecord.Instructional_Text__c}
+                                            ></lightning-formatted-rich-text>
+                                        </p>
+                                </lightning-layout-item>
+                            </template>
+                            <template if:true={fieldSetting.isMergeField}>
+                                <lightning-layout-item size={fieldSetting.settingRecord.SLDS_Column_Width__c}
+                                    key={fieldSetting.settingRecord.DeveloperName}>
+                                    <lightning-output-field variant="label-hidden"
+                                        field-name={fieldSetting.settingRecord.Field_API_Name__c}
+                                        field-class={fieldSetting.settingRecord.CSS_Class__c}>
+                                    </lightning-output-field>
+                                </lightning-layout-item>
+                            </template>
+                            <template if:true={fieldSetting.isWorkflowButton}>
+                                <template if:true={recordId}>
+                                    <lightning-layout-item size={fieldSetting.settingRecord.SLDS_Column_Width__c} class={fieldSetting.settingRecord.CSS_Class__c}
+                                        key={fieldSetting.settingRecord.DeveloperName}>
+                                        <div class="slds-section slds-is-open">
+                                            <h3 if:true={fieldSetting.settingRecord.Header__c} class="slds-section__title slds-theme_shade sectionHeader">
+                                                <span class="slds-truncate slds-p-horizontal_small" title={fieldSetting.settingRecord.Header__c}>{fieldSetting.settingRecord.Header__c}</span>
+                                            </h3>
+                                            <div aria-hidden="false" class="slds-section__content">
+                                                <p if:true={fieldSetting.settingRecord.Instructional_Text__c}>
+                                                    <lightning-formatted-rich-text
+                                                        value={fieldSetting.settingRecord.Instructional_Text__c}
+                                                    ></lightning-formatted-rich-text>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <lightning-button variant="brand" label={fieldSetting.settingRecord.Button_Label__c} onclick={buttonPress} 
+                                                data-btnfield={fieldSetting.settingRecord.Button_Field__c}
+                                                disabled={startLoading}></lightning-button>
+                                    </lightning-layout-item>
+                                </template>
+                            </template>
+                            <template if:true={fieldSetting.isHorizontalLine}>
+                                <lightning-layout-item size={fieldSetting.settingRecord.SLDS_Column_Width__c} class={fieldSetting.settingRecord.CSS_Class__c}
+                                    key={fieldSetting.settingRecord.DeveloperName}>
+                                    &nbsp;
+                                </lightning-layout-item>
+                            </template>
+                            <template if:true={fieldSetting.isSpacing}>
+                                <lightning-layout-item size={fieldSetting.settingRecord.SLDS_Column_Width__c}
+                                    key={fieldSetting.settingRecord.DeveloperName}>
+                                    &nbsp;
+                                </lightning-layout-item>
+                            </template>
+                            <template if:true={fieldSetting.isFileUpload}>
+                                <lightning-layout-item size=12 key={fieldSetting.settingRecord.DeveloperName} class="slds-align_absolute-center" style="padding-bottom: 1%">
+                                    <lightning-file-upload label="" 
+                                                            name="fileUploader" 
+                                                            record-id={recordId}
+                                                            file-field-name="Form_Name_fileupload__c" 
+                                                            file-field-value={fieldSetting.settingRecord.File_Attribute__c} 
+                                                            onuploadfinished={getFilesAfterUpload}
+                                                            multiple>
+                                    </lightning-file-upload>
+                                </lightning-layout-item>
+             
+                                <lightning-layout-item size=12 class="pt15" key={fieldSetting.settingRecord.Label} style="padding-left: 5%; padding-right: 5%">
+                                    <template if:true={fieldSetting.uploadedFiles}>
+                                        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                            <thead>
+                                                <tr class="slds-text-title_caps">
+                                                    <th scope="col" class="tableHeader">
+                                                        <div title={fileHeaderName}>{fileHeaderName}</div>
+                                                    </th>
+                                                    <th scope="col" class="tableHeader">
+                                                        <div title={fileHeaderCreatedDate}>{fileHeaderCreatedDate}</div>
+                                                    </th>
+                                                    <th scope="col" class="tableHeader">
+                                                        <div title={fileHeaderCreatedBy}>{fileHeaderCreatedBy}</div>
+                                                    </th>
+                                                    <th scope="col" class="tableHeader">
+                                                        <div title={fileHeaderAction}>{fileHeaderAction}</div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template if:true={fieldSetting.hasFiles} for:each={fieldSetting.uploadedFiles} for:item="file">
+                                                    <tr key={file.Id}>
+                                                        <th scope="col">
+                                                            <div>{file.ContentDocument.Title}</div>
+                                                        </th>
+                                                        <th scope="col">
+                                                            <div>
+                                                                <lightning-formatted-date-time  value={file.ContentDocument.CreatedDate} 
+                                                                                                year="numeric" 
+                                                                                                month="numeric" 
+                                                                                                day="numeric"
+                                                                                                time-zone="UTC">
+                                                                </lightning-formatted-date-time>
+                                                            </div>
+                                                        </th>
+                                                        <th scope="col">
+                                                            <div>{file.ContentDocument.CreatedBy.Name}</div>
+                                                        </th>
+                                                        <th scope="col">
+                                                            <lightning-button data-cvid={file.ContentDocumentId}
+                                                                                label={fileLabelDownload} 
+                                                                                variant="brand" 
+                                                                                icon-name="utility:download"
+                                                                                onclick={navigateToFile}
+                                                                                disabled={startLoading}>
+                                                            </lightning-button>
+                                                            <lightning-button data-fileid={file.ContentDocumentId}
+                                                                                label={fileLabelDelete} 
+                                                                                variant="brand" 
+                                                                                icon-name="utility:delete"
+                                                                                class="slds-m-left_x-small"
+                                                                                onclick={deleteFile}
+                                                                                disabled={startLoading}>
+                                                            </lightning-button>
+                                                        </th>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </template>
+                                </lightning-layout-item>
+                            </template>
+                        </template>
+                    </lightning-layout>
+                </lightning-record-edit-form>
+                <div if:true={formSubmitted}>
+                    This task has already been submitted.  To edit or resubmit, use the Restart Task button below.  This task will need to be submitted again in order to be considered complete.
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+
+</template>

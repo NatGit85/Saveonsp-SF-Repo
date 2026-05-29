@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_live_date_required</fullName>
+    <active>false</active>
+    <description>If the client go-live date has passed, then an new live date is required so that member start date is calculated correctly.</description>
+    <errorConditionFormula>RecordType.Name = &apos;Member&apos; &amp;&amp;
+Client_Go_Live_Date__c &lt; today() &amp;&amp;
+isblank(zdelNew_Live_Date__c)</errorConditionFormula>
+    <errorMessage>The Client Go-Live date has passed therefore you must supply a New Live Date.</errorMessage>
+</ValidationRule>

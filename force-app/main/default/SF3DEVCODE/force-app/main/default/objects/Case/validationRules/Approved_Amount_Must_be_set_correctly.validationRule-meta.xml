@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Amount_Must_be_set_correctly</fullName>
+    <active>true</active>
+    <description>When Payment Status is set to Denied, the Approved Amount must be $0.  When the Payment Status is Approved, a value greater than zero and less than or equal to the requested amount must be entered.</description>
+    <errorConditionFormula>$User.Bypass_Validation_Rules__c = FALSE &amp;&amp;
+(
+ispickval(Payment_Status__c,&apos;Approved&apos;) &amp;&amp;
+(Approved_Amount__c &lt;= 0 || isblank(Approved_Amount__c))
+) 
+||
+(
+ispickval(Payment_Status__c,&apos;Denied&apos;) &amp;&amp;
+not(Approved_Amount__c = 0 || isblank(Approved_Amount__c))
+)</errorConditionFormula>
+    <errorDisplayField>Approved_Amount__c</errorDisplayField>
+    <errorMessage>The Approved Amount field must be greater than $0 when the Payment Status is &quot;Approved&quot; and zero or blank when Payment status is &quot;Denied&quot;</errorMessage>
+</ValidationRule>

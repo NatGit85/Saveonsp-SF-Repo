@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Courtesy_Fill_Active__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>This field is set by flow automations and if true then a banner message will be displayed to the MSR to indicate this member is in a courtesy fill process.</inlineHelpText>
+    <label>Courtesy Fill Active</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

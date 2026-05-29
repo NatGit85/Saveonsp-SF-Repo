@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Savings_Estimate_Patient_Count__c</fullName>
+    <inlineHelpText>Sum total for Savings Estimate Patient Count from related benefits.</inlineHelpText>
+    <label>Savings Estimate Patient Count</label>
+    <summarizedField>Benefit__c.Savings_Estimate_Patient_Count__c</summarizedField>
+    <summaryFilterItems>
+        <field>Benefit__c.Benefit_Status__c</field>
+        <operation>equals</operation>
+        <value>Active, Pending</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Benefit__c.Client_Account__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

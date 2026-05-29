@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_of_Insurance__c</fullName>
+    <inlineHelpText>Indicate the type of insurance for this client.</inlineHelpText>
+    <label>Type of Insurance</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Exchange</fullName>
+                <default>false</default>
+                <label>Exchange</label>
+            </value>
+            <value>
+                <fullName>Fully insured</fullName>
+                <default>false</default>
+                <label>Fully insured</label>
+            </value>
+            <value>
+                <fullName>SaveonSP Exclusive (MMO FI HDHP)</fullName>
+                <default>false</default>
+                <label>SaveonSP Exclusive (MMO FI HDHP)</label>
+            </value>
+            <value>
+                <fullName>Self-funded</fullName>
+                <default>false</default>
+                <label>Self-funded</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

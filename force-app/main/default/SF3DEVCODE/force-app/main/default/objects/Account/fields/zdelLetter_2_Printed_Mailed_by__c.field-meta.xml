@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelLetter_2_Printed_Mailed_by__c</fullName>
+    <description>This field will describe who mailed the letters an external vendor or inhouse</description>
+    <label>zdelLetter 2 Printed/Mailed by</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Compu-Mail</fullName>
+                <default>false</default>
+                <label>Compu-Mail</label>
+            </value>
+            <value>
+                <fullName>In-House</fullName>
+                <default>false</default>
+                <label>In-House</label>
+            </value>
+            <value>
+                <fullName>Hold Until Further Notice</fullName>
+                <default>false</default>
+                <label>Hold Until Further Notice</label>
+            </value>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+            <value>
+                <fullName>Do Not Send</fullName>
+                <default>false</default>
+                <label>Do Not Send</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

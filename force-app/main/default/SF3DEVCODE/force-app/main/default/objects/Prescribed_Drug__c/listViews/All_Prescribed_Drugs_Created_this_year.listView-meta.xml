@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Prescribed_Drugs_Created_this_year</fullName>
+    <columns>NAME</columns>
+    <columns>Enrollment_Status__c</columns>
+    <columns>Copay_Enrollment_Date__c</columns>
+    <columns>zdelCardholder_ID__c</columns>
+    <columns>Tertiary_ID__c</columns>
+    <columns>Copay_with_Program__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATED_DATE</field>
+        <operation>equals</operation>
+        <value>THIS_YEAR</value>
+    </filters>
+    <label>All Prescribed Drugs - Created this year</label>
+</ListView>

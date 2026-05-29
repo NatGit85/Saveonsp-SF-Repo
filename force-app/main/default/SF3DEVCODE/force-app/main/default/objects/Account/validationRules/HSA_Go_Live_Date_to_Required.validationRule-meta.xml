@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HSA_Go_Live_Date_to_Required</fullName>
+    <active>false</active>
+    <description>Case - 00001298. If the existing HSA Enrollment field has a value of Yes then a valid date must be entered in the new HSA Go-Live Date field.</description>
+    <errorConditionFormula>AND(
+    $User.Bypass_Validation_Rules__c = false,
+    ISBLANK(zdelHSA_Go_Live_Date__c),
+    ISPICKVAL(zdelHSA_Enrollment__c, &quot;Yes&quot;)
+   )</errorConditionFormula>
+    <errorDisplayField>zdelHSA_Go_Live_Date__c</errorDisplayField>
+    <errorMessage>A valid HSA Go-Live Date must be entered</errorMessage>
+</ValidationRule>

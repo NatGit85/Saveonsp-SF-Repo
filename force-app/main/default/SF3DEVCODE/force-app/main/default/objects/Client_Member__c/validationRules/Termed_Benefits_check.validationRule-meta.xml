@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Termed_Benefits_check</fullName>
+    <active>true</active>
+    <description>Termed benefits can only be added to a record if the member is excluded.</description>
+    <errorConditionFormula>( ischanged( Benefit__c ) || isnew() ) &amp;&amp;
+Text(  Benefit__r.Benefit_Status__c ) = &apos;Termed&apos; &amp;&amp;
+Text(Member__r.Patient_Status__c) &lt;&gt; &apos;Excluded&apos;</errorConditionFormula>
+    <errorMessage>You cannot add a termed benefit to the Client Member record unless the member is excluded.</errorMessage>
+</ValidationRule>

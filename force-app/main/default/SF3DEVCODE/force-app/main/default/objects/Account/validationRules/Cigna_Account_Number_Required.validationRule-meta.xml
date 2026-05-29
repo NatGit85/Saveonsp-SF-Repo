@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cigna_Account_Number_Required</fullName>
+    <active>true</active>
+    <description>If the parent account name is &quot;Cigna Health Plan&quot; then Cigna Account Number must be filled in.</description>
+    <errorConditionFormula>ischanged(ParentId) &amp;&amp;
+Parent.Name = &apos;Cigna Health Plan&apos; &amp;&amp;
+isblank( Cigna_Account_Number__c )</errorConditionFormula>
+    <errorMessage>You must enter the Cigna Account Number when the parent account is Cigna Health Plan</errorMessage>
+</ValidationRule>

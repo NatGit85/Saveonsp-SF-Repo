@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Master_Drug_List</fullName>
+    <columns>NAME</columns>
+    <columns>Therapeutic_Category__c</columns>
+    <columns>SOSP_Therapy__c</columns>
+    <columns>Reenrollment_Rule__c</columns>
+    <columns>Payment_Method__c</columns>
+    <columns>Sign_up_Method__c</columns>
+    <columns>Sign_up_Website__c</columns>
+    <columns>Sign_up_Phone__c</columns>
+    <columns>Medicare_Eligibility__c</columns>
+    <columns>zdelManufacturerA__c</columns>
+    <columns>Copay_Bucket_Amount__c</columns>
+    <columns>Copay_with_Program__c</columns>
+    <columns>Copay_Program_Annual_Max__c</columns>
+    <columns>Portal_Notes__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>Master Drug List</label>
+</ListView>

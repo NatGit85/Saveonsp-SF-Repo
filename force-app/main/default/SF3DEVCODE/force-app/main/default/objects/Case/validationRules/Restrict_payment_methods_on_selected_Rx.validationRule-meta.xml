@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_payment_methods_on_selected_Rx</fullName>
+    <active>true</active>
+    <description>On payment approval and dataload cases, Payment Method can only be set to &quot;Accredo Manual Invoicing&quot; or &quot;Credit Card&quot; when selected pharmacy is Accredo.  If selected pharmacy is &quot;Other&quot; then Accredo Manual Invoicing&quot; is not valid.</description>
+    <errorConditionFormula>(
+  RecordType.Name = &quot;Dataload&quot; ||
+  RecordType.Name = &quot;Payment Approval&quot;
+) &amp;&amp;
+(
+  ISCHANGED(Payment_Status__c) ||
+  ISCHANGED(Payment_Method__c) ||
+  ISCHANGED(Selected_Pharmacy__c)||
+  ISCHANGED (Payment_Method__c)
+) &amp;&amp;
+(
+  TEXT(Payment_Status__c) = &quot;Approved&quot; &amp;&amp;
+  TEXT(Selected_Pharmacy__c) = &quot;Accredo&quot; &amp;&amp;
+  TEXT(Payment_Method__c) &lt;&gt; &quot;Accredo Manual Invoicing&quot; &amp;&amp;
+  TEXT(Payment_Method__c) &lt;&gt; &quot;Credit Card&quot;
+) ||
+(
+  TEXT(Payment_Status__c) = &quot;Approved&quot; &amp;&amp;
+  TEXT(Selected_Pharmacy__c) = &quot;Other&quot; &amp;&amp;
+  TEXT(Payment_Method__c) = &quot;Accredo Manual Invoicing&quot; 
+)</errorConditionFormula>
+    <errorMessage>If Selected Pharmacy is Accredo then Payment Method must be Accredo Manual Invoicing or  Credit Card.  If Selected Pharmacy is Other then Payment Method cannot be Accredo Manual Invoicing.</errorMessage>
+</ValidationRule>

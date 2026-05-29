@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Deactivate Members">
+        <div if:true={showSpinner}>
+            <lightning-spinner alternative-text="Loading..." variant="brand">
+            </lightning-spinner>
+        </div>
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_6-of-12">
+                    <lightning-input value={accName} type="text" disabled label="Account Name"></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-large-size_12-of-12 slds-p-top_small">
+                    <span>This process will deactivate all members associated with this client. Press Deactivate at the bottom to deactivate members.
+                    </span>
+                    <span if:true={showWarning}> All prescribed drug enrollment statuses will be updated to “Not Eligible” when using the Deactivate Members button.</span>
+                </div>
+            </div>
+        </div>
+        <div>
+            <lightning-button class="slds-p-bottom_medium slds-p-right_medium slds-float_right" label="Deactivate" onclick={handleDeactivate} variant="destructive"></lightning-button>
+            <lightning-button class="slds-p-bottom_medium slds-p-right_medium slds-float_right" label="Cancel" onclick={handleCancel}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

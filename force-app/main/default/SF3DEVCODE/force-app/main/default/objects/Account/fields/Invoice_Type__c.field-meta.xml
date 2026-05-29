@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Type__c</fullName>
+    <label>Invoice Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Carrier A</fullName>
+                <default>false</default>
+                <label>Carrier A</label>
+            </value>
+            <value>
+                <fullName>Carrier B</fullName>
+                <default>false</default>
+                <label>Carrier B</label>
+            </value>
+            <value>
+                <fullName>Carrier C</fullName>
+                <default>false</default>
+                <label>Carrier C</label>
+            </value>
+            <value>
+                <fullName>Direct A</fullName>
+                <default>false</default>
+                <label>Direct A</label>
+            </value>
+            <value>
+                <fullName>Direct B</fullName>
+                <default>false</default>
+                <label>Direct B</label>
+            </value>
+            <value>
+                <fullName>Direct C</fullName>
+                <default>false</default>
+                <label>Direct C</label>
+            </value>
+            <value>
+                <fullName>Direct Cigna-ESI</fullName>
+                <default>false</default>
+                <label>Direct Cigna-ESI</label>
+            </value>
+            <value>
+                <fullName>Direct D</fullName>
+                <default>false</default>
+                <label>Direct D</label>
+            </value>
+            <value>
+                <fullName>Direct E</fullName>
+                <default>false</default>
+                <label>Direct E</label>
+            </value>
+            <value>
+                <fullName>Direct EMI</fullName>
+                <default>false</default>
+                <label>Direct EMI</label>
+            </value>
+            <value>
+                <fullName>Direct ESI</fullName>
+                <default>false</default>
+                <label>Direct ESI</label>
+            </value>
+            <value>
+                <fullName>Direct F</fullName>
+                <default>false</default>
+                <label>Direct F</label>
+            </value>
+            <value>
+                <fullName>Direct G</fullName>
+                <default>false</default>
+                <label>Direct G</label>
+            </value>
+            <value>
+                <fullName>Direct H</fullName>
+                <default>false</default>
+                <label>Direct H</label>
+            </value>
+            <value>
+                <fullName>Direct MRHIF</fullName>
+                <default>false</default>
+                <label>Direct MRHIF</label>
+            </value>
+            <value>
+                <fullName>Direct NYL</fullName>
+                <default>false</default>
+                <label>Direct NYL</label>
+            </value>
+            <value>
+                <fullName>Direct REEP</fullName>
+                <default>false</default>
+                <label>Direct REEP</label>
+            </value>
+            <value>
+                <fullName>Joinder A</fullName>
+                <default>false</default>
+                <label>Joinder A</label>
+            </value>
+            <value>
+                <fullName>Joinder B</fullName>
+                <default>false</default>
+                <label>Joinder B</label>
+            </value>
+            <value>
+                <fullName>Joinder C</fullName>
+                <default>false</default>
+                <label>Joinder C</label>
+            </value>
+            <value>
+                <fullName>Joinder D</fullName>
+                <default>false</default>
+                <label>Joinder D</label>
+            </value>
+            <value>
+                <fullName>SaveonSP Advantage</fullName>
+                <default>false</default>
+                <label>SaveonSP Advantage</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

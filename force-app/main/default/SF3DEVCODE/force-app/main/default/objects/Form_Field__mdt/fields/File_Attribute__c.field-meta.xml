@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>File_Attribute__c</fullName>
+    <description>Hold the string value of the field on the ContentVersion object that should be set when files are uploaded</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>The hidden value to attach to the file to retrieve it for the specified form.  Should match the Form Name</inlineHelpText>
+    <label>File Attribute</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,12 @@
+<template>
+    <lightning-card>
+        <c-search-member-benefit oncampaignselected={handleCampaignSelection}></c-search-member-benefit>
+
+        <template if:true={resolvedCampaignId}>
+            <c-search-contact-component 
+                campaign-id={resolvedCampaignId} 
+                benefit-id={benefitId}>
+            </c-search-contact-component>
+        </template>
+    </lightning-card>
+</template>

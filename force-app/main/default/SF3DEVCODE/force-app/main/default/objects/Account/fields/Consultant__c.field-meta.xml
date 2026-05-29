@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consultant__c</fullName>
+    <label>Consultant</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Actuarial Consultant Services</fullName>
+                <default>false</default>
+                <label>Actuarial Consultant Services</label>
+            </value>
+            <value>
+                <fullName>Alliant</fullName>
+                <default>false</default>
+                <label>Alliant</label>
+            </value>
+            <value>
+                <fullName>Aon</fullName>
+                <default>false</default>
+                <label>Aon</label>
+            </value>
+            <value>
+                <fullName>ARMSRx, Inc</fullName>
+                <default>false</default>
+                <label>ARMSRx, Inc</label>
+            </value>
+            <value>
+                <fullName>Assured Partners</fullName>
+                <default>false</default>
+                <label>Assured Partners</label>
+            </value>
+            <value>
+                <fullName>Boston Benefit Partners</fullName>
+                <default>false</default>
+                <label>Boston Benefit Partners</label>
+            </value>
+            <value>
+                <fullName>Conner Strong</fullName>
+                <default>false</default>
+                <label>Conner Strong</label>
+            </value>
+            <value>
+                <fullName>ELMCRx</fullName>
+                <default>false</default>
+                <label>ELMCRx</label>
+            </value>
+            <value>
+                <fullName>EPIC</fullName>
+                <default>false</default>
+                <label>EPIC</label>
+            </value>
+            <value>
+                <fullName>Gallagher</fullName>
+                <default>false</default>
+                <label>Gallagher</label>
+            </value>
+            <value>
+                <fullName>Hayes Corporation</fullName>
+                <default>false</default>
+                <label>Hayes Corporation</label>
+            </value>
+            <value>
+                <fullName>Health Strategy</fullName>
+                <default>false</default>
+                <label>Health Strategy</label>
+            </value>
+            <value>
+                <fullName>Innovative Strategies</fullName>
+                <default>false</default>
+                <label>Innovative Strategies</label>
+            </value>
+            <value>
+                <fullName>J. W. Terrill</fullName>
+                <default>false</default>
+                <label>J. W. Terrill</label>
+            </value>
+            <value>
+                <fullName>Kelly Benefit Strategies</fullName>
+                <default>false</default>
+                <label>Kelly Benefit Strategies</label>
+            </value>
+            <value>
+                <fullName>Lockton</fullName>
+                <default>false</default>
+                <label>Lockton</label>
+            </value>
+            <value>
+                <fullName>Mercer</fullName>
+                <default>false</default>
+                <label>Mercer</label>
+            </value>
+            <value>
+                <fullName>Rose &amp; Kiernan, Inc.</fullName>
+                <default>false</default>
+                <label>Rose &amp; Kiernan, Inc.</label>
+            </value>
+            <value>
+                <fullName>SBG</fullName>
+                <default>false</default>
+                <label>SBG</label>
+            </value>
+            <value>
+                <fullName>Scott Insurance</fullName>
+                <default>false</default>
+                <label>Scott Insurance</label>
+            </value>
+            <value>
+                <fullName>Segal</fullName>
+                <default>false</default>
+                <label>Segal</label>
+            </value>
+            <value>
+                <fullName>Sequoia</fullName>
+                <default>false</default>
+                <label>Sequoia</label>
+            </value>
+            <value>
+                <fullName>Silberstein Insurance Group</fullName>
+                <default>false</default>
+                <label>Silberstein Insurance Group</label>
+            </value>
+            <value>
+                <fullName>Stoudt</fullName>
+                <default>false</default>
+                <label>Stoudt</label>
+            </value>
+            <value>
+                <fullName>Strateben, Inc</fullName>
+                <default>false</default>
+                <label>Strateben, Inc</label>
+            </value>
+            <value>
+                <fullName>The Ashley Group</fullName>
+                <default>false</default>
+                <label>The Ashley Group</label>
+            </value>
+            <value>
+                <fullName>Trion</fullName>
+                <default>false</default>
+                <label>Trion</label>
+            </value>
+            <value>
+                <fullName>USI</fullName>
+                <default>false</default>
+                <label>USI</label>
+            </value>
+            <value>
+                <fullName>Willis Towers Watson</fullName>
+                <default>false</default>
+                <label>Willis Towers Watson</label>
+            </value>
+            <value>
+                <fullName>NFP</fullName>
+                <default>false</default>
+                <label>NFP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

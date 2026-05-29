@@ -1,0 +1,107 @@
+<template>
+    <article class="slds-card" style="border:none">
+        <div class="slds-card__header slds-grid slds-border_bottom" style="padding-bottom: 1%">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:user" alternative-text="New User Registration" title="New User Registration"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-text-heading_large">
+                        <span>New User Registration</span>
+                    </h2>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner slds-grid slds-wrap">
+            <template if:true={startLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+            <template if:false={isRegCodeConfirmed}>
+                <div class="slds-col slds-size_1-of-1" style="padding-bottom: 1%">
+                    Welcome to the registration page for the SaveOn SP Member Community.  In order to proceed, you need the registration code
+                    which should have been sent to you in the mail.  If you are registering on behalf of someone else, the code would have been sent
+                    to their address.
+                </div>
+                <div class="slds-col slds-size_1-of-1" style="padding-bottom: 1%">
+                    Enter your code below, along with your first and last name (or the registrant's first and last name if acting on behalf of) to validate your information and continue.
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 rightSpace">
+                    <lightning-input type="text" label="Registration Code" value={providedRegCode}
+                    onchange={setRegCode}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 rightSpace">
+                    <lightning-input type="text" label="First Name" value={contRecord.FirstName}
+                    onchange={setFirstName}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 rightSpace">
+                    <lightning-input type="text" label="Last Name" value={contRecord.LastName}
+                    onchange={setLastName}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1" if:true={regCodeNotConfirmed} style="padding-top: 1%">
+                    <i>Sorry, we could not validate the information that you provided.  Please double check and try again.  If you still encounter an issue, please
+                    contact a support team member at 1-800-XXX-XXXX.</i>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace" style="padding-top: 1%" >
+                    <lightning-button variant="neutral" label="Cancel Changes" title="Cancel changes" onclick={doCancel} style="padding-right: 1%"></lightning-button>
+                    <template if:true={confEnabled}>
+                        <lightning-button variant="brand" label="Confirm Registration Code" title="Confirm Registration Code" 
+                        onclick={doCodeConfirmation}></lightning-button>
+                    </template>
+                    <template if:false={confEnabled}>
+                        <lightning-button variant="brand" label="Confirm Registration Code" title="Confirm Registration Code" 
+                        disabled></lightning-button>
+                    </template>
+                </div>
+                
+            </template>
+            <template if:false={isRegistered}>
+                <template if:true={isRegCodeConfirmed}>
+                    <div class="slds-col slds-size_1-of-1" style="padding-bottom: 1%">
+                        Congratulations! Your registration code has been validated.  We need just a few more pieces of information to setup your new login.  Please review and
+                        complete the information below to continue.
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                        <lightning-input type="email" label="Email" value={contRecord.Email}
+                        onchange={setEmail}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                        <lightning-input type="phone" label="Phone" value={contRecord.Phone}
+                        onchange={setPhone}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                        <lightning-input type="phone" label="Mobile" value={contRecord.MobilePhone}
+                        onchange={setMobilePhone}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace"></div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input-address
+                            address-label="Address"
+                            street-label="Street"
+                            city-label="City"
+                            country-label="Country"
+                            province-label="State"
+                            postal-code-label="Postal Code"
+                            street={contRecord.MailingStreet}
+                            city={contRecord.MailingCity}
+                            country={contRecord.MailingCountry}
+                            province={contRecord.MailingState}
+                            postal-code={contRecord.MailingPostalCode}
+                            country-options={getCountryOptions}
+                            province-options={getProvinceOptions}
+                            onchange={setAddress} ></lightning-input-address>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1" style="padding-top: 1%" >
+                        <lightning-button variant="neutral" label="Cancel Changes" title="Cancel changes" onclick={doCancel} style="padding-right: 1%"></lightning-button>
+                        <lightning-button variant="brand" label="Complete Registration" title="Complete Registration" onclick={confirmContactFields} disabled={isLoading}></lightning-button>
+                    </div>
+                </template>
+            </template>
+            <template if:true={isRegistered}>
+                <div class="slds-col slds-size_1-of-1">
+                    Congratulations! Your registration was successful.  You should receive an email shortly with a confirmation link to set your password and login.
+                    If you do not see the email, please check your spam folder.
+                </div>
+            </template>
+        </div>
+    </article>
+</template>

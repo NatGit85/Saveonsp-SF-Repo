@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Case Update Template</label>
+    <protected>false</protected>
+    <values>
+        <field>Field_Mappings__c</field>
+        <value xsi:type="xsd:string">{
+&quot;CaseID&quot;: &quot;id&quot;,
+&quot;CDLClaimID&quot;: &quot;CDL_Claim__c&quot;,
+&quot;Payment Method&quot;: &quot;Payment_Method__c&quot;,
+&quot;ApprovedAmount&quot;: &quot;Approved_Amount__c&quot;,
+&quot;DenialReason&quot;: &quot;Denial_Reason__c&quot;,
+&quot;OtherDenialReason&quot;: &quot;Other_Denial_Reason__c&quot;,
+&quot;SaveOnSPInstructionsforPharmacy&quot;: &quot;SaveOnSP_Instructions_for_Pharmacy__c&quot;,
+&quot;AutoDecisionNotes&quot;: &quot;Auto-Decision_Notes__c&quot;,
+&quot;CaseOwner&quot;: &quot;Owner_ID__c&quot;,
+&quot;PendingInternalReason&quot;: &quot;Pending_Internal_Reason__c&quot;,
+&quot;PharmacyStatusActionTaken&quot;: &quot;Pharmacy_Status_Action_Taken__c&quot;, 
+&quot;AutoDecisioningNotes&quot;: &quot;Auto_Decisioning_Notes__c&quot;,
+&quot;CloseReason&quot;: &quot;Close_Reason__c&quot;,
+&quot;PharmacyStatus&quot;: &quot;Pharmacy_Status__c&quot;,
+&quot;PaymentStatus&quot;: &quot;Payment_Status__c&quot;,
+&quot;Comments&quot;: &quot;Comments__c&quot;, 
+&quot;Status&quot;: &quot;Status__c&quot;
+}</value>
+    </values>
+    <values>
+        <field>SObject_Name__c</field>
+        <value xsi:type="xsd:string">Case</value>
+    </values>
+    <values>
+        <field>Template_Name__c</field>
+        <value xsi:type="xsd:string">Case Update Template</value>
+    </values>
+</CustomMetadata>

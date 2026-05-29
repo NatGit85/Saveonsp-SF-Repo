@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllContacts</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>CONTACT.PHONE4</columns>
+    <columns>CONTACT.PHONE3</columns>
+    <columns>Patient_Status__c</columns>
+    <columns>Call_Campaign__c</columns>
+    <columns>Call_Campaign_Status__c</columns>
+    <columns>LexisNexis__c</columns>
+    <columns>Member_Go_Live_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CONTACT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contact.Member</value>
+    </filters>
+    <filters>
+        <field>Call_Campaign_Status__c</field>
+        <operation>equals</operation>
+        <value>1st Call Completed</value>
+    </filters>
+    <filters>
+        <field>Call_Campaign__c</field>
+        <operation>equals</operation>
+        <value>WIP</value>
+    </filters>
+    <label>All Members in WIP w/ 1st Call Completed</label>
+</ListView>

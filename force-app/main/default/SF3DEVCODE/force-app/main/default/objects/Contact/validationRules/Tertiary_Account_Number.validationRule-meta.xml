@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tertiary_Account_Number</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(Tertiary_Debit_Card_Number__c)),
+LEN(Tertiary_Debit_Card_Number__c) &lt; 16
+)</errorConditionFormula>
+    <errorDisplayField>Tertiary_Debit_Card_Number__c</errorDisplayField>
+    <errorMessage>Please enter a complete Tertiary Debit Card Number</errorMessage>
+</ValidationRule>

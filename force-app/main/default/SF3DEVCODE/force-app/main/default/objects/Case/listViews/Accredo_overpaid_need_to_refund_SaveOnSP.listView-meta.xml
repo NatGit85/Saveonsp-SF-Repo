@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Accredo_overpaid_need_to_refund_SaveOnSP</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Pharmacy_User__c</columns>
+    <columns>NAME</columns>
+    <columns>Date_of_Service__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Pharmacy_Status__c</columns>
+    <columns>Requested_Amount__c</columns>
+    <columns>Drug_Name__c</columns>
+    <columns>Last_Case_Comment_Aging__c</columns>
+    <columns>Last_Case_Comment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Phone-Accredo,Phone-Member,Portal,Data Load,Email-billing@saveonsp.com</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Overbilled Refund Requested</value>
+    </filters>
+    <filters>
+        <field>Visible_in_Pharmacy_Portal__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Pharmacy_User__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>Member_Benefit__c</field>
+        <operation>notContain</operation>
+        <value>Adapt</value>
+    </filters>
+    <label>Accredo overpaid need to refund SaveOnSP</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+        <portalRoleAndSubordinates>AccredoHealthGroupPartnerUser</portalRoleAndSubordinates>
+    </sharedTo>
+</ListView>

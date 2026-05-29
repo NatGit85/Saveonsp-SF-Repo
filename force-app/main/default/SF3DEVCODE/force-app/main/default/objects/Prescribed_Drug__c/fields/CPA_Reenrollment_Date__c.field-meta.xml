@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPA_Reenrollment_Date__c</fullName>
+    <description>Used to easily identify the reenrollment date needed to reenroll for copay assistance</description>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Date the member needs to reenroll in copay assistance</inlineHelpText>
+    <label>CPA Reenrollment Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

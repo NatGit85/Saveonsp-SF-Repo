@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_drug_and_date_of_service</fullName>
+    <active>true</active>
+    <description>It the payment status is set, then require the drug and date of service fields.</description>
+    <errorConditionFormula>!ispickval(Payment_Status__c,&apos;&apos;) &amp;&amp;
+(isblank(Drug__c) ||
+isblank(Date_of_Service__c))</errorConditionFormula>
+    <errorMessage>Drug and Date of Service cannot be blank when setting Payment Status.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Fifth_Call_Ready_Status</name>
+        <label>Assign Fifth Call Ready Status</label>
+        <locationX>308</locationX>
+        <locationY>288</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Onboarding_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>5th Call Ready</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Member_Record</targetReference>
+        </connector>
+    </assignments>
+    <environments>Default</environments>
+    <interviewLabel>Contact: Onboarding Status Time Based Automation (Fifth Call Ready) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact: Onboarding Status Time Based Automation (Fifth Call Ready)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Member_Record</name>
+        <label>Update Member Record</label>
+        <locationX>308</locationX>
+        <locationY>408</locationY>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>ispickval({!$Record.zdelOnboarding_Status__c},&apos;4th Call Completed&apos;) &amp;&amp;
+{!$Record.zdelOnboarding_Status_Next_Date__c} &gt; now()</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>Call_Completed</name>
+            <connector>
+                <targetReference>Assign_Fifth_Call_Ready_Status</targetReference>
+            </connector>
+            <label>Call Completed</label>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <recordField>zdelOnboarding_Status_Next_Date__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

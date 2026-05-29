@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelBilling_Call_Reasons__c</fullName>
+    <label>zdelBilling Call Reasons</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Call_Reason__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Exhausted Funds</fullName>
+                <default>false</default>
+                <label>Exhausted Funds</label>
+            </value>
+            <value>
+                <fullName>Personally Charged</fullName>
+                <default>false</default>
+                <label>Personally Charged</label>
+            </value>
+            <value>
+                <fullName>Outstanding Balance</fullName>
+                <default>false</default>
+                <label>Outstanding Balance</label>
+            </value>
+            <value>
+                <fullName>Billing Escalation - Billing Related</fullName>
+                <default>false</default>
+                <label>Billing Escalation - Billing Related</label>
+            </value>
+            <value>
+                <fullName>Billing Escalation -Client Related</fullName>
+                <default>false</default>
+                <label>Billing Escalation -Client Related</label>
+            </value>
+            <value>
+                <fullName>Billing Escalation - Patient Related</fullName>
+                <default>false</default>
+                <label>Billing Escalation - Patient Related</label>
+            </value>
+            <value>
+                <fullName>Billing Escalation - Pharmacy Related</fullName>
+                <default>false</default>
+                <label>Billing Escalation - Pharmacy Related</label>
+            </value>
+            <value>
+                <fullName>Billing - Other</fullName>
+                <default>false</default>
+                <label>Billing - Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Exhausted Funds</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Personally Charged</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Outstanding Balance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Billing Escalation - Billing Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Billing Escalation -Client Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Billing Escalation - Patient Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Billing Escalation - Pharmacy Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Billing - Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Reason_Required</fullName>
+    <active>false</active>
+    <description>This was Bob Laing&apos;s UserID from SF1</description>
+    <errorConditionFormula>AND( $User.Id &lt;&gt; &quot;005f4000002sF6o&quot;,
+ OR(Subject = &quot;Call&quot;,Subject = &quot;Other&quot;),
+ ISPICKVAL(Call_Reason__c ,&quot;&quot;))</errorConditionFormula>
+    <errorDisplayField>Call_Reason__c</errorDisplayField>
+    <errorMessage>Call Reason is required.</errorMessage>
+</ValidationRule>

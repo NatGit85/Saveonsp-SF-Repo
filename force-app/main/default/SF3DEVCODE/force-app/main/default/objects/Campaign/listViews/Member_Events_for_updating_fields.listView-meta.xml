@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Member_Events_for_updating_fields</fullName>
+    <columns>CAMPAIGN.NAME</columns>
+    <columns>ME_Onboarding_Status__c</columns>
+    <columns>CAMPAIGN.CAMPAIGN_TYPE</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>Letter_Template_Approved__c</columns>
+    <columns>Letter_1_Mailing_List_Created__c</columns>
+    <columns>CAMPAIGN.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CAMPAIGN.CAMPAIGN_TYPE</field>
+        <operation>equals</operation>
+        <value>New Live</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Go Live</value>
+    </filters>
+    <filters>
+        <field>Letter_Template_Approved__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CAMPAIGN.CREATED_DATE</field>
+        <operation>equals</operation>
+        <value>11/25/2025 12:00 AM</value>
+    </filters>
+    <label>Member Events for Updating Fields</label>
+</ListView>

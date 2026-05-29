@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Lives_Letter_Printed_Mailed_by__c</fullName>
+    <label>New Lives Letter Printed/Mailed by</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Compu-Mail</fullName>
+                <default>false</default>
+                <label>Compu-Mail</label>
+            </value>
+            <value>
+                <fullName>In-House</fullName>
+                <default>false</default>
+                <label>In-House</label>
+            </value>
+            <value>
+                <fullName>Hold Until Further Notice</fullName>
+                <default>false</default>
+                <label>Hold Until Further Notice</label>
+            </value>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+            <value>
+                <fullName>Do Not Send</fullName>
+                <default>false</default>
+                <label>Do Not Send</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

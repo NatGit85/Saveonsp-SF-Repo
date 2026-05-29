@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Denial_Reason_Other_Required</fullName>
+    <active>true</active>
+    <description>When Denial Reason is set to &quot;Other&quot; a user must populate the Other Denial Reason field.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Denial_Reason__c , &quot;Other&quot;), 
+    ISBLANK(Other_Denial_Reason__c ),
+$User.Bypass_Validation_Rules__c= FALSE
+)</errorConditionFormula>
+    <errorDisplayField>Other_Denial_Reason__c</errorDisplayField>
+    <errorMessage>Please fill out the Other Denial Reason text field when Denial Reason is &quot;Other.&quot;</errorMessage>
+</ValidationRule>

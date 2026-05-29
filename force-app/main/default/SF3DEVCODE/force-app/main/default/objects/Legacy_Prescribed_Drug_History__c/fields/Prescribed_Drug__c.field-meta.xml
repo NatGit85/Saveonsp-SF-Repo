@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prescribed_Drug__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Prescribed Drug</label>
+    <referenceTo>Prescribed_Drug__c</referenceTo>
+    <relationshipLabel>Legacy Prescribed Drug History</relationshipLabel>
+    <relationshipName>Legacy_Prescribed_Drug_History</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

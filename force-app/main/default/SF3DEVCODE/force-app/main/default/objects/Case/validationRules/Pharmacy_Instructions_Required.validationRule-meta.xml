@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_Instructions_Required</fullName>
+    <active>false</active>
+    <description>When the Case Status is updated to &quot;Pending-Pharmacy,&quot; the field, &quot;SaveonSP Instructions to Accredo&quot; must be populated.</description>
+    <errorConditionFormula>AND( 
+    ISPICKVAL(Status,&quot;Pending-Pharmacy&quot;), 
+    LEN(SaveOnSP_Instructions_for_Pharmacy__c)=0,
+    $User.Bypass_Validation_Rules__c =FALSE
+  )</errorConditionFormula>
+    <errorDisplayField>SaveOnSP_Instructions_for_Pharmacy__c</errorDisplayField>
+    <errorMessage>You must populate &quot;SaveonSP Instructions to Pharmacy&quot; before the Case Status is changed to &quot;Pending-Pharmacy.&quot;</errorMessage>
+</ValidationRule>

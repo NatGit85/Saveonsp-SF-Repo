@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exempt_Files__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This checkbox can be used to indicate that files are not required to submit when the specified field (in Field API Name) is filled in.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>This checkbox can be used to indicate that files are not required to submit when the specified field (in Field API Name) is filled in.</inlineHelpText>
+    <label>Exempt Files</label>
+    <type>Checkbox</type>
+</CustomField>

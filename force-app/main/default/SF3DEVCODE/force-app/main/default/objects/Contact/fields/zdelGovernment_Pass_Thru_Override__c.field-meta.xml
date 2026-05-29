@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelGovernment_Pass_Thru_Override__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Client requested at the patient account level, as a checkbox only, no logic.</description>
+    <label>zdelGovernment/Pass-Thru Override</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,100 @@
+<template>
+    <div class="slds-grid slds-wrap" style="border-radius: 0.25rem; border: 1px solid #dddbda">
+        <div class="slds-col slds-size_1-of-1 slds-grid slds-grid_align-spread slds-p-around_xx-small" style="background-color: rgb(243,242,242);">
+            <div class="slds-col">
+                <h3 class="slds-text-heading_medium">
+                    <lightning-icon icon-name="custom:custom18" size="small"></lightning-icon>
+                    &nbsp;Prescribed Drugs
+                </h3>
+            </div>
+            <div class="slds-col slds-grid slds-grid_vertical-align-center">
+                <template if:true={activeStatusMessage}>
+                    <span class="slds-text-color_error slds-m-right_small slds-text-title_bold">
+                        {activeStatusMessage}
+                    </span>
+                </template>
+
+                <lightning-button label="Add New" variant="neutral" onclick={addRow} disabled={disableNew}></lightning-button>
+            </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1">
+            <div if:true={tableSaving}>
+                <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+            </div>
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Drug Name">Drug Name</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Client Drug Status">Client Drug Status</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Enrollment Status">Enrollment Status</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Copay Enrollment Date">Copay Enrollment Date</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Action"></div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={tableRows} for:item="row" for:index="rowindex">
+                        <tr key={row.localIndex} class="slds-class-hint-parent" >
+                            <td data-label="Drug Name" >
+                                <div class="slds-truncate">
+                                    <div class="slds-grid slds-wrap" role="none" if:true={row.hasRecordId}>
+                                        <div class="slds-size_1-of-6">
+                                            <lightning-icon icon-name="custom:custom12" size="x-small"></lightning-icon>
+                                        </div>
+                                        <div class="slds-col slds-size_4-of-6">
+                                            <lightning-formatted-text class="slds-combobox__input slds-combobox__input-value" value={row.drugRecord.Drug__r.Name}></lightning-formatted-text>
+                                        </div>
+                                        <div class="slds-size_1-of-6">
+                                        </div>
+                                    </div>
+                                    <template if:false={tableRefresh}>
+                                        <c-type-ahead-search object-api-name="Drug__c" field-name="Name" icon-name="custom:custom12" sub-text-field="Sign_up_Method__c"
+                                            onupdateinput={handleSearchResult} onclearinput={handleClearSearchResult} search-option="NAME" omit-ids={existingDrugIds}
+                                            row-index={rowindex} selected-result={row.selectedResult} result-selected={row.hasSelected}
+                                            if:false={row.hasRecordId} placeholder-text="Enter drug name"></c-type-ahead-search>
+                                    </template>
+                                </div>
+                            </td>
+                            <td data-label="Formulary Status" >
+                                <div class="slds-truncate">
+                                    <lightning-formatted-text value={row.formularyStatus}></lightning-formatted-text>
+                                </div>
+                            </td>
+                            <td data-label="Enrollment Status" >
+                                <div class="slds-truncate">
+                                    <lightning-formatted-text value={row.drugRecord.Enrollment_Status__c}></lightning-formatted-text>
+                                </div>
+                            </td>
+                            <td data-label="Copay Enrollment Date" >
+                                <div class="slds-truncate">
+                                    <lightning-formatted-date-time value={row.drugRecord.Copay_Enrollment_Date__c} year="numeric" month="short" day="2-digit" time-zone="UTC"></lightning-formatted-date-time>
+                                </div>
+                            </td>
+                            <td data-label="Action" >
+                                <div class="slds-grid slds-wrap">
+                                    <lightning-button label="Go to Prescription" variant="brand" if:true={row.hasRecordId} data-rx-id={row.drugRecord.Id} onclick={openPrescribedDrug}></lightning-button>
+                                    <lightning-button label="Save Row" class="slds-m-right_x-small slds-m-bottom_x-small" if:true={row.hasSelected} variant="brand" data-index={rowindex} onclick={saveTableRow} disabled={tableSaving}></lightning-button>
+                                    <lightning-button label="Remove Row" variant="destructive" data-index={rowindex} onclick={removeTableRow} if:false={row.hasRecordId}></lightning-button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-grid slds-grid_align-end slds-p-around_xx-small">
+            <div class="slds-col slds-p-around_xx-small">
+                <lightning-button label="Cancel Changes" variant="neutral" disabled={allRowsCommitted} onclick={getPrescribedDrugs}></lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

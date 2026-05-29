@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Method__c</fullName>
+    <description>Included in NetSuite Integration</description>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>2 Payment Method</fullName>
+                <default>false</default>
+                <label>2 Payment Method</label>
+            </value>
+            <value>
+                <fullName>Copay ID Card</fullName>
+                <default>false</default>
+                <label>Copay ID Card</label>
+            </value>
+            <value>
+                <fullName>Copay ID Card &amp; Credit Card Varies</fullName>
+                <default>false</default>
+                <label>Copay ID Card &amp; Credit Card Varies</label>
+            </value>
+            <value>
+                <fullName>Copay ID Card &amp; Debit Card Varies (VCC Varies)</fullName>
+                <default>false</default>
+                <label>Copay ID Card &amp; Debit Card Varies (VCC Varies)</label>
+            </value>
+            <value>
+                <fullName>Debit Card</fullName>
+                <default>false</default>
+                <label>Debit Card</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Reimbursement</fullName>
+                <default>false</default>
+                <label>Reimbursement</label>
+            </value>
+            <value>
+                <fullName>Universal Copay Card</fullName>
+                <default>false</default>
+                <label>Universal Copay Card</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

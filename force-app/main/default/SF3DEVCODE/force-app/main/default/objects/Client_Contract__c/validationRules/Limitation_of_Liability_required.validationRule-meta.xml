@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Limitation_of_Liability_required</fullName>
+    <active>true</active>
+    <description>Either the limitation of liability amount or comment must be populated</description>
+    <errorConditionFormula>isblank( Limitation_of_Liability_Amount__c) &amp;&amp;
+isblank(  Limitation_of_Liability_Comment__c )</errorConditionFormula>
+    <errorMessage>You must enter either the Limitation of Liability Amount or a Limitation of Liability comment.</errorMessage>
+</ValidationRule>

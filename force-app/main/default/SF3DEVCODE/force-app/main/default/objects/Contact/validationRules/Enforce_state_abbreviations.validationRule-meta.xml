@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enforce_state_abbreviations</fullName>
+    <active>true</active>
+    <description>Member mailing addresses must include a valid state or province abbreviation code</description>
+    <errorConditionFormula>/* If the mailing street is not blank and the mailing state is
+   blank, then ensure the mailing state matches the list of
+   abbreviation codes.
+*/
+(isnew() || ischanged(MailingStreet) || ischanged(MailingCity)
+ || ischanged(MailingState) || ischanged(MailingPostalCode)
+) &amp;&amp;
+!isblank(MailingCity) &amp;&amp;
+(isblank(MailingState) ||
+NOT(
+CONTAINS(&quot;AA:AE:AP:AL:AK:AZ:AR:CA:CO:CT:DE:DC:FL:GA:GU:HI:ID:&quot; &amp;
+&quot;IL:IN:IA:KS:KY:LA:ME:MD:MA:MI:MN:MS:MO:MT:NE:NV:NH:&quot; &amp;
+&quot;NJ:NM:NY:NC:ND:OH:OK:OR:PA:RI:SC:SD:TN:TX:UT:VT:VA:&quot; &amp;
+&quot;WA:WV:WI:WY:AB:BC:MB:NB:NL:NS:NT:NU:ON:PE:QC:SK:YT:VI:PR&quot; &amp;
+&quot;AS:FM:MP:NF:PW&quot;, MailingState )
+))</errorConditionFormula>
+    <errorDisplayField>MailingState</errorDisplayField>
+    <errorMessage>You must enter a valid 2 character state or province code.  Valid Codes are:  
+AA:AE:AP:AL:AK:AZ:AR:CA:CO:CT:DE:DC:FL:GA:GU:HI:ID:IL:IN:IA:KS:KY:LA:ME:MD:MA:MI:MN:MS:MO:MT:NE:NV:NH:NJ:NM:NY:NC:ND:OH:OK:OR:PA::VI:PR
+RI:SC:SD:TN:TX:UT:VT:VA:WA:WV:WI:WY</errorMessage>
+</ValidationRule>

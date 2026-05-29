@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consortium__c</fullName>
+    <description>Included in NetSuite integration.</description>
+    <label>Coalition</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Alliant</fullName>
+                <default>false</default>
+                <label>Alliant</label>
+            </value>
+            <value>
+                <fullName>Alluma</fullName>
+                <default>false</default>
+                <label>Alluma</label>
+            </value>
+            <value>
+                <fullName>ARxC_(Aon)</fullName>
+                <default>false</default>
+                <label>ARxC (Aon)</label>
+            </value>
+            <value>
+                <fullName>Berkshire Hathaway</fullName>
+                <default>false</default>
+                <label>Berkshire Hathaway</label>
+            </value>
+            <value>
+                <fullName>Church Benefits Association (CBA)</fullName>
+                <default>false</default>
+                <label>Church Benefits Association (CBA)</label>
+            </value>
+            <value>
+                <fullName>Collective Health</fullName>
+                <default>false</default>
+                <label>Collective Health</label>
+            </value>
+            <value>
+                <fullName>Confidio Optimize Direct</fullName>
+                <default>false</default>
+                <label>Confidio Optimize Direct</label>
+            </value>
+            <value>
+                <fullName>Conner Strong</fullName>
+                <default>false</default>
+                <label>Conner Strong</label>
+            </value>
+            <value>
+                <fullName>Delaware Valley Health Care Coalition</fullName>
+                <default>false</default>
+                <label>Delaware Valley Health Care Coalition</label>
+            </value>
+            <value>
+                <fullName>EIPPC</fullName>
+                <default>false</default>
+                <label>EIPPC</label>
+            </value>
+            <value>
+                <fullName>GPA (Gallagher)</fullName>
+                <default>false</default>
+                <label>GPA (Gallagher)</label>
+            </value>
+            <value>
+                <fullName>Group Wise</fullName>
+                <default>false</default>
+                <label>Group Wise</label>
+            </value>
+            <value>
+                <fullName>KPPC</fullName>
+                <default>false</default>
+                <label>KPPC</label>
+            </value>
+            <value>
+                <fullName>KYRX - Know Your Rx Coalition</fullName>
+                <default>false</default>
+                <label>KYRX - Know Your Rx Coalition</label>
+            </value>
+            <value>
+                <fullName>LaboreRx</fullName>
+                <default>false</default>
+                <label>LaboreRx</label>
+            </value>
+            <value>
+                <fullName>Lehigh Valley Business Coalition on Healthcare</fullName>
+                <default>false</default>
+                <label>Lehigh Valley Business Coalition on Healthcare</label>
+            </value>
+            <value>
+                <fullName>Level Care I</fullName>
+                <default>false</default>
+                <label>Level Care I</label>
+            </value>
+            <value>
+                <fullName>Level Care II</fullName>
+                <default>false</default>
+                <label>Level Care II</label>
+            </value>
+            <value>
+                <fullName>LevelCare LLC</fullName>
+                <default>false</default>
+                <label>LevelCare LLC</label>
+            </value>
+            <value>
+                <fullName>MMA (Trion)</fullName>
+                <default>false</default>
+                <label>MMA (Trion)</label>
+            </value>
+            <value>
+                <fullName>NDPC - National Drug Purchasing Coalition (Cambridge)</fullName>
+                <default>false</default>
+                <label>NDPC - National Drug Purchasing Coalition (Cambridge)</label>
+            </value>
+            <value>
+                <fullName>New York Labor Healthcare Alliance</fullName>
+                <default>false</default>
+                <label>New York Labor Healthcare Alliance</label>
+            </value>
+            <value>
+                <fullName>NFP Rx Solutions</fullName>
+                <default>false</default>
+                <label>NFP Rx Solutions</label>
+            </value>
+            <value>
+                <fullName>NJHA</fullName>
+                <default>false</default>
+                <label>NJHA</label>
+            </value>
+            <value>
+                <fullName>NPDC - National Prescription Drug Coalition (Aon)</fullName>
+                <default>false</default>
+                <label>NPDC - National Prescription Drug Coalition (Aon)</label>
+            </value>
+            <value>
+                <fullName>PBMC (Mercer)</fullName>
+                <default>false</default>
+                <label>PBMC (Mercer)</label>
+            </value>
+            <value>
+                <fullName>Quest</fullName>
+                <default>false</default>
+                <label>Quest</label>
+            </value>
+            <value>
+                <fullName>RxC Advisory</fullName>
+                <default>false</default>
+                <label>RxC Advisory</label>
+            </value>
+            <value>
+                <fullName>RxOC</fullName>
+                <default>false</default>
+                <label>RxOC</label>
+            </value>
+            <value>
+                <fullName>RxOptions</fullName>
+                <default>false</default>
+                <label>RxOptions</label>
+            </value>
+            <value>
+                <fullName>SMART Pharmacy Coalition</fullName>
+                <default>false</default>
+                <label>SMART Pharmacy Coalition</label>
+            </value>
+            <value>
+                <fullName>STLBHC</fullName>
+                <default>false</default>
+                <label>STLBHC</label>
+            </value>
+            <value>
+                <fullName>TEC</fullName>
+                <default>false</default>
+                <label>TEC</label>
+            </value>
+            <value>
+                <fullName>Truveris</fullName>
+                <default>false</default>
+                <label>Truveris</label>
+            </value>
+            <value>
+                <fullName>WTWRx (WTW)</fullName>
+                <default>false</default>
+                <label>WTWRx (WTW)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

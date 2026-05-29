@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Group_Required_for_Client</fullName>
+    <active>false</active>
+    <description>At least one Client-Group record is required when Type = Client and Enrollment Level is Contract, Group, BTL or BPL.  Create a Client Group record before converting a prospect to a client.</description>
+    <errorConditionFormula>/* Groups/Contracts/BTL/BPL is required when Type = Client and Enrollment Level is Contract */
+
+
+AND(
+$User.Bypass_Validation_Rules__c = false,
+Client_Group_Count__c &lt; 1,
+(ISPICKVAL(zdelEnrollment_Level__c, &quot;Contract&quot;)|| 
+ISPICKVAL(zdelEnrollment_Level__c, &quot;Group&quot;)||
+ISPICKVAL(zdelEnrollment_Level__c, &quot;BTL&quot;)||
+ISPICKVAL(zdelEnrollment_Level__c, &quot;BPL&quot;))
+&amp;&amp;
+ISPICKVAL(Type,&quot;Client&quot;))</errorConditionFormula>
+    <errorMessage>At least one Client-Group record is required when Type = Client and Enrollment Level is Contract, BPL, BLT or Group.  Create a Client Group record before converting a prospect to a client.</errorMessage>
+</ValidationRule>

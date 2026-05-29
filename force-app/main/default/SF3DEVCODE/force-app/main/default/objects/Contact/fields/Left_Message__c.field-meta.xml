@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Left_Message__c</fullName>
+    <defaultValue>0</defaultValue>
+    <description>The stored proc is named:  ProcessCallCounterUpdates
+It runs daily at 12:01AM as step 6 of SQL Job named:  Daily Update Jobs</description>
+    <externalId>false</externalId>
+    <label>Left Message</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

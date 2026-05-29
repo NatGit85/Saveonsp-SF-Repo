@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Third_party_Consent_Form_Confirmation__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This form can be signed via the community or via emailing the form to SOSP. 02/06/24 - When this field is checked by the member in the portal the members Third-Party Consent Type field in the HIPAA Authorization Info section on the members contact record populated to “Verbal”</description>
+    <inlineHelpText>Indicates the user has signed the consent form.</inlineHelpText>
+    <label>Third-party Consent Form Confirmation</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

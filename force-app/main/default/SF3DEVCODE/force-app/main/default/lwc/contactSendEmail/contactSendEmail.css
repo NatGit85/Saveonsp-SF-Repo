@@ -1,0 +1,61 @@
+/* Prevent button label from wrapping into two lines on typical laptop widths */
+.nowrap-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+}
+
+/* Target lightning-button elements when the class is applied directly on the button,
+   and SLDS button markup when both classes exist on the same element.
+   This ensures the button doesn't impose a max-width that causes wrapping. */
+lightning-button.nowrap-label,
+.slds-button.nowrap-label,
+.nowrap-label.slds-button {
+  max-width: none;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* Target the internal SLDS button label if wrapping persists */
+lightning-button.nowrap-label .slds-button__label,
+.slds-button.nowrap-label .slds-button__label,
+.nowrap-label.slds-button .slds-button__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ensure the column inside the nowrap-container doesn't force the button to wrap due to min-width issues */
+.nowrap-container > .slds-col {
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+/* If container uses slds-wrap or other flex wrapping, stop shrink that may cause wrapping */
+.nowrap-container {
+  flex-wrap: nowrap;
+}
+
+/* Slightly reduce horizontal padding on medium viewports to keep single-line label */
+@media only screen and (max-width: 1024px) {
+  lightning-button.nowrap-label,
+  .slds-button.nowrap-label,
+  .nowrap-label.slds-button {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+}
+
+/* On very small screens, prefer truncation instead of allowing wrap that breaks layout.
+   If you want to allow wrap on very small screens instead, change white-space to normal here. */
+@media only screen and (max-width: 480px) {
+  lightning-button.nowrap-label,
+  .slds-button.nowrap-label,
+  .nowrap-label.slds-button,
+  lightning-button.nowrap-label .slds-button__label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

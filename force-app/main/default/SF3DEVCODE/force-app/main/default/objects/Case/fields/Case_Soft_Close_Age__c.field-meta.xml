@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Soft_Close_Age__c</fullName>
+    <description>Number of straight days from Case Created Date to Payment Approved Date.</description>
+    <externalId>false</externalId>
+    <formula>DATEVALUE( CreatedDate )  -  Payment_Approved_Date__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Number of straight days from Case Created Date to Payment Approved Date.</inlineHelpText>
+    <label>Case Soft Close Age</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

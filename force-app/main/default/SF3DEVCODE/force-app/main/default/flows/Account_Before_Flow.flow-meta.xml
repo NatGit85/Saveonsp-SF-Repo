@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>52.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>AssignPlanSponsor</name>
+        <label>Assign Plan Sponsor Name</label>
+        <locationX>314</locationX>
+        <locationY>1211</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Plan_Sponsor_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varPlanSponsor</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Change the record type to client if the type is set to client</description>
+        <name>Change_Recordtype</name>
+        <label>Change Recordtype</label>
+        <locationX>314</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Account_client_RT_ID.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Plan_Sponsor</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Invoice_to_Joinder_A</name>
+        <label>Set Invoice to Joinder A</label>
+        <locationX>578</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Invoice_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Joinder A</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Type_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Invoice_Type_to_Direct_A</name>
+        <label>Set Invoice Type to Direct A</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Invoice_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Direct A</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Type_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Invoice_Type_to_Direct_H</name>
+        <label>Set Invoice Type to Direct H</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Invoice_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Direct H</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Type_Changed</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Client_Prospect_Account</name>
+        <label>Client or Prospect Account?</label>
+        <locationX>732</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_client_or_prospect_account</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Client_Account</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Prospect</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Invoice_Type</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Set_Invoice_Type</name>
+        <label>Set Invoice Type</label>
+        <locationX>446</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Type_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_to_Direct_H</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Top_Level_Account__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type_of_Agreement1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HealthNow Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Invoice_Type_to_Direct_H</targetReference>
+            </connector>
+            <label>Update to Direct H</label>
+        </rules>
+        <rules>
+            <name>Update_to</name>
+            <conditionLogic>1 AND 7 and (2 OR 3 OR 4 OR 5 OR 6 )</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type_of_Agreement1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Direct Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type_of_Agreement1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>RxBen Joinder</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type_of_Agreement1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Keenan Direct Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type_of_Agreement1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rx Coalition Joinder</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type_of_Agreement1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HealthFirst Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Top_Level_Account__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Invoice_Type_to_Direct_A</targetReference>
+            </connector>
+            <label>Update to Direct A</label>
+        </rules>
+        <rules>
+            <name>Update_to_Joinder_A</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Top_Level_Account__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Invoice_to_Joinder_A</targetReference>
+            </connector>
+            <label>Update to Joinder A</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the user sets the Plan Sponsor field, then don&apos;t set the value.  Otherwise set Plan Sponsor to the Parent (if present) or the Account Name if Parent is not present.  Also populate Plan Sponsor if a new account and Plan Sponsor wasn&apos;t changed.</description>
+        <name>Set_Plan_Sponsor</name>
+        <label>Set Plan Sponsor?</label>
+        <locationX>446</locationX>
+        <locationY>1103</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Change_Sponsor_Name</name>
+            <conditionLogic>(1 or 2 or 4) and 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ParentId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Name</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Plan_Sponsor_Name__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AssignPlanSponsor</targetReference>
+            </connector>
+            <label>Yes - Change Sponsor Name</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Has the account type changed from prospect to client?</description>
+        <name>Type_Changed</name>
+        <label>Type Changed?</label>
+        <locationX>446</locationX>
+        <locationY>695</locationY>
+        <defaultConnector>
+            <targetReference>Set_Plan_Sponsor</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_type_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Client</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Prospect</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_recordtype_ID</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Version after assistance with Jim McGrath</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Returns the Parent account if present else returns account name.</description>
+        <name>varPlanSponsor</name>
+        <dataType>String</dataType>
+        <expression>if(
+    ISBlank({!$Record.ParentId}),
+     {!$Record.Name},
+     {!$Record.Parent.Name}
+)</expression>
+    </formulas>
+    <interviewLabel>Account Before Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account Before Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Get the client recordtypeID for account</description>
+        <name>Get_recordtype_ID</name>
+        <label>Get recordtype ID</label>
+        <locationX>314</locationX>
+        <locationY>803</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Change_Recordtype</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Client Account</stringValue>
+            </value>
+        </filters>
+        <object>RecordType</object>
+        <outputAssignments>
+            <assignToReference>Account_client_RT_ID.Id</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <start>
+        <locationX>606</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Client_Prospect_Account</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Recordtype ID for Account Client</description>
+        <name>Account_client_RT_ID</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>RecordType</objectType>
+    </variables>
+</Flow>

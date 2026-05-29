@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Client Group Template</label>
+    <protected>false</protected>
+    <values>
+        <field>Field_Mappings__c</field>
+        <value xsi:type="xsd:string">{
+  &quot;AcceptedClaims&quot;: &quot;Accepted_Claims__c&quot;,
+  &quot;Benefit&quot;: &quot;Benefit__c&quot;,
+  &quot;BenefitServiceOffering&quot;: &quot;Benefit_Service_Offering__c&quot;,
+  &quot;BPLID&quot;: &quot;BPL_ID__c&quot;,
+  &quot;BTLID&quot;: &quot;BTL_ID__c&quot;,
+  &quot;CarrierID&quot;: &quot;Carrier_ID__c&quot;,
+  &quot;ClientAccount&quot;: &quot;Client_Account__c&quot;,
+  &quot;DruglistID&quot;: &quot;Druglist_ID__c&quot;,
+  &quot;EffectiveDate&quot;: &quot;Effective_Date__c&quot;,
+  &quot;EffectiveEndDate&quot;: &quot;Effective_End_Date__c&quot;,
+  &quot;EffectiveStartDate&quot;: &quot;Effective_Start_Date__c&quot;,
+  &quot;ContractID&quot;: &quot;ESI_Contract_ID__c&quot;,
+  &quot;ContractName&quot;: &quot;ESI_Contract_Name__c&quot;,
+  &quot;GroupMembers&quot;: &quot;Group_Members__c&quot;,
+  &quot;GroupName&quot;: &quot;Group_Name__c&quot;,
+  &quot;RecordID&quot;: &quot;Id&quot;,
+  &quot;ID&quot;: &quot;ID__c&quot;,
+  &quot;IsDeleted&quot;: &quot;IsDeleted&quot;,
+  &quot;GroupId&quot;: &quot;Name&quot;,
+  &quot;Notes&quot;: &quot;Notes__c&quot;,
+  &quot;PostGoLive&quot;: &quot;Post_GoLive__c&quot;,
+  &quot;PreGoLive&quot;: &quot;Pre_GoLive__c&quot;,
+  &quot;Type&quot;: &quot;Type__c&quot;
+}</value>
+    </values>
+    <values>
+        <field>SObject_Name__c</field>
+        <value xsi:type="xsd:string">Client_Group__c</value>
+    </values>
+    <values>
+        <field>Template_Name__c</field>
+        <value xsi:type="xsd:string">Client Group Template</value>
+    </values>
+</CustomMetadata>

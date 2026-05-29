@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Benefit_Count__c</fullName>
+    <description>This field is only visible to SF Admin and not on any page layout.  For internal purposes only, to count the number of benefits on a Client for the report Carrier Accounts more than one benefit, Included in NetSuite Integration</description>
+    <label>Client Benefit Count</label>
+    <summaryForeignKey>Benefit__c.Client_Account__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

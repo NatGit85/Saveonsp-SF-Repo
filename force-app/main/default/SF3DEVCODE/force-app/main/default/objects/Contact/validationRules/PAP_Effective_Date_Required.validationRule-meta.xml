@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAP_Effective_Date_Required</fullName>
+    <active>true</active>
+    <description>If PAP Status = Approved, then require the PAP Effective Date</description>
+    <errorConditionFormula>ispickval(PAP_Status__c,&apos;Approved&apos;) &amp;&amp;
+isblank(PAP_Effective_Date__c)</errorConditionFormula>
+    <errorMessage>You must specify the PAP Effective Date when setting the PAP Status to Approved.</errorMessage>
+</ValidationRule>

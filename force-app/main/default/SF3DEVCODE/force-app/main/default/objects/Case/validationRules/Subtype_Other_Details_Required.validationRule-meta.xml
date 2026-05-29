@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subtype_Other_Details_Required</fullName>
+    <active>true</active>
+    <description>When Sub-type is set to &quot;Other&quot; a user must populate the Sub-type Other Details field.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL( Sub_Type__c , &quot;Other&quot;), 
+    ISBLANK( Other_Sub_Type_Details__c ),
+$User.Bypass_Validation_Rules__c= FALSE
+)</errorConditionFormula>
+    <errorDisplayField>Other_Sub_Type_Details__c</errorDisplayField>
+    <errorMessage>Please fill out the Other Sub-Type Details text field when Sub-Type is &quot;Other.&quot;</errorMessage>
+</ValidationRule>

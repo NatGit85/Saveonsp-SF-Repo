@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HSA_Go_Live_Date_to_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$User.Bypass_Validation_Rules__c = false,
+ISBLANK(HSA_Go_live_Date__c),
+ISPICKVAL(HSA_Enrollment__c, &quot;Yes&quot;)
+)</errorConditionFormula>
+    <errorMessage>A valid HSA Go-Live Date must be entered</errorMessage>
+</ValidationRule>

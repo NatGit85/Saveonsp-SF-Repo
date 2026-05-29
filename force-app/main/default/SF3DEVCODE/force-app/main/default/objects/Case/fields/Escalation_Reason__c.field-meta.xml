@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Reason__c</fullName>
+    <inlineHelpText>If this Case should be escalated, reach out to a BSR Coach to confirm, then populate this field with the appropriate reason.</inlineHelpText>
+    <label>Escalation Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CPA Enrollment/Re-Enrollment</fullName>
+                <default>false</default>
+                <label>CPA Enrollment/Re-Enrollment</label>
+            </value>
+            <value>
+                <fullName>Member Enrolled in Error</fullName>
+                <default>false</default>
+                <label>Member Enrolled in Error</label>
+            </value>
+            <value>
+                <fullName>Pharmacy Untimely CPA Filing</fullName>
+                <default>false</default>
+                <label>Pharmacy Untimely CPA Filing</label>
+            </value>
+            <value>
+                <fullName>Pharmacy Refund Request</fullName>
+                <default>false</default>
+                <label>Pharmacy Refund Request</label>
+            </value>
+            <value>
+                <fullName>Backdate Request from Declined Member</fullName>
+                <default>false</default>
+                <label>Backdate Request from Declined Member</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reproductive_Drug__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>If check, this drug requires adherence to HIPAA reproductive drug regulations.</inlineHelpText>
+    <label>Reproductive Drug</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

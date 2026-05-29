@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_members_require_RX_Drug</fullName>
+    <active>true</active>
+    <description>Before a member&apos;s patient status can be set to Enrollment Complete at least one active Rx drug must be added.</description>
+    <errorConditionFormula>isChanged(Patient_Status__c) &amp;&amp;
+isPickval(Patient_Status__c,&quot;Enrollment Complete&quot;) &amp;&amp;
+Prescribed_Drugs_Enrolled__c = 0</errorConditionFormula>
+    <errorMessage>A member must have at least one active prescribed drug before you can set the Patient Status to &apos;Enrollment Complete&apos;.  Add or activate a prescribe drug before changing the Patient Status.</errorMessage>
+</ValidationRule>

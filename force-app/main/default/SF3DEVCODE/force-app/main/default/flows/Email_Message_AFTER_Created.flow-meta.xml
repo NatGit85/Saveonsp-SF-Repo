@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>UpdateParentPendingReply</name>
+        <label>UpdateParentPendingReply</label>
+        <locationX>50</locationX>
+        <locationY>575</locationY>
+        <assignmentItems>
+            <assignToReference>GetParentCase.Email_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending Reply</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Reply_Received_on_Open_Case</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>UpdateParentReplyRecAndReOpened</name>
+        <label>UpdateParentReplyRecAndReOpened</label>
+        <locationX>50</locationX>
+        <locationY>1247</locationY>
+        <assignmentItems>
+            <assignToReference>GetParentCase.Email_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Reply Received</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>GetParentCase.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Reopened</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UpdateParentCase</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>UpdateParentReplyReceived</name>
+        <label>UpdateParentReplyReceived</label>
+        <locationX>50</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>GetParentCase.Email_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Reply Received</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Reply_Received_on_Closed_Case</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Pending_Reply</name>
+        <label>Pending Reply</label>
+        <locationX>182</locationX>
+        <locationY>455</locationY>
+        <defaultConnector>
+            <targetReference>Reply_Received_on_Open_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Else</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Reply_Status</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>PendingReplyFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateParentPendingReply</targetReference>
+            </connector>
+            <label>Pending Reply Status</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Reply_Received_on_Closed_Case</name>
+        <label>Reply Received on Closed Case</label>
+        <locationX>182</locationX>
+        <locationY>1127</locationY>
+        <defaultConnector>
+            <targetReference>UpdateParentCase</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Else</defaultConnectorLabel>
+        <rules>
+            <name>Reply_on_Closed_Case</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ReplyReceivedOnClosedCase</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateParentReplyRecAndReOpened</targetReference>
+            </connector>
+            <label>Reply on Closed Case</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Reply_Received_on_Open_Case</name>
+        <label>Reply Received on Open Case</label>
+        <locationX>182</locationX>
+        <locationY>791</locationY>
+        <defaultConnector>
+            <targetReference>Reply_Received_on_Closed_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Else</defaultConnectorLabel>
+        <rules>
+            <name>Reply_Received</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ReplyReceivedOnOpenCase</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UpdateParentReplyReceived</targetReference>
+            </connector>
+            <label>Reply Received</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>PendingReplyFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ NOT(ISBLANK({!$Record.ParentId})),
+ {!$Record.Incoming} = False,
+ NOT(CONTAINS({!$Record.FromAddress}, &quot;donotreply&quot;)),
+ {!$Record.Parent.IsClosed} = False
+ )</expression>
+    </formulas>
+    <formulas>
+        <name>ReplyReceivedOnClosedCase</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ ISNEW(),
+ {!$Record.Incoming} = True,
+ NOT( CONTAINS( {!$Record.Subject}, &quot;out of office&quot; )),
+ NOT( CONTAINS( {!$Record.Subject}, &quot;out of the office&quot; )),
+ NOT( CONTAINS( {!$Record.Subject}, &quot;auto reply&quot; )),
+ {!$Record.Parent.IsClosed} = True
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ReplyReceivedOnOpenCase</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ ISNEW(),
+ {!$Record.Incoming} = True,
+ NOT( CONTAINS( {!$Record.Subject}, &quot;out of office&quot; )),
+ NOT( CONTAINS( {!$Record.Subject}, &quot;out of the office&quot; )),
+ NOT( CONTAINS( {!$Record.Subject}, &quot;auto reply&quot; )),
+{!$Record.Parent.IsClosed} = False,
+ IF(
+  Case({!$Record.Parent.Status},
+   &quot;New&quot;, &quot;New&quot;,
+   &quot;Not New&quot;) = &quot;Not New&quot;,
+   TRUE, 
+   FALSE
+ )
+)</expression>
+    </formulas>
+    <interviewLabel>Email Message_AFTER_Created {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Email Message_AFTER_Created</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>GetParentCase</name>
+        <label>GetParentCase</label>
+        <locationX>182</locationX>
+        <locationY>335</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Pending_Reply</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>UpdateParentCase</name>
+        <label>UpdateParentCase</label>
+        <locationX>182</locationX>
+        <locationY>1463</locationY>
+        <inputReference>GetParentCase</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GetParentCase</targetReference>
+        </connector>
+        <object>EmailMessage</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

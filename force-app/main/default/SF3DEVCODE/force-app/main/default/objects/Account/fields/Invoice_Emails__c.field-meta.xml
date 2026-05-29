@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Emails__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Contains a string of email addresses for all contacts related to this account with an ACR role of &quot;Billing POC&quot; or &quot;Invoice POC&quot;</inlineHelpText>
+    <label>Invoice Emails</label>
+    <length>5000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

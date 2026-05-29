@@ -1,0 +1,12 @@
+.portal-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+.large-font {
+    font-size: 1.2rem;
+}
+.portal-wrapper {
+    display: flex;
+    justify-content: center;
+}

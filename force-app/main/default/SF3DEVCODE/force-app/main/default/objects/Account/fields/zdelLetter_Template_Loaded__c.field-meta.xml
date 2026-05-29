@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelLetter_Template_Loaded__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>(04/07/23 identified as a field that is no longer in use)</description>
+    <label>zdelLetter Template Loaded</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

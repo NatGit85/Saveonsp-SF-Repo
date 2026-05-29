@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Case_Comment_Aging__c</fullName>
+    <description>Number of days since last case comment while case is open.  If no comments than zero is displayed.</description>
+    <externalId>false</externalId>
+    <formula>if(isnull( Last_Case_Comment__c ),0,
+   if( IsClosed, Datevalue(ClosedDate) - DateValue(Last_Case_Comment__c), 
+                 Datevalue(now()) - Datevalue(Last_Case_Comment__c) )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Number of days since last case comment while case is open.  If no comments than zero is displayed.</inlineHelpText>
+    <label>Last Case Comment Aging</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

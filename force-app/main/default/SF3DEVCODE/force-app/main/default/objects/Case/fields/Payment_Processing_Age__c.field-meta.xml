@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Processing_Age__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ISPICKVAL( Status , &quot;NEW&quot;) ,  Payment_Approved_Date__c  -  TODAY(),IF( ISPICKVAL( Status , &quot;Closed&quot;) ,  Payment_Approved_Date__c  -  Tertiary_Claim_Adjudication_Date__c ,0))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>If Case is closed, displays # straight days from  Payment Approved Date to Tertiary Claim Adjudication Date. If Case is open, # days from Payment Approved Date to today.</inlineHelpText>
+    <label>Payment Processing Age</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

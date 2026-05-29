@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customProperties>
+        <name>ScreenProgressIndicator</name>
+        <value>
+            <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
+        </value>
+    </customProperties>
+    <decisions>
+        <name>Message_present</name>
+        <label>Message present?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>No_Client_Message</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_message_found</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Member_Record.Client__r.Client_Messaging__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.Client__r.Special_Handling__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varAlerts</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varAlertMinor</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Client_Alert</targetReference>
+            </connector>
+            <label>Yes, message found</label>
+        </rules>
+    </decisions>
+    <description>A screen flow that consolidates client messaging, special handling messaging and drug/age alerts into a single messaging component.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Displays message &quot;Member benefit is Adapt&quot; when member has the Adapt benefit.</description>
+        <name>varAdaptAlert</name>
+        <dataType>String</dataType>
+        <expression>IF(TEXT({!Get_Member_Record.Benefit__r.Service_Offering__c}) = &quot;Adapt&quot;,&quot;Member Benefit is Adapt&quot;,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>varAlertMinor</name>
+        <dataType>String</dataType>
+        <expression>IF({!Get_Member_Record.Age__c} &lt;18 &amp;&amp; {!Get_Member_Record.RecordType.Name} = &quot;Member&quot;,
+      &quot;Member is a minor&quot;,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Creates a variable string of alert messages that are displayed when the conditions are met.</description>
+        <name>varAlerts</name>
+        <dataType>String</dataType>
+        <expression>
+IF({!Get_Member_Record.Reproductive_Drug_Count__c}  &gt; 0 &amp;&amp; {!Get_Member_Record.RecordType.Name} = &quot;Member&quot;,
+    &quot;Member has one or more reproductive drugs prescribed.&quot; &amp;BR(),&quot;&quot;) &amp;
+IF({!Get_Member_Record.J_and_J_Drug_Count__c} &gt; 0 &amp;&amp; {!Get_Member_Record.RecordType.Name} = &quot;Member&quot;,
+    &quot;Member has one or more J&amp;J drugs prescribed.&quot; &amp; BR(),&quot;&quot;) &amp;
+IF({!Get_Member_Record.Courtesy_Fill_Active__c} &amp;&amp; {!Get_Member_Record.Call_Campaign__r.Name} = &quot;WIP&quot;,
+    &quot;Member has a courtesy fill prescribed drug.&quot; &amp; BR(),&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Displays the contents of Account.Client_Messaging__c or &quot;None&quot; if blank</description>
+        <name>varClient_Messaging</name>
+        <dataType>String</dataType>
+        <expression>if( 
+    {!Get_Member_Record.Client__r.Client_Messaging__c} = &quot;&quot;,&quot;&quot;,
+     {!Get_Member_Record.Client__r.Client_Messaging__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Holds the value of Special Messaging field on the client for display on the member page.</description>
+        <name>varSpecialHandling</name>
+        <dataType>String</dataType>
+        <expression>if(
+    {!Get_Member_Record.Client__r.Special_Handling__c} = &quot;&quot;,&quot;&quot;,
+    {!Get_Member_Record.Client__r.Special_Handling__c} 
+)</expression>
+    </formulas>
+    <interviewLabel>Contact Display Client Message {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Display Client Message</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Member_Record</name>
+        <label>Get Member Record</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Message_present</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Client_Alert</name>
+        <label>Client Alert</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Client_messaging_Finish</targetReference>
+        </connector>
+        <fields>
+            <name>Client_Messaging_Alert</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(24, 24, 24); background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(24, 24, 24); background-color: rgb(255, 255, 255);&quot;&gt;{!varTextHTML}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(24, 24, 24);&quot;&gt;{!varClient_Messaging}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(24, 24, 24);&quot;&gt;{!varSpecialHandling}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(24, 24, 24);&quot;&gt;{!varAlerts}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(3, 173, 63);&quot;&gt;{!varAlertMinor}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(241, 3, 8);&quot;&gt;{!varAdaptAlert}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;strong style=&quot;color: rgb(24, 24, 24); background-color: rgb(255, 255, 255);&quot;&gt;﻿&lt;/strong&gt;&lt;span style=&quot;color: rgb(24, 24, 24); background-color: rgb(255, 255, 255);&quot;&gt;{!varTextHTML}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Hide</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Client_messaging_Finish</name>
+        <label>Client messaging Finish</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>View</backButtonLabel>
+        <fields>
+            <name>FInal_Screen</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Click the View button to display messages.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Error_Display_Text</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(255, 0, 0);&quot;&gt;An error was encountered running this flow:  {!$Flow.FaultMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>No_Client_Message</name>
+        <label>No Client Message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>No_message_text</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;No messages.&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Member_Record</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>varTextHTML</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;div style=&quot;background-color: red; height: 8px; margin-bottom: 8px;&quot;&gt;&lt;/div&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

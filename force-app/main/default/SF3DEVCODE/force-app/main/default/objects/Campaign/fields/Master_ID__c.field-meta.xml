@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Master_ID__c</fullName>
+    <description>The External ID used by the MemberEventBatch class to bulk insert Member Events before Member Event Members.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>true</externalId>
+    <inlineHelpText>The External ID used by the MemberEventBatch class to bulk insert Member Events before Member Event Members.</inlineHelpText>
+    <label>Master ID</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

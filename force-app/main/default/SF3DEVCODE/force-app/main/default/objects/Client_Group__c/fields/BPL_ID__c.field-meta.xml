@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BPL_ID__c</fullName>
+    <description>BPL text ranges from 0 or 8-12 and is ingested from Entity Enrollment File &amp; Included in NetSuite Integration</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>Benefit Plan Layout ID</inlineHelpText>
+    <label>BPL ID</label>
+    <length>25</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Parent_Service_Offerings__c</fullName>
+    <inlineHelpText>For a Top Parent Account, select all of the offerings supported.</inlineHelpText>
+    <label>Parent Service Offerings</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Adapt</fullName>
+                <default>false</default>
+                <label>Adapt</label>
+            </value>
+            <value>
+                <fullName>Exchange</fullName>
+                <default>false</default>
+                <label>Exchange</label>
+            </value>
+            <value>
+                <fullName>Fully Insured</fullName>
+                <default>false</default>
+                <label>Fully Insured</label>
+            </value>
+            <value>
+                <fullName>SaveOnSP Advantage (PAP)</fullName>
+                <default>false</default>
+                <label>SaveOnSP Advantage (PAP)</label>
+            </value>
+            <value>
+                <fullName>SaveOnSP Exclusive (MMO FI HDHP)</fullName>
+                <default>false</default>
+                <label>SaveOnSP Exclusive (MMO FI HDHP)</label>
+            </value>
+            <value>
+                <fullName>SaveOnSP Select (2.0)</fullName>
+                <default>false</default>
+                <label>SaveOnSP Select (2.0)</label>
+            </value>
+            <value>
+                <fullName>Standard SaveOnSP</fullName>
+                <default>false</default>
+                <label>Standard SaveOnSP</label>
+            </value>
+            <value>
+                <fullName>Adapt + OOPP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Adapt + OOPP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>6</visibleLines>
+</CustomField>

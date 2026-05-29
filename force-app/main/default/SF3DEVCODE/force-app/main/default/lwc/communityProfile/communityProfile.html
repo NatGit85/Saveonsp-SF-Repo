@@ -1,0 +1,159 @@
+<template>
+    <article class="slds-card" style="border:none">
+        <div class="slds-card__header slds-grid slds-border_bottom" style="padding-bottom: 1%">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:user" alternative-text="My profile" title="My profile"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-text-heading_large">
+                        <span>My Profile</span>
+                    </h2>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner slds-grid slds-wrap">
+            <template if:true={startLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+            <template if:true={isLoaded}>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                    <lightning-input type="text" label="First Name" value={userRecord.rec.FirstName}
+                    onchange={setFirstName}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                    <lightning-input type="text" label="Last Name" value={userRecord.rec.LastName}
+                    onchange={setLastName}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                    <lightning-input type="email" label="Email" value={userRecord.rec.Email}
+                    onchange={setEmail}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                    <lightning-input type="phone" label="Phone" value={userRecord.rec.Phone}
+                    onchange={setPhone}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace">
+                    <lightning-input type="phone" label="Mobile" value={userRecord.rec.MobilePhone}
+                    onchange={setMobilePhone}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 rightSpace"></div>
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-input-address
+                        address-label="Address"
+                        street-label="Street"
+                        city-label="City"
+                        country-label="Country"
+                        province-label="State"
+                        postal-code-label="Postal Code"
+                        street={userRecord.rec.Street}
+                        city={userRecord.rec.City}
+                        country={userRecord.rec.Country}
+                        province={userRecord.rec.State}
+                        postal-code={userRecord.rec.PostalCode}
+                        country-options={getCountryOptions}
+                        province-options={getProvinceOptions}
+                        onchange={setAddress} ></lightning-input-address>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-border_bottom" style="padding-bottom: 1%">
+                    <lightning-button variant="neutral" label="Cancel Changes" title="Cancel changes" onclick={doCancel} style="padding-right: 1%"></lightning-button>
+                    <template if:true={userChanged}>
+                        <lightning-button variant="brand" label="Save Changes" title="Save changes" onclick={doSave} disabled={isLoading}></lightning-button>
+                    </template>
+                    <template if:false={userChanged}>
+                        <lightning-button variant="brand" label="Save Changes" title="Save changes" onclick={doSave} disabled></lightning-button>
+                    </template>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-border_bottom" style="padding-top: 1%; padding-bottom: 1%">
+                    <h2 class="slds-text-heading_large">
+                        <lightning-icon icon-name="standard:announcement" alternative-text="My communication preferences" title="My communication preferences"></lightning-icon>
+                        &nbsp;
+                        <span>My Communication Preferences</span>
+                    </h2>
+                </div>
+                <!--<div class="slds-col slds-size_1-of-1 slds-grid slds-wrap" style="padding-top: 1%">
+                    <div class="slds-col slds-size_2-of-4 slds-medium-size_2-of-6 slds-large-size_1-of-6">
+                        Allow Phone Calls?
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6">
+                        <lightning-input type="toggle" variant="label-hidden" label="Allow Phone Calls?" name="phoneCallOptIn" onchange={setPhoneOptIn} checked={userRecord.allowPhoneCalls}
+                            message-toggle-active="Phone calls are permitted." message-toggle-inactive="You will no longer receive phone calls."
+                            disabled={phoneCallSaving}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6" style="padding-top: 0.5rem">
+                        <div if:true={phoneCallSaving} style="position: absolute">
+                            <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-wrap" style="padding-top: 1%">
+                    <div class="slds-col slds-size_2-of-4 slds-medium-size_2-of-6 slds-large-size_1-of-6">
+                        Allow Text Messages?
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6">
+                        <lightning-input type="toggle" variant="label-hidden" label="Allow Text Messages?" name="textOptIn" onchange={setTextOptIn} checked={userRecord.allowTextMessages}
+                            message-toggle-active="Text messages are permitted." message-toggle-inactive="You will no longer receive text messages."
+                            disabled={textSaving}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6" style="padding-top: 0.5rem">
+                        <div if:true={textSaving} style="position: absolute">
+                            <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-wrap">
+                    <div class="slds-col slds-size_2-of-4 slds-medium-size_2-of-6 slds-large-size_1-of-6">
+                        Allow Emails?
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6">
+                        <lightning-input type="toggle" variant="label-hidden" label="Allow Emails?" name="emailOptIn" onchange={setEmailOptIn} checked={userRecord.allowEmails}
+                            message-toggle-active="Emails are permitted." message-toggle-inactive="You will no longer receive emails."
+                            disabled={emailSaving}></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6" style="padding-top: 0.5rem">
+                        <div if:true={emailSaving} style="position: absolute">
+                            <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-wrap">
+                    <div class="slds-col slds-size_2-of-4 slds-medium-size_2-of-6 slds-large-size_1-of-6">
+                        Is English your Preferred Language?
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6" if:false={resetLanguageToggle}>
+                        <lightning-input type="toggle" variant="label-hidden" label="Is English your Preferred Language?" name="englishPreferred" onchange={setEnglishPreferred} checked={userRecord.englishPrimary}
+                            message-toggle-active="English is your preferred language." message-toggle-inactive="English is not your preferred language. Please indicate your preferred language below."
+                            disabled={languageSaving} data-lang-id="langtoggle"></lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6" style="padding-top: 0.5rem">
+                        <div if:true={languageSaving} style="position: absolute">
+                            <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-wrap" if:true={showLanguageTextbox}>
+                    <div class="slds-col slds-size_2-of-4 slds-medium-size_2-of-6 slds-large-size_1-of-6">
+                        Enter your preferred language
+                    </div>
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-6">
+                        <lightning-input type="text" variant="label-hidden" label="Enter your preferred language" name="prefLang" onchange={setPreferredLanguage}
+                        value={userRecord.otherLanguage} data-lang-id="langval"></lightning-input>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-grid slds-wrap" if:true={showLanguageTextbox}>
+                    <div class="slds-col slds-size_2-of-4 slds-medium-size_2-of-6 slds-large-size_1-of-6">
+                    </div>
+                    <div class="slds-col slds-size_2-of-4 slds-medium-size_3-of-6" style="padding-top: 0.5rem">
+                        <lightning-button variant="neutral" label="Cancel Changes" title="Cancel changes" onclick={doLanguageCancel} style="padding-right: 1%"></lightning-button>
+                        <template if:true={languageChanged}>
+                            <lightning-button variant="brand" label="Save Changes" title="Save changes" onclick={doLanguageSave} disabled={languageSaving}></lightning-button>
+                        </template>
+                        <template if:false={languageChanged}>
+                            <lightning-button variant="brand" label="Save Changes" title="Save changes" onclick={doLanguageSave} disabled></lightning-button>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </article>
+</template>

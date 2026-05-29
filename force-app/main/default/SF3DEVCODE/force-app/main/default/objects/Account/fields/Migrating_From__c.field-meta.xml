@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Migrating_From__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Indicates the client account that members on this account are migration from.</inlineHelpText>
+    <label>Migrating From</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Accounts (Migrating From)</relationshipLabel>
+    <relationshipName>Migrating_From</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

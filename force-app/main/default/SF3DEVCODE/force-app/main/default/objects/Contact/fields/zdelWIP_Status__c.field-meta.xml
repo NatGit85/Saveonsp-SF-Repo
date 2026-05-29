@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelWIP_Status__c</fullName>
+    <label>zdelWIP Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>LexisNexis</fullName>
+                <default>false</default>
+                <label>LexisNexis</label>
+            </value>
+            <value>
+                <fullName>1st Call Ready</fullName>
+                <default>false</default>
+                <label>1st Call Ready</label>
+            </value>
+            <value>
+                <fullName>1st Call Completed</fullName>
+                <default>false</default>
+                <label>1st Call Completed</label>
+            </value>
+            <value>
+                <fullName>2nd Call Ready</fullName>
+                <default>false</default>
+                <label>2nd Call Ready</label>
+            </value>
+            <value>
+                <fullName>2nd Call Completed</fullName>
+                <default>false</default>
+                <label>2nd Call Completed</label>
+            </value>
+            <value>
+                <fullName>3rd Call Ready</fullName>
+                <default>false</default>
+                <label>3rd Call Ready</label>
+            </value>
+            <value>
+                <fullName>3rd Call Completed</fullName>
+                <default>false</default>
+                <label>3rd Call Completed</label>
+            </value>
+            <value>
+                <fullName>Contacted</fullName>
+                <default>false</default>
+                <label>Contacted</label>
+            </value>
+            <value>
+                <fullName>3 Calls Completed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>3 Calls Completed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

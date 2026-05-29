@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Sets the date/time for the next call campaign call</description>
+        <name>Assign_Call_Campaign_Next_Status_Date</name>
+        <label>Assign Call Campaign Next Status Date</label>
+        <locationX>182</locationX>
+        <locationY>647</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.Call_Campaign_Next_Status_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varNext_Call_Status_Datetime</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.Call_Campaign_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_next_call_status</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>X6th_Call_Completed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Set the patient status to &quot;Non-Responsive Member&quot;</description>
+        <name>Update_Patient_Status</name>
+        <label>Update Patient Status</label>
+        <locationX>50</locationX>
+        <locationY>863</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Member_Record.Patient_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Non-Responsive Member</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Member_Record_0_0_0</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>If a completed task is related to a call campaign, then increment the call status and set the next call date/time</description>
+        <name>Valid_task_for_call_campaign</name>
+        <label>Valid task for call campaign?</label>
+        <locationX>336</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Valid_call</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Drug Add</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CPA re-enrollment</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Go Live</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>WIP</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Member Enrollment Call</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Drug Removal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Medicaid/ADAP Verification</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Call_Resolution__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Benefit Confirmation</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Member_Record</targetReference>
+            </connector>
+            <label>Valid Call</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the call status is 6th Call Completed and the Patient_Status = &apos;Eligible&apos; then change Patient_Status to &apos;Non-Responsive Member&apos;.</description>
+        <name>X6th_Call_Completed</name>
+        <label>6th Call Completed?</label>
+        <locationX>182</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>Update_Member_Record_0_0_0</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_6th_Call_Complete</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_next_call_status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>6th Call Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Member_Record.Patient_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Eligible</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Patient_Status</targetReference>
+            </connector>
+            <label>Yes 6th Call Complete</label>
+        </rules>
+    </decisions>
+    <description>Updates the call status on a member to the next completed value and sets the next status date/time value.
+
+6Feb25 - Added Call Resolution = &quot;Pending Benefit Confirmation&quot; as a valid value to move the call campaign status forward
+Jan 2025 Release - added logic for Medicaid/ADAP Verification calls.  Also logic to set next call status change to be 3 days + 
+                                  7am</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Evaluates the current call status and returns the next call status in the picklist</description>
+        <name>Get_next_call_status</name>
+        <dataType>String</dataType>
+        <expression>/* If Call Campaign is in a ready status, return the next completed status otherwise return the current call campaign status 
+If Call Status is LexisNexis, move the status to 1st Call Ready if call resolution is &quot;LexisNexis Successful&quot;
+*/
+if(Text({!$Record.Call_Resolution__c})=&quot;LexisNexis Successful&quot; ||
+    Text({!$Record.Call_Resolution__c})=&quot;Left Message&quot; ||
+    Text({!$Record.Call_Resolution__c})=&quot;Attempted No Contact&quot; ||
+    Text({!$Record.Call_Resolution__c})=&quot;Not Resolved&quot; ||
+    Text({!$Record.Call_Resolution__c})=&quot;Pending Member Action&quot; ||
+    Text({!$Record.Call_Resolution__c})=&quot;Pending Benefit Confirmation&quot; ||
+    Text({!$Record.Call_Resolution__c})=&quot;None&quot; ||
+    Text({!$Record.Call_Resolution__c})=&quot;Call Resolved&quot;,
+         Case({!Get_Member_Record.Call_Campaign_Status__c},
+             &quot;LexisNexis&quot;,if(Text({!$Record.Call_Resolution__c}) = &quot;LexisNexis Successful&quot;,
+                                       &quot;1st Call Completed&quot;,Text({!Get_Member_Record.Call_Campaign_Status__c})),
+             &quot;1st Call Ready&quot;,&quot;1st Call Completed&quot;,
+              &quot;2nd Call Ready&quot;,&quot;2nd Call Completed&quot;,
+               &quot;3rd Call Ready&quot;,&quot;3rd Call Completed&quot;,
+               &quot;4th Call Ready&quot;,&quot;4th Call Completed&quot;,
+               &quot;5th Call Ready&quot;,&quot;5th Call Completed&quot;,
+               &quot;6th Call Ready&quot;,&quot;6th Call Completed&quot;,
+               Text({!Get_Member_Record.Call_Campaign_Status__c}))
+               ,Text({!Get_Member_Record.Call_Campaign_Status__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Sets the next call status change to three business days ahead and sets the time to 7am.</description>
+        <name>varNext_Call_Status_Datetime</name>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE(TEXT(DATEVALUE({!WIP_Business_Time_for_Contact_0_0_0.v_ReturnedDateTime})) &amp; &quot; 07:00:00&quot;) + (5/24)</expression>
+    </formulas>
+    <interviewLabel>Task after flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Task after flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Member_Record</name>
+        <label>Get Member Record</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>WIP_Business_Time_for_Contact_0_0_0</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Member_Record_0_0_0</name>
+        <label>Update Member Record</label>
+        <locationX>182</locationX>
+        <locationY>1055</locationY>
+        <inputReference>Get_Member_Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Valid_task_for_call_campaign</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>1 AND (2 or 4) AND 3</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Call_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Outbound Call</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WhoId</field>
+            <operator>StartsWith</operator>
+            <value>
+                <stringValue>003</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Call_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Auto Dialer</stringValue>
+            </value>
+        </filters>
+        <object>Task</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>WIP_Business_Time_for_Contact_0_0_0</name>
+        <label>WIP Business Time for Contact</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Assign_Call_Campaign_Next_Status_Date</targetReference>
+        </connector>
+        <flowName>Business_Time_for_Contact</flowName>
+        <inputAssignments>
+            <name>v_DueDate</name>
+            <value>
+                <elementReference>$Record.CreatedDate</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+</Flow>

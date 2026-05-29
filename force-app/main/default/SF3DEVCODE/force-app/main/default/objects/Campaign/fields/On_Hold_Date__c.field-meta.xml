@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>On_Hold_Date__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Indicates the Member Event is on hold as of the date specified.</inlineHelpText>
+    <label>On Hold Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Date</type>
+</CustomField>

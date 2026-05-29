@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Billable_Claim__c</fullName>
+    <description>Removed this from the page layout based on an email from Bob Laing on 06/09</description>
+    <externalId>false</externalId>
+    <formula>/*IF(RecordType.Name = &quot;ConnectiveRx&quot;,&quot;YES - Tertiary Claim&quot;,
+IF(YEAR(Date_of_Service__c)&lt;2017, &quot;Undetermined - DOS Prior to 2017 - Prior to CAPTURE Implementation&quot;,
+IF(Client_Drug__r.Integration_Drug_ID__c = &quot;System Admin Drug&quot;,&quot;NO - System Admin Drug&quot;,
+IF(Client_Drug__r.Integration_Drug_ID__c = &quot;Unmatched&quot;,&quot;NO - Unmatched Drug-Cardholder ID&quot;,
+IF(Date_of_Service__c &lt; Patient__r.Client__r.Go_Live_Date__c ,&quot;NO - Claim Prior to Client Go Live&quot;,
+
+IF(
+ AND(
+ YEAR(Date_of_Service__c)=2018, 
+ ISPICKVAL(Client_Drug__r.Benefit_Year_Status_2018__c, &quot;Active&quot;)),
+  &quot;YES - 2018 DOS &amp; Active Client Drug&quot;,
+IF(
+ AND(
+ YEAR(Date_of_Service__c)=2018, 
+ ISPICKVAL(Client_Drug__r.Benefit_Year_Status_2018__c, &quot;Inactive&quot;)), 
+  &quot;NO - 2018 DOS &amp; Inactive Client Drug&quot;,
+IF(
+ AND(
+ YEAR(Date_of_Service__c)=2017, 
+ ISPICKVAL(Client_Drug__r.Benefit_Year_Status_2017__c, &quot;Active&quot;)),
+  &quot;YES - 2017 DOS &amp; Active Client Drug&quot;,
+IF(
+ AND(
+ YEAR(Date_of_Service__c)=2017, 
+ ISPICKVAL(Client_Drug__r.Benefit_Year_Status_2017__c, &quot;Inactive&quot;)), 
+  &quot;NO - 2017 DOS &amp; Inactive Client Drug&quot;,
+IF(
+ AND(
+ YEAR(Date_of_Service__c)=2019, 
+ ISPICKVAL(Client_Drug__r.Benefit_Year_Status_2019__c, &quot;Active&quot;)),
+  &quot;YES - 2019 DOS &amp; Active Client Drug&quot;,
+IF(
+ AND(
+ YEAR(Date_of_Service__c)=2019, 
+ ISPICKVAL(Client_Drug__r.Benefit_Year_Status_2019__c, &quot;Inactive&quot;)), 
+  &quot;NO - 2019 DOS &amp; Inactive Client Drug&quot;,
+
+&quot;NO - OTHER&quot;)))))))))))*/&quot;Need to resolve&quot;</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Billable Claim?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Status__c</fullName>
+    <inlineHelpText>Auto-populates based on the outgoing (&apos;Pending Reply&apos;) or incoming (&apos;Reply Received&apos;) email to/from this Case. Once you&apos;ve read an email reply, be sure to reset this field to --None-- in preparation for the next email reply.</inlineHelpText>
+    <label>Email Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Reply</fullName>
+                <default>false</default>
+                <label>Pending Reply</label>
+            </value>
+            <value>
+                <fullName>Reply Received</fullName>
+                <default>false</default>
+                <label>Reply Received</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

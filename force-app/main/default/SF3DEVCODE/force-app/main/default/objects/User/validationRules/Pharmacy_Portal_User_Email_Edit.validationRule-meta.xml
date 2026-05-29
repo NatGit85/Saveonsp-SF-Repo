@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pharmacy_Portal_User_Email_Edit</fullName>
+    <active>true</active>
+    <description>Pharmacy Portal User cannot change their User email address because it doesn&apos;t auto-update their Username or Contact email address.  Portal User email address change must be made by an internal System Administrator.</description>
+    <errorConditionFormula>ISCHANGED(Email)
+&amp;&amp;
+CONTAINS($Profile.Name, &quot;Pharmacy Community&quot;)
+&amp;&amp;
+$User.Bypass_Validation_Rules__c=FALSE</errorConditionFormula>
+    <errorDisplayField>Email</errorDisplayField>
+    <errorMessage>To change your email address, please call SaveOnSP at 1-800-683-1074 (follow prompts for billing inquiries).</errorMessage>
+</ValidationRule>

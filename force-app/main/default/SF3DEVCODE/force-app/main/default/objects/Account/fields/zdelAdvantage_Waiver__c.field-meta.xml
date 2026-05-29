@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelAdvantage_Waiver__c</fullName>
+    <description>Clients who have a service offering of SaveOnSP Advantage (PAP) need to complete a waiver.  This field is used to track the execution of this waiver from the Client to SOSP Agreement. Account Team uses this to indicate the stages of the Advantage Waiver status.  &quot;CLI MM/DD/YYYY&quot; = waiver awaiting client signature.  &quot;SOSP MM/DD/YYYY&quot; = waiver is with SOSP due to redlines or being reviewed by SOSP legal. &quot;MM/DD/YYYY&quot; = waiver has been fully executed.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>Clients who have a services offering of SaveOnSP Advantage (PAP) need to complete a waiver.  This field is used to track the execution of this waiver from Client to SOSP agreement.</inlineHelpText>
+    <label>zdelAdvantage Waiver</label>
+    <length>25</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

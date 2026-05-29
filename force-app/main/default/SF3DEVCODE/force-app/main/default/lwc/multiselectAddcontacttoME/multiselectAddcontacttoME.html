@@ -1,0 +1,46 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-form-element">
+            <div class="slds-form-element__control">
+                <lightning-input
+                    label={label}
+                    name={name}
+                    type="search"
+                    value={selectedValue}
+                    onfocus={showPicklistOptions}
+                    onchange={search}
+                    placeholder="Search..."
+                    disabled={disabled}>
+                </lightning-input>
+
+                <!-- 🛠 Show dropdown ONLY if it's visible AND has results -->
+                <template if:true={dropdownVisible}>
+                    <template if:true={searchResults.length}>
+                        <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid slds-has-input-focus" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={searchResults} for:item="searchResult">
+                                    <li
+                                        key={searchResult.value}
+                                        class="slds-listbox__item"
+                                        role="presentation"
+                                        data-value={searchResult.value}
+                                        tabindex="0"
+                                        onclick={selectSearchResult}
+                                        onkeydown={handleKeyDown}>
+                                        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" role="option">
+                                            <span class="slds-media__body">
+                                                <span class="slds-truncate" title={searchResult.label}>
+                                                    {searchResult.label}
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

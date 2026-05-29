@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Must_enter_value_for_Recapture_Group</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND ( Project_Recapture_Patient__c = True, 
+
+ISBLANK(TEXT( Recapture_Patient_Group__c )))</errorConditionFormula>
+    <errorDisplayField>Recapture_Patient_Group__c</errorDisplayField>
+    <errorMessage>You must enter a value for Recapture Group</errorMessage>
+</ValidationRule>

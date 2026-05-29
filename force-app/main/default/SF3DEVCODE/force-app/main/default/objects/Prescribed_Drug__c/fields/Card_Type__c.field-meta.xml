@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Card_Type__c</fullName>
+    <inlineHelpText>Real is a physical card received in the mail; virtual is typically received by email or over the phone.</inlineHelpText>
+    <label>Card Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Real</fullName>
+                <default>false</default>
+                <label>Real</label>
+            </value>
+            <value>
+                <fullName>Virtual</fullName>
+                <default>false</default>
+                <label>Virtual</label>
+            </value>
+            <value>
+                <fullName>***NEED VALUES***</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>***NEED VALUES***</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

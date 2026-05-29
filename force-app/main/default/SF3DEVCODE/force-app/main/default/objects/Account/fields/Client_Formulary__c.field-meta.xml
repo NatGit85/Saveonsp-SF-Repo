@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_Formulary__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Client Drug List</label>
+    <referenceTo>Formulary__c</referenceTo>
+    <relationshipLabel>Assigned Clients</relationshipLabel>
+    <relationshipName>Accounts</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

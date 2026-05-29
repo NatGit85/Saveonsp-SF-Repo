@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Client_Account__c</columns>
+    <columns>Effective_Start_Date__c</columns>
+    <columns>Effective_End_Date__c</columns>
+    <columns>Group_Members__c</columns>
+    <columns>Carrier_ID__c</columns>
+    <columns>ESI_Contract_ID__c</columns>
+    <columns>ESI_Contract_Name__c</columns>
+    <columns>Group_Name__c</columns>
+    <columns>Druglist_ID__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

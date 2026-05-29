@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Beginning_Allocation__c</fullName>
+    <inlineHelpText>Used to capture minimum thresholds set for each drug which will be used as a guide to best handle tertiaries.</inlineHelpText>
+    <label>Beginning Allocation</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

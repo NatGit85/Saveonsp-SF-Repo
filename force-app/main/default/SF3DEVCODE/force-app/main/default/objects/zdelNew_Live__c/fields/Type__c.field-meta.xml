@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <inlineHelpText>Select the new live type for this record.</inlineHelpText>
+    <label>Type</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Adapt</fullName>
+                <default>false</default>
+                <label>Adapt</label>
+            </value>
+            <value>
+                <fullName>Drug List Change</fullName>
+                <default>false</default>
+                <label>Drug List Change</label>
+            </value>
+            <value>
+                <fullName>Enrollment Level Change</fullName>
+                <default>false</default>
+                <label>Enrollment Level Change</label>
+            </value>
+            <value>
+                <fullName>HIV</fullName>
+                <default>false</default>
+                <label>HIV</label>
+            </value>
+            <value>
+                <fullName>HRA</fullName>
+                <default>false</default>
+                <label>HRA</label>
+            </value>
+            <value>
+                <fullName>HSA</fullName>
+                <default>false</default>
+                <label>HSA</label>
+            </value>
+            <value>
+                <fullName>New Lives to Plan/New Groups</fullName>
+                <default>false</default>
+                <label>New Lives to Plan/New Groups</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Standard Drug Adds</fullName>
+                <default>false</default>
+                <label>Standard Drug Adds</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

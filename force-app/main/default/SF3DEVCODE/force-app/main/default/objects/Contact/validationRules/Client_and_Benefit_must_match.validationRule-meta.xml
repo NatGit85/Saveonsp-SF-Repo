@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Client_and_Benefit_must_match</fullName>
+    <active>true</active>
+    <description>This rule was added primarily to check data loaded records.</description>
+    <errorConditionFormula>NOT(ISBLANK(Client__c)) &amp;&amp; NOT(ISBLANK(Benefit__c)) &amp;&amp; Client__c != Benefit__r.Client_Account__c</errorConditionFormula>
+    <errorMessage>The client and benefit don&apos;t match.  You must enter a benefit that matches the client.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Default</fullName>
+    <fields>Drug__c</fields>
+    <fields>Copay_Enrollment_Date__c</fields>
+    <fields>Card_Number__c</fields>
+    <fields>Copay_Bin__c</fields>
+    <fields>Copay_ID__c</fields>
+    <fields>Group_ID__c</fields>
+    <fields>PCN__c</fields>
+    <label>Default</label>
+</CompactLayout>

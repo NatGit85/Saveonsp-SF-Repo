@@ -1,0 +1,12 @@
+.THIS {
+    font: black;
+}
+
+li:hover {
+    /*background-color: lightgrey;*/
+}
+
+.dropdownOverride {
+    margin-left: 4rem;
+    min-width: 15rem !important;
+}

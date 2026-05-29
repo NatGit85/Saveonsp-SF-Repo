@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Onboarding_Status__c</fullName>
+    <label>Onboarding Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1-Account_Setup</fullName>
+                <default>true</default>
+                <label>1-Account Setup</label>
+            </value>
+            <value>
+                <fullName>2-Groups_Loaded</fullName>
+                <default>false</default>
+                <label>2-Groups Loaded</label>
+            </value>
+            <value>
+                <fullName>3-Prospect_to_Client</fullName>
+                <default>false</default>
+                <label>3-Prospect to Client</label>
+            </value>
+            <value>
+                <fullName>1-SIRF</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>1-SIRF</label>
+            </value>
+            <value>
+                <fullName>10-Mailed Date</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>10-Mailed Date</label>
+            </value>
+            <value>
+                <fullName>10-Mailed_Completed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>10-Mailed_Completed</label>
+            </value>
+            <value>
+                <fullName>2-All Docs In</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>2-All Docs In</label>
+            </value>
+            <value>
+                <fullName>3-Groups Loaded</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>3-Groups Loaded</label>
+            </value>
+            <value>
+                <fullName>4-Account_Setup_Complete</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>4-Account_Setup_Complete</label>
+            </value>
+            <value>
+                <fullName>4-New to ESI</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>4-New to ESI</label>
+            </value>
+            <value>
+                <fullName>4-Pending_Data</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>4-Pending_Data</label>
+            </value>
+            <value>
+                <fullName>5-ECDR Requested</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>5-ECDR Requested</label>
+            </value>
+            <value>
+                <fullName>5-Mailing_Files_Requested</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>5-Mailing_Files_Requested</label>
+            </value>
+            <value>
+                <fullName>6-ECDR Receive</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>6-ECDR Receive</label>
+            </value>
+            <value>
+                <fullName>6-Mailing_Files_Received</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>6-Mailing_Files_Received</label>
+            </value>
+            <value>
+                <fullName>7-Mailing_List_Quantity</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>7-Mailing_List_Quantity</label>
+            </value>
+            <value>
+                <fullName>7-Per ESI no data</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>7-Per ESI no data</label>
+            </value>
+            <value>
+                <fullName>8-Pending_Mailing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>8-Pending_Mailing</label>
+            </value>
+            <value>
+                <fullName>8-Variance Notify</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>8-Variance Notify</label>
+            </value>
+            <value>
+                <fullName>9-Approved_Mailing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>9-Approved_Mailing</label>
+            </value>
+            <value>
+                <fullName>9-Mailing Approval</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>9-Mailing Approval</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

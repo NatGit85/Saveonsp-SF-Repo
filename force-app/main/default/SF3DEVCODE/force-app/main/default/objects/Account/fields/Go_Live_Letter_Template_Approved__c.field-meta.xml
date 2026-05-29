@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Go_Live_Letter_Template_Approved__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>This field is set via the Member Event after flow.  The flow will change this field to true if the Go Live member event has a value in the Letter Template Approved field.</inlineHelpText>
+    <label>Go Live Letter Template Approved</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Benefit__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <inlineHelpText>Specify the benefit for this member</inlineHelpText>
+    <label>Benefit</label>
+    <lookupFilter>
+        <active>false</active>
+        <errorMessage>Benefit selected must be a benefit offered by the client selected and benefit must be active or termed.</errorMessage>
+        <filterItems>
+            <field>$Source.Client__c</field>
+            <operation>equals</operation>
+            <valueField>Benefit__c.Client_Account__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Benefit__c.Benefit_Status__c</field>
+            <operation>equals</operation>
+            <value>Active, Termed</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Benefit__c</referenceTo>
+    <relationshipLabel>Client Members</relationshipLabel>
+    <relationshipName>Client_Members</relationshipName>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

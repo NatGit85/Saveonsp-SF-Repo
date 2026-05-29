@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelThird_Party_Consent_Given__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>This field is no longer being used.  Use the consent fields in the HIPAA Authorization Information section</inlineHelpText>
+    <label>zdel Third Party Consent Given</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

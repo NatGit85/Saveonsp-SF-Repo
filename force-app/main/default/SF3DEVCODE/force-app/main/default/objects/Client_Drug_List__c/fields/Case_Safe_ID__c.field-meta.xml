@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Safe_ID__c</fullName>
+    <description>Displays the 18 character case safe ID for this record</description>
+    <externalId>false</externalId>
+    <formula>CasesafeId(Id)</formula>
+    <inlineHelpText>Displays the 18 character case safe ID for this record</inlineHelpText>
+    <label>Case Safe ID</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

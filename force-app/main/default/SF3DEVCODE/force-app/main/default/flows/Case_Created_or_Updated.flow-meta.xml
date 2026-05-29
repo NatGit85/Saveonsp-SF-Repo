@@ -1,0 +1,1163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_Case_Owner_BSR_Manager</name>
+        <label>Add Case Owner (BSR) Manager</label>
+        <locationX>952</locationX>
+        <locationY>3011</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Case_Owner_BSR_Manager__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Owner:User.ManagerId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Payment_Status_Approved_Non_Override</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assigns the account on the case if the contact is selected and the account wasn&apos;t set</description>
+        <name>Assign_Account</name>
+        <label>Assign Account</label>
+        <locationX>523</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Contact.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Case_Type</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign the Approved Date and Approved Amount to the Case record</description>
+        <name>Assign_Approved_Amt</name>
+        <label>Assign Approved Amount</label>
+        <locationX>842</locationX>
+        <locationY>1427</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Approved_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Requested_Amount__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>is_payment_date_null</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assigns the Case Status a value of In Review</description>
+        <name>Assign_In_Review_Status</name>
+        <label>Assign In Review Status</label>
+        <locationX>996</locationX>
+        <locationY>1019</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>In Review</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Payment_Status_is_Approved</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Case_Status_to_Approved_Pmt_Pending</name>
+        <label>Case Status to Approved Pmt Pending</label>
+        <locationX>864</locationX>
+        <locationY>3503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Approved Payment Pending</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Pharmacy_Status</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>When payment method is ESD Override, close the case</description>
+        <name>Case_status_to_Closed</name>
+        <label>Case status to Closed</label>
+        <locationX>1128</locationX>
+        <locationY>3503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Close_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Resolved</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Pharmacy_Status</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Change_Status_to_Pending_Internal</name>
+        <label>Change Status to Pending Internal</label>
+        <locationX>50</locationX>
+        <locationY>1127</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending-Internal</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Clear_field</name>
+        <label>Clear field</label>
+        <locationX>996</locationX>
+        <locationY>4703</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Accredo_Payment_Action__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Status_set_to_Pending_Pharmacy</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Clear_Pending_Internal_Reason</name>
+        <label>Clear Pending Internal Reason</label>
+        <locationX>996</locationX>
+        <locationY>4403</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Pending_Internal_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Clear_Accredo_Payment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assignment for what to do to the Case when Escalation Reason is updated</description>
+        <name>Escalated_Checkbox</name>
+        <label>Escalated Checkbox</label>
+        <locationX>996</locationX>
+        <locationY>2111</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.IsEscalated</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Escalation_Reason_Unpopulated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assignment to the Case record to make sure the Escalated Checkbox is false</description>
+        <name>Escalated_Checkbox_to_False</name>
+        <label>Escalated Checkbox to False</label>
+        <locationX>996</locationX>
+        <locationY>2411</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.IsEscalated</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Close_Reason_is_Spam</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Make_case_invisible_on_portal_and_close</name>
+        <label>Make case invisible on portal and close it</label>
+        <locationX>578</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Visible_in_Pharmacy_Portal__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Close_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Resolved</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Make_case_visible_on_portal</name>
+        <label>Make case visible on portal</label>
+        <locationX>182</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Visible_in_Pharmacy_Portal__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Pharmacy_Status</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Recordtype_Name</name>
+        <label>Recordtype Name</label>
+        <locationX>655</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Recordtype_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.RecordType.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Contact_is_added_or_updated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_case_close_fields</name>
+        <label>Set case close fields</label>
+        <locationX>996</locationX>
+        <locationY>4103</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Closed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Close_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Resolved</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Approved_Amount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Status_Changed_from_Pending_Internal</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Payment_Date</name>
+        <label>Set Payment Date</label>
+        <locationX>842</locationX>
+        <locationY>1727</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Payment_Approved_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TodaysDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Escalation_Reason_Populated</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Pending_Pharmacy_Status_Date</name>
+        <label>Set Pending Pharmacy Status Date</label>
+        <locationX>996</locationX>
+        <locationY>5003</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Pending_Pharmacy_Status_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Transfer_to_Spam_Queue</name>
+        <label>Transfer to Spam Queue</label>
+        <locationX>996</locationX>
+        <locationY>2711</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Spam_Queue.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Case_Owner_Has_Manager</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Case_Owner_BSR_Manager_to_Null</name>
+        <label>Update Case Owner BSR Manager to Null</label>
+        <locationX>1392</locationX>
+        <locationY>3119</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Case_Owner_BSR_Manager__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Payment_Status_Approved_Non_Override</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Set the pharmacy status to &quot;payment processed full amount&quot;</description>
+        <name>Update_Pharmacy_Status</name>
+        <label>Update Pharmacy Status</label>
+        <locationX>996</locationX>
+        <locationY>3803</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Pharmacy_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Payment Processed Full Amount</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Auto_Closed_Denied_Case</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>If the payment status is denied and the Accredo team has accepted the denial, close the case.</description>
+        <name>Auto_Closed_Denied_Case</name>
+        <label>Auto Closed Denied Case</label>
+        <locationX>1128</locationX>
+        <locationY>3995</locationY>
+        <defaultConnector>
+            <targetReference>Status_Changed_from_Pending_Internal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Denial_Accepted</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending-Pharmacy</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Denied</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pharmacy_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Denial Accepted</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_case_close_fields</targetReference>
+            </connector>
+            <label>Denial Accepted</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Case_Owner_Has_Manager</name>
+        <label>Case Owner Has Manager</label>
+        <locationX>1128</locationX>
+        <locationY>2903</locationY>
+        <defaultConnector>
+            <targetReference>Owner_is_a_Queue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>NO Manager</defaultConnectorLabel>
+        <rules>
+            <name>Has_Manager</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CaseOwnerHasManager</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_Case_Owner_BSR_Manager</targetReference>
+            </connector>
+            <label>Has Manager</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Case_Type</name>
+        <label>Case Type?</label>
+        <locationX>655</locationX>
+        <locationY>803</locationY>
+        <defaultConnector>
+            <targetReference>Transferred_from_Queue_to_User</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Dataload or Payment Approval</defaultConnectorLabel>
+        <rules>
+            <name>SPAR</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SPAR</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SPAR Escalation</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Make_case_visible_on_portal</targetReference>
+            </connector>
+            <label>SPAR</label>
+        </rules>
+        <rules>
+            <name>Education_Inquiry</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Education Inquiry</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Education Inquiry</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Make_case_invisible_on_portal_and_close</targetReference>
+            </connector>
+            <label>Education Inquiry</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the Accredo Payment Action field has a value and status is changed to a value other than Closed, Overbilled Refund Requested or Approved Pending Payment, then clear field Accredo Payment Action.</description>
+        <name>Clear_Accredo_Payment</name>
+        <label>Clear Accredo Payment Action</label>
+        <locationX>1128</locationX>
+        <locationY>4595</locationY>
+        <defaultConnector>
+            <targetReference>Status_set_to_Pending_Pharmacy</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_clear_the_field</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Overbilled Refund Requested</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved Payment Pending</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Accredo_Payment_Action__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_field</targetReference>
+            </connector>
+            <label>Yes clear the field</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Decision for if Close Reason is Spam</description>
+        <name>Close_Reason_is_Spam</name>
+        <label>Close Reason is Spam</label>
+        <locationX>1128</locationX>
+        <locationY>2603</locationY>
+        <defaultConnector>
+            <targetReference>Case_Owner_Has_Manager</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Spam</defaultConnectorLabel>
+        <rules>
+            <name>Spam</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Close_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Spam</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cancelled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Transfer_to_Spam_Queue</targetReference>
+            </connector>
+            <label>Spam</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the contact field is added or updated, set the account field if it is blank</description>
+        <name>Contact_is_added_or_updated</name>
+        <label>Contact is added or updated</label>
+        <locationX>655</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Case_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Contact_added_or_updated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ContactId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AccountId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Is_null</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Account</targetReference>
+            </connector>
+            <label>Contact added or updated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Decision if the Escalation Reason has been populated</description>
+        <name>Escalation_Reason_Populated</name>
+        <label>Escalation Reason Populated</label>
+        <locationX>1128</locationX>
+        <locationY>2003</locationY>
+        <defaultConnector>
+            <targetReference>Escalation_Reason_Unpopulated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Esc Reason Not Populated</defaultConnectorLabel>
+        <rules>
+            <name>Esc_Reason_Populated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Reason__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Reason__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Escalated_Checkbox</targetReference>
+            </connector>
+            <label>Esc Reason Populated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Decision for what to do when Escalation Reason is returned to a null value.</description>
+        <name>Escalation_Reason_Unpopulated</name>
+        <label>Escalation Reason Unpopulated</label>
+        <locationX>1128</locationX>
+        <locationY>2303</locationY>
+        <defaultConnector>
+            <targetReference>Close_Reason_is_Spam</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Esc Reason Still Populated</defaultConnectorLabel>
+        <rules>
+            <name>Esc_Reason_Unpopulated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Reason__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Escalation_Reason__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Escalated_Checkbox_to_False</targetReference>
+            </connector>
+            <label>Esc Reason Unpopulated</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Sets the payment date to the current date if it is null</description>
+        <name>is_payment_date_null</name>
+        <label>Is Payment Date null?</label>
+        <locationX>974</locationX>
+        <locationY>1619</locationY>
+        <defaultConnector>
+            <targetReference>Escalation_Reason_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Is NOT null</defaultConnectorLabel>
+        <rules>
+            <name>Is_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Payment_Approved_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Payment_Date</targetReference>
+            </connector>
+            <label>Is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Owner_is_a_Queue</name>
+        <label>Owner is a Queue</label>
+        <locationX>1304</locationX>
+        <locationY>3011</locationY>
+        <defaultConnector>
+            <targetReference>Update_Case_Owner_BSR_Manager_to_Null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Queue</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Queue</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.OwnerId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00G</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Payment_Status_Approved_Non_Override</targetReference>
+            </connector>
+            <label>Yes Queue</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If the approved amount was changed then let the users approved amount stand, otherwise set the approved amount to the requested amount.</description>
+        <name>Payment_amount_filled_in</name>
+        <label>Approved Payment amount filled in</label>
+        <locationX>974</locationX>
+        <locationY>1319</locationY>
+        <defaultConnector>
+            <targetReference>is_payment_date_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Yes - Don&apos;t set approved amount</defaultConnectorLabel>
+        <rules>
+            <name>No_Set_Payment_Amount_to_Requested_Amount</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Approved_Amount__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Approved_Amount__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Approved_Amt</targetReference>
+            </connector>
+            <label>No - Set Payment Amount to Requested Amount</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>When Payment Status = &quot;Approved&quot; AND Payment Method = &quot;Credit Card&quot;, &quot;Pass Through Tertiary&quot; or &quot;Regular Tertiary&quot;, auto-update Case Status to &quot;Approved Payment Pending&quot;.  NOTE: If Payment Method = &quot;Custom Copay Override&quot;, DO NOT auto-update Case Status to &quot;Approved Payment Pending&quot;.</description>
+        <name>Payment_Status_Approved_Non_Override</name>
+        <label>Payment Status Approved Non-Override</label>
+        <locationX>1128</locationX>
+        <locationY>3395</locationY>
+        <defaultConnector>
+            <targetReference>Set_Pharmacy_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Else</defaultConnectorLabel>
+        <rules>
+            <name>approve_payment_no_override</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Denied</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Method__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Method__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>CSP Override</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Case_Status_to_Approved_Pmt_Pending</targetReference>
+            </connector>
+            <label>Approved Payment no override</label>
+        </rules>
+        <rules>
+            <name>Approved_Payment_CSP_Override</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Method__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CSP Override</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Approved_Amount__c</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Case_status_to_Closed</targetReference>
+            </connector>
+            <label>Approved Payment CSP Override</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Node to check if the Payment Status has been changed to Approved</description>
+        <name>Payment_Status_is_Approved</name>
+        <label>Payment Status is Approved</label>
+        <locationX>1128</locationX>
+        <locationY>1211</locationY>
+        <defaultConnector>
+            <targetReference>Escalation_Reason_Populated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Payment_Status_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Requested_Amount__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Payment_amount_filled_in</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Pharmacy_Status</name>
+        <label>Pharmacy Status?</label>
+        <locationX>182</locationX>
+        <locationY>1019</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Review_Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pharmacy_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Review Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pharmacy_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Change_Status_to_Pending_Internal</targetReference>
+            </connector>
+            <label>Review Completed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>SFT-3111 Determine if the pharmacy status should be set to &quot;payment processed full amount&quot;</description>
+        <name>Set_Pharmacy_Status</name>
+        <label>Set Pharmacy Status?</label>
+        <locationX>1128</locationX>
+        <locationY>3695</locationY>
+        <defaultConnector>
+            <targetReference>Auto_Closed_Denied_Case</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Set_Pharmacy_Status_Field</name>
+            <conditionLogic>(1 or 2 ) AND 3 AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Origin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Phone-Accredo</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Origin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Data Load</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Payment_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved Payment Pending</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Pharmacy_Status</targetReference>
+            </connector>
+            <label>Set Pharmacy Status Field</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Status_Changed_from_Pending_Internal</name>
+        <label>Status Changed from Pending-Internal</label>
+        <locationX>1128</locationX>
+        <locationY>4295</locationY>
+        <defaultConnector>
+            <targetReference>Clear_Accredo_Payment</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Status_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending-Internal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Pending_Internal_Reason</targetReference>
+            </connector>
+            <label>Yes Status Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Status_set_to_Pending_Pharmacy</name>
+        <label>Status set to Pending-Pharmacy</label>
+        <locationX>1128</locationX>
+        <locationY>4895</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Pending_Pharmacy</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending-Pharmacy</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Pending_Pharmacy_Status_Date</targetReference>
+            </connector>
+            <label>Yes - Pending Pharmacy</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Decision point to know when to change the Case status to &quot;In Review.&quot;</description>
+        <name>Transferred_from_Queue_to_User</name>
+        <label>Transferred from Queue to User OR OriginPhone</label>
+        <locationX>1128</locationX>
+        <locationY>911</locationY>
+        <defaultConnector>
+            <targetReference>Payment_Status_is_Approved</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>NOT Q to U OR CaseOrigin Phone</defaultConnectorLabel>
+        <rules>
+            <name>Queue_to_User</name>
+            <conditionLogic>(1 OR 2) AND 3 and 4</conditionLogic>
+            <conditions>
+                <leftValueReference>Transferred_fromQueuetoUser</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>OriginIsPhoneValue</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsClosed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ParentId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_In_Review_Status</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Queue to User OR CaseOrigin is Phone</label>
+        </rules>
+    </decisions>
+    <description>BEFORE Flow for the Case object when the case is Created or Updated to meet specific criteria.
+Salesforce Test</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Formula to determine that the Case is a new record.</description>
+        <name>CaseIsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <description>Formula to determine if the case owner has a manager</description>
+        <name>CaseOwnerHasManager</name>
+        <dataType>Boolean</dataType>
+        <expression>BEGINS({!$Record.Ownerid}, &quot;005&quot;)
+&amp;&amp;
+NOT(ISBLANK({!$Record.Owner:User.ManagerId}))</expression>
+    </formulas>
+    <formulas>
+        <name>get_member_name</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Contact.FirstName} + &quot; &quot; + {!$Record.Contact.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>OriginIsPhoneValue</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+ISPICKVAL({!$Record.Origin}, &quot;Phone-Accredo&quot;),
+ISPICKVAL({!$Record.Origin}, &quot;Phone-Exception Pharmacy&quot;)
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Formula for Today&apos;s Date</description>
+        <name>TodaysDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <formulas>
+        <description>Formula to determine if Case has been transferred from a queue to a user</description>
+        <name>Transferred_fromQueuetoUser</name>
+        <dataType>Boolean</dataType>
+        <expression>ISCHANGED({!$Record.OwnerId}) 
+&amp;&amp;
+BEGINS({!$Record.OwnerId}, &quot;005&quot;)
+&amp;&amp;
+BEGINS(PRIORVALUE({!$Record.OwnerId}), &quot;00G&quot;)</expression>
+    </formulas>
+    <interviewLabel>Case_Created or Updated {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case_BEFORE_Created or Updated</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Spam_Queue</name>
+        <label>Get Spam Queue</label>
+        <locationX>655</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Recordtype_Name</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Spam_Cases</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>529</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Spam_Queue</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Case that started this flow</description>
+        <name>CaseRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+</Flow>

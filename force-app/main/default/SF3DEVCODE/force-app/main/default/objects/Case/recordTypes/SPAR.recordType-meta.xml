@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPAR</fullName>
+    <active>true</active>
+    <businessProcess>SPAR Support Process</businessProcess>
+    <label>SPAR</label>
+    <picklistValues>
+        <picklist>Accredo_Payment_Action__c</picklist>
+        <values>
+            <fullName>Do not Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pay</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Close_Reason__c</picklist>
+        <values>
+            <fullName>Created in Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Custom Copay Override</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Processed different amount due to CPA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resolved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spam</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Denial_Reason__c</picklist>
+        <values>
+            <fullName>Adapt-Deductible Not Met</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Adapt-Straddle Claim</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPA Paid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Claim Outside of 270 Days</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Confirm Second Part of CPA Applied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Drug Issue-Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Drug Issue-Not Part of Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Duplicate-Paid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Member Did Not Max Funds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Member Issue-Declined Enrollment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Member Issue-Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Member Issue-Termed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Member Not Found</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other - denial reason%3A Process correct CPA information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Timely Filing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Email_Status__c</picklist>
+        <values>
+            <fullName>Pending Reply</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reply Received</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Escalation_Reason__c</picklist>
+        <values>
+            <fullName>Backdate Request from Declined Member</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPA Enrollment%2FRe-Enrollment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Member Enrolled in Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pharmacy Refund Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pharmacy Untimely CPA Filing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Funds_Override__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Invoicing_Instructions__c</picklist>
+        <values>
+            <fullName>2 CDLs for 1 Tertiary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Rx numbers for 1 invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2 Tertiaries for 1 CDL</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Last_Case_Comment_User_Type__c</picklist>
+        <values>
+            <fullName>Internal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origin</picklist>
+        <values>
+            <fullName>Data Load</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email-billing%40saveonsp%2Ecom</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone-Accredo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone-Member</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Method__c</picklist>
+        <values>
+            <fullName>ARX Allocation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Accredo Manual Invoicing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CSP Override</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Check</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Card</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pending_Internal_Reason__c</picklist>
+        <values>
+            <fullName>Awaiting CDL for SQL ID</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Awaiting Management Decision</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Member Outreach</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pharmacy_Status_Action_Taken__c</picklist>
+        <values>
+            <fullName>Escalated to Accredo Supervisor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paper Claim Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Program Override</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting for Return Call from Patient</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Pharmacy_Status__c</picklist>
+        <values>
+            <fullName>In Process</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Review Completed</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Portal_Update_Received__c</picklist>
+        <values>
+            <fullName>New Case Comment</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason</picklist>
+        <values>
+            <fullName>Complex functionality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Instructions not clear</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User didn%27t attend training</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Request_Type__c</picklist>
+        <values>
+            <fullName>Annual Max</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPA Paid Trans RCVD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Coverage Termed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exhausted Funds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Program Violation Rules</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Selected_Pharmacy__c</picklist>
+        <values>
+            <fullName>Accredo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Type__c</picklist>
+        <values>
+            <fullName>Balance-Not Preventing Shipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Balance-Preventing Shipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Card Charged</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Requested</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>SPAR Escalation</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>

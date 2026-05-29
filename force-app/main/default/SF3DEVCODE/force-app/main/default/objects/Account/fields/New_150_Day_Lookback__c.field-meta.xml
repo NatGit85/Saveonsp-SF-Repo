@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_150_Day_Lookback__c</fullName>
+    <description>as of 01/20/2023  - we are Removing Account.New_150_Day_Lookback__c and Member_Extract_Received__c fields and add Account.ECDR_File_Received__c SF2/SF3 - see requirement SFT-1947</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>We receive data for 365 days, however we only lookback 150 days</inlineHelpText>
+    <label>New 150 Day Lookback</label>
+    <length>25</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Reason_Other_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Escalation_Reason__c , &quot;Other&quot;)
+&amp;&amp;
+ISBLANK(Other_Escalation_Reason__c )</errorConditionFormula>
+    <errorDisplayField>Other_Escalation_Reason__c</errorDisplayField>
+    <errorMessage>Please fill out the Other Escalation Reason text field when Escalation Reason is &quot;Other.&quot;</errorMessage>
+</ValidationRule>

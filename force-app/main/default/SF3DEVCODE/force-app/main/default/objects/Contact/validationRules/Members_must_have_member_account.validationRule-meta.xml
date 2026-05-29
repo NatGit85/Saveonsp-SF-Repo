@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Members_must_have_member_account</fullName>
+    <active>true</active>
+    <description>Ensures that a member contact has a member account that matches the member&apos;s name</description>
+    <errorConditionFormula>RecordType.Name = &apos;Member&apos; &amp;&amp;
+!isblank(Account.Name) &amp;&amp;
+Account.RecordType.Name &lt;&gt; &apos;Member Account&apos;</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>The account name for a member must match the member&apos;s name.  Pick an account that matches the members first and last name or create a new member account.</errorMessage>
+</ValidationRule>

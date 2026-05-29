@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Reason__c</fullName>
+    <label>Call Reason</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Advantage-Billing</fullName>
+                <default>false</default>
+                <label>Advantage-Billing</label>
+            </value>
+            <value>
+                <fullName>Advantage Monthly Verification</fullName>
+                <default>false</default>
+                <label>Advantage Monthly Verification</label>
+            </value>
+            <value>
+                <fullName>Awaiting Processing – Billing</fullName>
+                <default>false</default>
+                <label>Awaiting Processing – Billing</label>
+            </value>
+            <value>
+                <fullName>Balance Moved - Billing</fullName>
+                <default>false</default>
+                <label>Balance Moved - Billing</label>
+            </value>
+            <value>
+                <fullName>Benefit Change</fullName>
+                <default>false</default>
+                <label>Benefit Change</label>
+            </value>
+            <value>
+                <fullName>Billing</fullName>
+                <default>false</default>
+                <label>Billing</label>
+            </value>
+            <value>
+                <fullName>Claims</fullName>
+                <default>false</default>
+                <label>Claims</label>
+            </value>
+            <value>
+                <fullName>CPA re-enrollment</fullName>
+                <default>false</default>
+                <label>CPA re-enrollment</label>
+            </value>
+            <value>
+                <fullName>Drug Add</fullName>
+                <default>false</default>
+                <label>Drug Add</label>
+            </value>
+            <value>
+                <fullName>Drug Removal</fullName>
+                <default>false</default>
+                <label>Drug Removal</label>
+            </value>
+            <value>
+                <fullName>Escalated - Billing</fullName>
+                <default>false</default>
+                <label>Escalated - Billing</label>
+            </value>
+            <value>
+                <fullName>Go Live</fullName>
+                <default>false</default>
+                <label>Go Live</label>
+            </value>
+            <value>
+                <fullName>Manufacturer Change</fullName>
+                <default>false</default>
+                <label>Manufacturer Change</label>
+            </value>
+            <value>
+                <fullName>Medicaid/ADAP Verification</fullName>
+                <default>false</default>
+                <label>Medicaid/ADAP Verification</label>
+            </value>
+            <value>
+                <fullName>Member Enrollment Call</fullName>
+                <default>false</default>
+                <label>Member Enrollment Call</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>PA Edit Call</fullName>
+                <default>false</default>
+                <label>PA Edit Call</label>
+            </value>
+            <value>
+                <fullName>Texting Campaign</fullName>
+                <default>false</default>
+                <label>Texting Campaign</label>
+            </value>
+            <value>
+                <fullName>WIP</fullName>
+                <default>false</default>
+                <label>WIP</label>
+            </value>
+            <value>
+                <fullName>Client / Insurance Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Client / Insurance Call</label>
+            </value>
+            <value>
+                <fullName>Complaint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Complaint</label>
+            </value>
+            <value>
+                <fullName>Exception Pharmacy Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Exception Pharmacy Call</label>
+            </value>
+            <value>
+                <fullName>Inbound Patient Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Inbound Patient Call</label>
+            </value>
+            <value>
+                <fullName>Kudos / Employee Compliment</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Kudos / Employee Compliment</label>
+            </value>
+            <value>
+                <fullName>Left Message</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Left Message</label>
+            </value>
+            <value>
+                <fullName>Left Message 1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Left Message 1</label>
+            </value>
+            <value>
+                <fullName>Left Message 2</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Left Message 2</label>
+            </value>
+            <value>
+                <fullName>Left Message 3</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Left Message 3</label>
+            </value>
+            <value>
+                <fullName>Left Message 4</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Left Message 4</label>
+            </value>
+            <value>
+                <fullName>MD Office Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>MD Office Call</label>
+            </value>
+            <value>
+                <fullName>Manufacturer Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Manufacturer Call</label>
+            </value>
+            <value>
+                <fullName>Member Billing Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Member Billing Call</label>
+            </value>
+            <value>
+                <fullName>Need to Confirm Copay at Accredo</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Need to Confirm Copay at Accredo</label>
+            </value>
+            <value>
+                <fullName>Notes Prior to CAPTURE</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Notes Prior to CAPTURE</label>
+            </value>
+            <value>
+                <fullName>Outbound Patient Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Outbound Patient Call</label>
+            </value>
+            <value>
+                <fullName>Patient Billing Issue</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Patient Billing Issue</label>
+            </value>
+            <value>
+                <fullName>Accredo Billing Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pharmacy Billing Call</label>
+            </value>
+            <value>
+                <fullName>Accredo Call</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pharmacy Enrollment Call</label>
+            </value>
+            <value>
+                <fullName>Portal Drug Change</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Portal Drug Change</label>
+            </value>
+            <value>
+                <fullName>Recapture</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Recapture</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

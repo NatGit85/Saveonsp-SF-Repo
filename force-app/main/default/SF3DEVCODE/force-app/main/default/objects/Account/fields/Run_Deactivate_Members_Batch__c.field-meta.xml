@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Run_Deactivate_Members_Batch__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This will automatically be checked after the Deactivate Members button is clicked and used by the Deactivate Members batch jobs.</description>
+    <inlineHelpText>This will automatically be checked after the Deactivate Members button is clicked and used by the Deactivate Members batch jobs.</inlineHelpText>
+    <label>Run Deactivate Members Batch</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

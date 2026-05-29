@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Zip_Code_format</fullName>
+    <active>true</active>
+    <description>Zip codes must be 5 digits or align to the Canadian pattern of N1N 1N1. An error will display if the contact members patient status is not Excluded. Rule will also fire when the Mailing Street, City or Country is changed.</description>
+    <errorConditionFormula>/* Postal code must be 5 digits or match the Canadian pattern of N1N 1N1, members with patient status of &quot;excluded&quot; will not be included in this rule. Rule will also fire when the Mailing Street, City or Country is changed.
+*/
+
+
+(
+ISNEW()
+&amp;&amp;
+$User.Bypass_Validation_Rules__c = false
+&amp;&amp;
+$RecordType.Name = &quot;Member&quot; 
+&amp;&amp;
+(NOT(ISPICKVAL(Patient_Status__c ,&quot;Excluded&quot;)))
+&amp;&amp;
+!regex( MailingPostalCode ,&quot;^\\d{5}|\\w\\d\\w \\d\\w\\d$&quot;)
+
+)
+
+||
+
+(
+(
+ISCHANGED( MailingStreet)
+||
+ISCHANGED( MailingCity )
+||
+ISCHANGED( MailingCountry )
+||
+ISCHANGED (MailingPostalCode)
+)
+&amp;&amp;
+$User.Bypass_Validation_Rules__c = false
+&amp;&amp;
+$RecordType.Name = &quot;Member&quot; 
+&amp;&amp;
+(NOT(ISPICKVAL(Patient_Status__c ,&quot;Excluded&quot;)))
+&amp;&amp;
+!regex( MailingPostalCode ,&quot;^\\d{5}|\\w\\d\\w \\d\\w\\d$&quot;)
+)</errorConditionFormula>
+    <errorMessage>Postal code must be 5 digits or match the Canadian pattern of N1N 1N1, members with patient status of &quot;excluded&quot; will not be included in this rule.</errorMessage>
+</ValidationRule>

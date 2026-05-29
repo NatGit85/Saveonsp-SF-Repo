@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dose_Restriction__c</fullName>
+    <description>Included in NetSuite Integration</description>
+    <label>Dose Restriction</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>FDA Approved Dose</fullName>
+                <default>false</default>
+                <label>FDA Approved Dose</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Third_party_Consent_Comp_Formatted_Date__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Third_party_Consent_Completed_Date__c),
+ &apos;&apos;,
+  IF(MONTH(Third_party_Consent_Completed_Date__c) &lt; 10, &apos;0&apos;+TEXT(MONTH(Third_party_Consent_Completed_Date__c)), TEXT(MONTH(Third_party_Consent_Completed_Date__c)) )
+  +&apos;/&apos;+
+  IF(DAY(Third_party_Consent_Completed_Date__c) &lt; 10, &apos;0&apos;+TEXT(DAY(Third_party_Consent_Completed_Date__c)), TEXT(DAY(Third_party_Consent_Completed_Date__c)) )
+  +&apos;/&apos;+
+  TEXT(YEAR(Third_party_Consent_Completed_Date__c))
+)</formula>
+    <label>Third-party Consent Comp Formatted Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

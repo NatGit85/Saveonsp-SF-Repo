@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zdelTalk_Track__c</fullName>
+    <inlineHelpText>Select all the talk tracks that you reviewed with the member</inlineHelpText>
+    <label>zdelTalk Track</label>
+    <required>false</required>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>PHI Verified</fullName>
+                <default>false</default>
+                <label>PHI Verified</label>
+            </value>
+            <value>
+                <fullName>Check/Add 3rd Party Consent</fullName>
+                <default>false</default>
+                <label>Check/Add 3rd Party Consent</label>
+            </value>
+            <value>
+                <fullName>Confirmed insurance still through employer (no recent changes)</fullName>
+                <default>false</default>
+                <label>Confirmed insurance still through employer (no recent changes)</label>
+            </value>
+            <value>
+                <fullName>Advised drug re-enrollment rules</fullName>
+                <default>false</default>
+                <label>Advised drug re-enrollment rules</label>
+            </value>
+            <value>
+                <fullName>OBC Disclosure</fullName>
+                <default>false</default>
+                <label>OBC Disclosure</label>
+            </value>
+            <value>
+                <fullName>Educated Member</fullName>
+                <default>false</default>
+                <label>Educated Member</label>
+            </value>
+            <value>
+                <fullName>Enrolled in CPA</fullName>
+                <default>false</default>
+                <label>Enrolled in CPA</label>
+            </value>
+            <value>
+                <fullName>Ineligible for CPA</fullName>
+                <default>false</default>
+                <label>Ineligible for CPA</label>
+            </value>
+            <value>
+                <fullName>Check/Add consent to monitor account</fullName>
+                <default>false</default>
+                <label>Check/Add consent to monitor account</label>
+            </value>
+            <value>
+                <fullName>P/A released</fullName>
+                <default>false</default>
+                <label>P/A released</label>
+            </value>
+            <value>
+                <fullName>Auto pay/packing slip</fullName>
+                <default>false</default>
+                <label>Auto pay/packing slip</label>
+            </value>
+            <value>
+                <fullName>Advised 24-72 hours for fill</fullName>
+                <default>false</default>
+                <label>Advised 24-72 hours for fill</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

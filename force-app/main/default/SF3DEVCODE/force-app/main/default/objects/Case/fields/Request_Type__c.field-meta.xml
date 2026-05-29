@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Type__c</fullName>
+    <label>zDel_Request Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Annual Max</fullName>
+                <default>false</default>
+                <label>Annual Max</label>
+            </value>
+            <value>
+                <fullName>Coverage Termed</fullName>
+                <default>false</default>
+                <label>Coverage Termed</label>
+            </value>
+            <value>
+                <fullName>Exhausted Funds</fullName>
+                <default>false</default>
+                <label>Exhausted Funds</label>
+            </value>
+            <value>
+                <fullName>CPA Paid Trans RCVD</fullName>
+                <default>false</default>
+                <label>CPA Paid Trans RCVD</label>
+            </value>
+            <value>
+                <fullName>Program Violation Rules</fullName>
+                <default>false</default>
+                <label>Program Violation Rules</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

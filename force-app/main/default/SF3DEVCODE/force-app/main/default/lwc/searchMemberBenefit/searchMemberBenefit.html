@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Search MemberEvent & Find Members">
+        
+        <!-- Lookup Search -->
+        <div class="slds-p-around_medium">
+            <lightning-input type="text" label="Search MemberEvent"
+                onchange={handleSearchChange} 
+                placeholder="Type to search..." 
+                value={searchKey}>
+            </lightning-input>
+
+            <!-- Lookup Dropdown -->
+            <template if:true={showDropdown}>
+                <div class="slds-dropdown slds-dropdown_length-5 slds-m-top_xx-small slds-box">
+                    <ul class="slds-listbox slds-listbox_vertical">
+                        <template for:each={campaigns} for:item="campaign">
+                            <li key={campaign.Id} data-id={campaign.Id} 
+                                class="slds-listbox__item slds-p-around_small slds-border_bottom"
+                                onclick={handleCampaignSelect}>
+                                <strong>{campaign.Name}</strong> | {campaign.Type} | {campaign.SubType} | {campaign.EffectiveDate} | {campaign.BenefitName} | {campaign.status}
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+
+        <!-- Selected Campaign Details -->
+        <template if:true={selectedCampaign.Name}>
+            <div class="slds-p-around_medium">
+                <p><strong>Selected MemberEvent:</strong> {selectedCampaign.Name}</p>
+                <p><strong>Type:</strong> {selectedCampaign.Type}</p>
+                <p><strong>Sub Type:</strong> {selectedCampaign.SubType}</p>
+                <p><strong>Effective Date:</strong> {selectedCampaign.EffectiveDate}</p>
+            </div>
+        </template>
+
+        <!-- Benefit Name Field (Grayed Out) -->
+        <template if:true={benefitName}>
+            <div class="slds-p-around_medium">
+                <lightning-input type="text" label="Benefit Name" value={benefitName} disabled></lightning-input>
+            </div>
+        </template>
+        
+    </lightning-card>
+</template>

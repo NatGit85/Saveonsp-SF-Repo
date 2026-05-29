@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <label>Category</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Annual Limit, January 1st Reset</fullName>
+                <default>false</default>
+                <label>Annual Limit, January 1st Reset</label>
+            </value>
+            <value>
+                <fullName>Annual Limit, Anniversary Reset</fullName>
+                <default>false</default>
+                <label>Annual Limit, Anniversary Reset</label>
+            </value>
+            <value>
+                <fullName>Do Not Auto Disposition</fullName>
+                <default>false</default>
+                <label>Do Not Auto Disposition</label>
+            </value>
+            <value>
+                <fullName>Drug Discontinued</fullName>
+                <default>false</default>
+                <label>Drug Discontinued</label>
+            </value>
+            <value>
+                <fullName>Annual Limit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Annual Limit</label>
+            </value>
+            <value>
+                <fullName>Monthly Limit</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Monthly Limit</label>
+            </value>
+            <value>
+                <fullName>TBD</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>TBD</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

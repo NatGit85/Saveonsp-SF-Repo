@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BusinessType_Required</fullName>
+    <active>true</active>
+    <description>Business Type value is required when Type = Prospect or Client</description>
+    <errorConditionFormula>/* The Business Type cannot be blank when Type field is Prospect or Client*/
+
+$User.Bypass_Validation_Rules__c = false &amp;&amp;
+ISBLANK(TEXT(Business_Type__c)) &amp;&amp;
+(
+ISPICKVAL(Type,&quot;Client&quot;) || 
+ISPICKVAL(Type,&quot;Prospect&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Business_Type__c</errorDisplayField>
+    <errorMessage>Business Type is a Required field when Type = Prospect or Client</errorMessage>
+</ValidationRule>

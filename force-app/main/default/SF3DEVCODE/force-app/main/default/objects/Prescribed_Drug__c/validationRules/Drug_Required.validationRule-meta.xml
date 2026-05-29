@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Drug_Required</fullName>
+    <active>true</active>
+    <description>This validation rule will require a Drug to be present</description>
+    <errorConditionFormula>ISBLANK(Drug__c)</errorConditionFormula>
+    <errorDisplayField>Drug__c</errorDisplayField>
+    <errorMessage>Drug is a required field and cannot be blank.</errorMessage>
+</ValidationRule>

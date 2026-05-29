@@ -1,0 +1,86 @@
+<template>
+    <lightning-card title="Send Email" icon-name="utility:email">
+        <div class="slds-p-around_medium">
+            <template if:true={loaded}>
+                <template if:false={hasAccess}>
+                    <div class="slds-text-color_error slds-m-bottom_small">
+                        You do not have access to send emails.
+                    </div>
+                </template>
+
+                <template if:true={hasAccess}>
+                    <lightning-combobox
+                        name="emailType"
+                        label="Email Type"
+                        value={emailType}
+                        options={emailTypeOptions}
+                        onchange={handleTypeChange}
+                        class="slds-m-bottom_medium">
+                    </lightning-combobox>
+
+                    <!-- Email confirmation row (force single-line layout for button) -->
+                    <div class="slds-m-top_medium" style="white-space:nowrap;">
+                        <lightning-button
+                            class="nowrap-label"
+                            variant="brand"
+                            label="Preview and Send"
+                            title="Preview and Send"
+                            onclick={handlePreview}>
+                        </lightning-button>
+                    </div>
+                </template>
+            </template>
+
+            <template if:false={loaded}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+
+    <!-- Preview Modal WITH inline email confirmation/edit -->
+    <template if:true={isPreviewOpen}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="preview-heading" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="preview-heading" class="slds-text-heading_medium">Email Preview</h2>
+                    <!--<p class="slds-text-body_small slds-m-top_x-small slds-text-align_left">Please confirm or edit the recipient's email address before sending</p>-->
+                    <p class="slds-text-body_small slds-m-top_x-small">{previewSubject}</p>
+
+                    <!-- Inline email confirm/edit inside preview header -->
+                    <div class="slds-m-top_medium">
+                        <lightning-input
+                            type="email"
+                            name="previewConfirmEmail"
+                            label="Please confirm or edit the recipient's email address before sending"
+                            value={_contactEmail}
+                            message-when-bad-input="Enter a valid email address"
+                            onchange={handleConfirmEmailChange}>
+                        </lightning-input>
+                        <template if:true={emailInlineError}>
+                            <div class="slds-text-color_error slds-m-top_x-small">{emailInlineError}</div>
+                        </template>
+                    </div>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium" style="max-height:60vh;overflow:auto;">
+                    <template if:true={previewSenderAddress}>
+                        <p class="slds-text-body_regular slds-m-bottom_small">
+                            <strong>From: {previewSenderAddress}</strong>
+                        </p>
+                    </template>
+                    <lightning-formatted-rich-text value={previewBodyHtml}></lightning-formatted-rich-text>
+                </div>
+
+                <footer class="slds-modal__footer slds-grid slds-grid_align-end">
+                    <div class="slds-button-group" role="group">
+                        <lightning-button class="nowrap-label slds-m-right_small" variant="brand" label="Send" title="Send" onclick={handleSendFromPreview}></lightning-button>
+                        <!-- Save Email button removed: save now occurs on Send -->
+                        <lightning-button variant="neutral" label="Cancel" onclick={closePreview}></lightning-button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ECDR_Drug_List_Effective_Date_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>Ischanged(ECDR_Drug_List__c) &amp;&amp;
+!Isblank(ECDR_Drug_List__c) &amp;&amp;
+Isblank(ECDR_Drug_List_Effective_Date__c)</errorConditionFormula>
+    <errorMessage>You must entered the ECDR Drug List Effective Date when selecting the ECDR Drug List.</errorMessage>
+</ValidationRule>

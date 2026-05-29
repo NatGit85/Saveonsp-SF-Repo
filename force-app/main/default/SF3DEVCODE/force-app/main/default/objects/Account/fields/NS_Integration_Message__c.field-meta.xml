@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NS_Integration_Message__c</fullName>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Set by the integration layer to display the integration error message</inlineHelpText>
+    <label>NS Integration Message</label>
+    <length>1000</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>
